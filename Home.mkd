@@ -1,0 +1,9 @@
++ [terms and definition](terms)
++ [rest api](rest-api/rest-api-index)
+    + [hosts](rest-api/hosts)
+    + [host object](rest-api/host)
+    + [master-slave](rest-api/master-slave)
+    + [replica set](rest-api/replica-set)
+    + [shards](rest-api/shards)
+
+
