@@ -6,7 +6,7 @@ URI: `/sd`
 **POST** - create and get up new ReplicaSet  
 *Request Parameters*:
 
-+ **shards** [required]   - list of [replica sets](replica-set)
++ **shards** [required]   - list of [replica sets](wiki/replica-set)
 + **configsvr** *[optional]* - number of config servers
 + **routers** *[optional]*   - number of routers (mongos)
 + **timeout** *[optional]*      - (*default*: 1500), specify how long, in seconds, a command can take before server times out.
@@ -97,10 +97,10 @@ Example:
 
 #### Shard ReplicaSet ####
 URI: `/sd/{id}/rs`  
-see [ReplicaSet](replicaset) Collection
+see [ReplicaSet](replica-set) Collection
 
 URI: `/sd/{id}/rs/{id}`  
-see [ReplicaSet Object](replicaset)  
+see [ReplicaSet Object](replica-set)  
 
 
 #### Shard Config Servers ####
