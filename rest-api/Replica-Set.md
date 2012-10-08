@@ -1,5 +1,3 @@
-### ReplicaSet ###
-
 URI: `/rs`  
 Create [ReplicaSet](http://www.mongodb.org/display/DOCS/Replica+Sets) configuration
 
