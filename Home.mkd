@@ -1,4 +1,4 @@
-+ [terms and definition](wiki/terms)
++ [terms and definition](wiki/terms-and-definition)
 + [rest api](wiki/rest-api-index)
     + [hosts](wiki/hosts)
     + [host object](wiki/host)
