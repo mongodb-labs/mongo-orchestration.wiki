@@ -1,4 +1,3 @@
-## REST API INDEX ##
 ### Hosts ###
 + [/hs](hosts) [POST]  
 
