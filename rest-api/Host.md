@@ -1,4 +1,3 @@
-### Host Object ###
 URI: `/hs/{id}`
 
 *Methods*:  
