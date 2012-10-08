@@ -1,4 +1,3 @@
-### Master-Slave ###
 URI: `/ms`  
 Create [Master-Slave](http://www.mongodb.org/display/DOCS/Master+Slave) configuration  
 
