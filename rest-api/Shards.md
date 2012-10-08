@@ -1,4 +1,3 @@
-### Shards ###
 Create Shard Cluster  
 
 URI: `/sd`
