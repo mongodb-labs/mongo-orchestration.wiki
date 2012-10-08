@@ -1,9 +1,9 @@
 + [terms and definition](wiki/terms)
-+ [rest api](wiki/rest-api/rest-api-index)
-    + [hosts](wiki/rest-api/hosts)
-    + [host object](wiki/rest-api/host)
-    + [master-slave](wiki/rest-api/master-slave)
-    + [replica set](wiki/rest-api/replica-set)
-    + [shards](wiki/rest-api/shards)
++ [rest api](wiki/rest-api-index)
+    + [hosts](wiki/hosts)
+    + [host object](wiki/host)
+    + [master-slave](wiki/master-slave)
+    + [replica set](wiki/replica-set)
+    + [shards](wiki/shards)
 
 
