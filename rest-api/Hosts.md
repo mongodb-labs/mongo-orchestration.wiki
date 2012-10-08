@@ -1,4 +1,3 @@
-### Hosts ###
 URI: `/hs`  
 Create new mongo instance  
 
