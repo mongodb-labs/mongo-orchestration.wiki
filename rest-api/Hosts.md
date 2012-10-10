@@ -1,4 +1,3 @@
-##Index
 + [/hosts](#hosts)
 + [/host/{id}](#host)
 + [/hs/{id}/start](#host-start)
