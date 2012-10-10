@@ -14,7 +14,7 @@
 	+ **timeout** *[optional]*      - (*default*: 320), specify how long, in seconds, a command can take before server times out.
 
 	Example:
-
+```json
 	    {
 	      "members": ["member1", "member2", "member3"],
 	      "cfg": [
@@ -34,7 +34,8 @@
                    "hidden": true
 		}
 		]
-	    }
+	    } 
+```
 
 
 	*available response representations:* 
@@ -42,11 +43,11 @@
 	  + 200 - Returned if create replica set was successful 
 
 	Response Example:  
-
+           ```json
 	    {
 	      "name": "repl-1"
 	    }
-
+           ```
   + 500 - Returned if create replica set was fail  
 
 
@@ -61,12 +62,12 @@
 	  + 200 - application/json
  
 	Example:  
-
+           ```json
 	    {
 	      "name": "repl-1",
 	      "members": ["member1", "member2", "member3"]
 	    }
-
+           ```
 	  + 404 - Returned if the ReplicaSet not exist  
 
 + **DELETE** - remove ReplicaSet
@@ -103,9 +104,9 @@
 		+ **votes** *[optional*] - (default: 1), Controls the number of votes a server has in a replica set election.
 
 	Example:
-
-	    {
-		{"hostCfg": 
+    ```json
+	    {"nodes": [                
+		    {"hostCfg": 
 			{
 			"name": "mongod",
 			 "auth_key": "auth key",
@@ -120,8 +121,9 @@
 		},
 		{"host": "ad19921c-6ab9-44f7-9be9-19fd5e89561d",
 		"arbiterOnly": true
-		}
+		} ]
 	    }
+    ```
 
 
 	*available response representations:* 
@@ -129,11 +131,11 @@
 	  + 200 - Returned list of process result for each member 
 
 	Example:  
-
+           ```json
 	    {
 	        "result": [true, false, true]      
 	    }
-
+           ```
 
 + **GET** - return list of ReplicaSets members
 
@@ -142,11 +144,11 @@
 	  + 200 - application/json 
 
 	Example:  
-
+           ```json
 	    {
 	      "members": ["member1", "member2", "member3"]
 	    }
-
+           ```
 	  + 404 - Returned if the ReplicaSet not exist  
 
 
@@ -170,7 +172,7 @@
 	"member1": {
 		"host": "ad19921c-6ab9-44f7-9be9-19fd5e89561d",
 		"fastsync": false,
-		"replIndexPrefetch": "all,
+		"replIndexPrefetch": "all",
 		"primary": true,
 		"arbiterOnly": false,
 		"hidden": false,
@@ -181,7 +183,7 @@
 		},
 	"member2": {"host": 	"dg13421c-6ab9-44f7-9be9-19fd5e89561d",
 		"fastsync": false,
-		"replIndexPrefetch": "all,
+		"replIndexPrefetch": "all",
 		"primary": false,
 		"arbiterOnly": false,
 		"hidden": false,
@@ -192,7 +194,7 @@
 		},
 	"member3": {"host": "rt13421c-dab9-44f7-9be9-19fd5e89561d",
 		"fastsync": false,
-		"replIndexPrefetch": "all,
+		"replIndexPrefetch": "all",
 		"primary": false,
 		"arbiterOnly": false,
 		"hidden": false,
@@ -204,7 +206,6 @@
 	}
 	```
 
-
 ## RS Primary 
 <span id="rs-primary"/>
 ### URI: `/rs/{id}/members/primary`
@@ -214,11 +215,11 @@
 + **GET** - return info about primary member
 
 	Example:  
-
+           ```json
 	    {
 		"host": "ad19921c-6ab9-44f7-9be9-19fd5e89561d",
 		"fastsync": false,
-		"replIndexPrefetch": "all,
+		"replIndexPrefetch": "all",
 		"primary": true,
 		"arbiterOnly": false,
 		"hidden": false,
@@ -227,9 +228,13 @@
 		"slaveDelay": 0,
 		"votes": 1
 	    }
-
+           ```
 
 + **DELETE** - remove primary host from ReplicaSet   
+	*available response representations:*
+
+	  + 204 - Returned if delete was successful
+	  + 400 - Returned if delete was fail
 
 <span id="rs-stepdown"/>
 ### URI: `/rs/{id}/primary/stepdown`
@@ -241,11 +246,11 @@
 	*acceptable request representations:*  application/json  
 
 	Request Example:
-
+           ```json
 	    {
 	      "timeout": 300
 	    }
-
+           ```
 	*available response representations:*
 
 	  + 200 - if the primary stepdown successfully
@@ -265,13 +270,13 @@
 	  + 200 - application/json 
 
 	Response Example:  
-
+           ```json
 	    {
-	     "secondaries": ["id":
+	     "secondaries": [{"id":
 	      "cf226ed5-9a17-4469-9588-472062ec7c87", "uri": 	"rs345:2212"},
 	      {"id": "ad19921c-6ab9-44f7-9be9-19fd5e89561d", "uri": "rs5:2212"}]
              }
-
+           ```
 	  + 404 - Returned if the ReplicaSet not exist
 
 + **DELETE** - remove all secondaries hosts
@@ -296,13 +301,13 @@
 	  + 200 - application/json 
 
 Example:  
-
+           ```json
     {
       "arbiters": [
       {"id": "cf226ed5-9a17-4469-9588-472062ec7c87", "uri": "rs345:2212"},
       {"id": "ad19921c-6ab9-44f7-9be9-19fd5e89561d", "uri": "rs5:2212"} ]
     }
-
+           ```
   + 404 - Returned if the ReplicaSet not exist  
 
 + **DELETE** - remove all ReplicaSets arbiters
@@ -326,12 +331,12 @@ Example:
 	  + 200 - application/json 
 
 	Response Example:  
-
+           ```json
 	    { "hidden": [      
 	      {"id": "cf226ed5-9a17-4469-9588-472062ec7c87", "uri": "rs345:2212"},
 	      {"id": "ad19921c-6ab9-44f7-9be9-19fd5e89561d", "uri": "rs5:2212"} ]
 	    }
-
+           ```
   	+ 404 - Returned if the ReplicaSet not exist  
 
 + **DELETE** - remove all hidden hosts from ReplicaSet
