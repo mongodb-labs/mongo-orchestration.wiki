@@ -1,5 +1,3 @@
-##Index
-
 + [/rs](#replica-set)
 + [/rs/{id}](#rs-id)
 + [/rs/members](#rs-members)
