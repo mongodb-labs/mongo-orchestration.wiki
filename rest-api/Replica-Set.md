@@ -71,7 +71,6 @@
 		       "arbiterOnly": false,
 		       "hidden": false,
 		       "priority": 5,
-		       "tags": [],
 		       "slaveDelay": 0,
 		       "votes": 1
 		 },
@@ -84,7 +83,6 @@
 		       "arbiterOnly": true,
 		       "hidden": false,
 		       "priority": 0,
-		       "tags": [],
 		       "slaveDelay": 0,
 		       "votes": 1
 		 },
@@ -97,7 +95,6 @@
 		       "arbiterOnly": false,
 		       "hidden": false,
 		       "priority": 0,
-		       "tags": [],
 		       "slaveDelay": 0,
 		       "votes": 1
 		 }
@@ -132,7 +129,6 @@
 		+ **buildIndexes** *[optional]* - (default: true), determines whether the *mongod* builds indexes on this member.
 		+ **hidden** *[optinal]* - (default: false), identifies an hidden
 		+ **priority** *[optional]* - (defalult: 1), number between 0 and 1000 including decimals.
-		+ **tags** *[optional]* - (default: none), Used to represent arbitrary values for describing or tagging members for the purposes of extending write concern to allow configurable data center awareness.
 		+ **slaveDelay** *[optional]* - (defalult: 0), Describes the number of seconds “behind” the master that this replica set member should “lag”.
 		+ **votes** *[optional*] - (default: 1), Controls the number of votes a server has in a replica set election.
 
@@ -161,7 +157,6 @@
 		       "arbiterOnly": false,
 		       "hidden": false,
 		       "priority": 0,
-		       "tags": [],
 		       "slaveDelay": 0,
 		       "votes": 1
 		 },
@@ -173,7 +168,6 @@
 		       "arbiterOnly": false,
 		       "hidden": false,
 		       "priority": 0,
-		       "tags": [],
 		       "slaveDelay": 0,
 		       "votes": 1
 		 },
@@ -185,7 +179,6 @@
 		       "arbiterOnly": false,
 		       "hidden": false,
 		       "priority": 0,
-		       "tags": [],
 		       "slaveDelay": 0,
 		       "votes": 1
 		 },
@@ -197,7 +190,6 @@
 		       "arbiterOnly": false,
 		       "hidden": false,
 		       "priority": 0,
-		       "tags": [],
 		       "slaveDelay": 0,
 		       "votes": 1
 		 },
@@ -221,7 +213,6 @@
 		       "arbiterOnly": false,
 		       "hidden": false,
 		       "priority": 0,
-		       "tags": [],
 		       "slaveDelay": 0,
 		       "votes": 1
 		 },
@@ -233,7 +224,6 @@
 		       "arbiterOnly": false,
 		       "hidden": false,
 		       "priority": 0,
-		       "tags": [],
 		       "slaveDelay": 0,
 		       "votes": 1
 		 },
@@ -245,7 +235,6 @@
 		       "arbiterOnly": false,
 		       "hidden": false,
 		       "priority": 0,
-		       "tags": [],
 		       "slaveDelay": 0,
 		       "votes": 1
 		 },
@@ -257,7 +246,6 @@
 		       "arbiterOnly": false,
 		       "hidden": false,
 		       "priority": 0,
-		       "tags": [],
 		       "slaveDelay": 0,
 		       "votes": 1
 		 },
@@ -291,7 +279,6 @@
 		"arbiterOnly": false,
 		"hidden": false,
 		"priority": 0,
-		"tags": [],
 		"slaveDelay": 0,
 		"votes": 1
 	}
@@ -314,7 +301,6 @@
 		"arbiterOnly": false,
 		"hidden": false,
 		"priority": 5,
-		"tags", "",
 		"slaveDelay": 0,
 		"votes": 1
 	    }
@@ -369,7 +355,6 @@
 		       "arbiterOnly": false,
 		       "hidden": false,
 		       "priority": 0,
-		       "tags": [],
 		       "slaveDelay": 0,
 		       "votes": 1
 		 },
@@ -381,7 +366,6 @@
 		       "arbiterOnly": false,
 		       "hidden": false,
 		       "priority": 0,
-		       "tags": [],
 		       "slaveDelay": 0,
 		       "votes": 1
 		 },
@@ -393,7 +377,6 @@
 		       "arbiterOnly": false,
 		       "hidden": false,
 		       "priority": 0,
-		       "tags": [],
 		       "slaveDelay": 0,
 		       "votes": 1
 		 }
@@ -432,7 +415,6 @@ Example:
 		       "arbiterOnly": true,
 		       "hidden": false,
 		       "priority": 0,
-		       "tags": [],
 		       "slaveDelay": 0,
 		       "votes": 1
 		 },
@@ -444,7 +426,6 @@ Example:
 		       "arbiterOnly": true,
 		       "hidden": false,
 		       "priority": 0,
-		       "tags": [],
 		       "slaveDelay": 0,
 		       "votes": 1
 		 },
@@ -456,7 +437,6 @@ Example:
 		       "arbiterOnly": true,
 		       "hidden": false,
 		       "priority": 0,
-		       "tags": [],
 		       "slaveDelay": 0,
 		       "votes": 1
 		 }
@@ -493,7 +473,6 @@ Example:
 		       "arbiterOnly": false,
 		       "hidden": true,
 		       "priority": 0,
-		       "tags": [],
 		       "slaveDelay": 0,
 		       "votes": 1
 		 },
@@ -505,7 +484,6 @@ Example:
 		       "arbiterOnly": false,
 		       "hidden": true,
 		       "priority": 0,
-		       "tags": [],
 		       "slaveDelay": 0,
 		       "votes": 1
 		 },
@@ -517,7 +495,6 @@ Example:
 		       "arbiterOnly": false,
 		       "hidden": true,
 		       "priority": 0,
-		       "tags": [],
 		       "slaveDelay": 0,
 		       "votes": 1
 		 }
