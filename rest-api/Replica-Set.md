@@ -5,10 +5,10 @@
 + [/rs/members](#rs-members)
 + [/rs/{id}/members/{id}](#rs-members-id)
 + [/rs/{id}/members/primary](#rs-primary)
-+ [/rs/{id}/primary/stepdown](#rs-primary-stepdown)
-+ [/rs/{id}/secondaries](#rs-secondaries)
-+ [/rs/{id}/arbiters](#rs-arbiters)
-+ [/rs/{id}/hidden](#rs-hidden)
++ [/rs/{id}/members/primary/stepdown](#rs-primary-stepdown)
++ [/rs/{id}/members/secondaries](#rs-secondaries)
++ [/rs/{id}/members/arbiters](#rs-arbiters)
++ [/rs/{id}/members/hidden](#rs-hidden)
 
 <span id="replica-set"/>
 ## `/rs`  
@@ -329,7 +329,7 @@
 	  + 400 - Returned if delete was fail
 
 <span id="rs-primary-stepdown"/>
-## `/rs/{id}/primary/stepdown`
+## `/rs/{id}/members/primary/stepdown`
 
 *Methods*:
 
@@ -350,7 +350,7 @@
 
 
 <span id="rs-secondaries"/>
-## `/rs/{id}/secondaries`
+## `/rs/{id}/members/secondaries`
 
 *Methods*:
 
@@ -413,7 +413,7 @@
 
 
 <span id="rs-arbiters"/>
-## `/rs/{id}/arbiters`
+## `/rs/{id}/members/arbiters`
 
 *Methods*:
 
@@ -475,7 +475,7 @@ Example:
 
 
 <span id="rs-hidden"/>
-## `/rs/{id}/hidden`
+## `/rs/{id}/members/hidden`
 
 *Methods*:
 
