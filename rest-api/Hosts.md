@@ -5,9 +5,8 @@
 + [/hs/{id}/stop](#host-stop)
 + [/hs/{id}/restart](#host-restart)
 
-##Hosts
 <span id="hosts"/>
-### URI: `/hosts`  
+## `/hosts`  
 Collections contains all created hosts
 
 *Methods*:
@@ -19,19 +18,6 @@ Collections contains all created hosts
 + **name** [required]      - name of process (mongod, mongos)
 + **auth_key** *[optional]*  - authentication key
 + **timeout** *[optional]*   - (default: 320) specify how long, in seconds, a command can take before server times out.
-+ **options** *[optional]*   - configuration options ([mongo docs](http://docs.mongodb.org/manual/reference/configuration-options/))
-
-	supported options:
-
-	+ **objcheck** *[optional]* - (default: true), force mongod to validate all requests from clients 
-	+ **journal** *[optional]* - (default: true), enable operation journaling
-	+ **journalCommitInterval** *[optional]* - (default: 100), maximum amount of time (milliseconds) for *mongod* to allow between journal operations.
-	+ **nojournal** *[optional]* - (default: false), disable durability journaling.
-	+ **noprealloc** *[optional]* - (default: false), disable the preallocation of data files.
-	+ **notablescan** *[optional]* - (default: false), forbid operations that require a table scan.
-	+ **nssize** *[optional]* - (default: 16), default size for all newly created namespace files in megabytes
-	+ **smallfiles** *[optional]* - (defalult: false), use a smaller default data file size.
-	+ **syncdelay** *[optional]* - (default: 60), maximum number of seconds between flushes of pending writes to disk.
 
 Request Example:  
     ```json
@@ -39,10 +25,6 @@ Request Example:
      "name": "mongod",
      "auth_key": "auth key",
      "timeout": 300,
-     "options": {
-          "nojournal": true,
-          "smallfiles": true
-      }
     }
     ```
 
@@ -66,7 +48,7 @@ Response Example:
   + 500 - Returned if create host was fail  
 
 <span id="host"/>
-### URI: `/host/{id}`
+## `/host/{id}`
 
 *Methods*:
 
@@ -103,7 +85,7 @@ Response Example:
 	  + 400 - Returned if delete was fail 
 
 <span id="host-start"/> 
-### URI: `/hs/{id}/start`
+## `/hs/{id}/start`
 
 Get up host.
 
@@ -130,7 +112,7 @@ Example:
 
 
 <span id="host-stop"/>
-### URI: `/hs/{id}/stop`
+## `/hs/{id}/stop`
 
 Stop host.
 
@@ -157,7 +139,7 @@ Example:
 
 
 <span id="host-restart"/>
-### URI: `/hs/{id}/restart`
+## `/hs/{id}/restart`
 
 Restart host
 
