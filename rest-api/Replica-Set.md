@@ -10,9 +10,8 @@
 + [/rs/{id}/arbiters](#rs-arbiters)
 + [/rs/{id}/hidden](#rs-hidden)
 
-## Replica Set
 <span id="replica-set"/>
-### URI: `/rs`  
+## `/rs`  
 
 [ReplicaSet](http://www.mongodb.org/display/DOCS/Replica+Sets) collection
 
@@ -22,34 +21,20 @@
 
 	*Request Parameters*:
 
-	+ **members** *[optional]* - list of [members](#rs-members) ids
-	+ **cfg** *[optional]* - list of [member configuration](#rs-member-config)
+	+ **members** *[optional]* - list of nodes
 	+ **timeout** *[optional]*      - (*default*: 320), specify how long, in seconds, a command can take before server times out.
 
 	Example:
 ```json
 	    {
-	      "members": ["member1", "member2", "member3"],
-	      "cfg": [
-		{"host": 		"ad19921c-6ab9-44f7-9be9-19fd5e89561d",
+	      "members": [
+		{"host": "ad19921c-6ab9-44f7-9be9-19fd5e89561d",
 		"arbiterOnly": true
 		},
-		{"hostCfg": 
-			{
-			"name": "mongod",
-			 "auth_key": "auth key",
-			 "timeout": 300,
-			 "options": {
-			      "nojournal": true,
-			      "smallfiles": true
-				  }
-			},
-                   "hidden": true
-		}
+		{"hidden": true}, {}, {}
 		]
 	    } 
 ```
-
 
 	*available response representations:* 
 
@@ -58,13 +43,13 @@
 	Response Example:  
            ```json
 	    {
-	      "name": "repl-1"
+	      "repl": "repl-02f9818c-0f62-4da6-8a49-7252892ea8bc"
 	    }
            ```
   + 500 - Returned if create replica set was fail  
 
 <span id="rs-id" />
-### URI: `/rs/{id}`
+## `/rs/{id}`
 
 *Methods*:
 
@@ -77,8 +62,48 @@
 	Example:  
            ```json
 	    {
-	      "name": "repl-1",
-	      "members": ["member1", "member2", "member3"]
+	      "repl": "repl-02f9818c-0f62-4da6-8a49-7252892ea8bc",
+	      "members": [
+                   {
+		       "id": "member-ef999a01-6dbb-4246-8454-b1002c817ed6",
+		       "host": "host-ad19921c-6ab9-44f7-9be9-19fd5e89561d",
+		       "fastsync": false,
+		       "replIndexPrefetch": "all",
+		       "primary": true,
+		       "arbiterOnly": false,
+		       "hidden": false,
+		       "priority": 5,
+		       "tags": [],
+		       "slaveDelay": 0,
+		       "votes": 1
+		 },
+                 {
+		       "id": "member-2a1790d3-73df-49cd-a619-45e5ea203cea",
+		       "host": "host-7f212928-0f16-418f-923b-d1d67de51aa8",
+		       "fastsync": false,
+		       "replIndexPrefetch": "all",
+		       "primary": false,
+		       "arbiterOnly": true,
+		       "hidden": false,
+		       "priority": 0,
+		       "tags": [],
+		       "slaveDelay": 0,
+		       "votes": 1
+		 },
+                 {     
+		       "id": "member-c7e9b265-4f18-44f1-9d70-8a0ad244e5e3",
+		       "host": "host-6e5c15c4-0ca6-4a06-894f-69da484470ed",
+		       "fastsync": false,
+		       "replIndexPrefetch": "all",
+		       "primary": false,
+		       "arbiterOnly": false,
+		       "hidden": false,
+		       "priority": 0,
+		       "tags": [],
+		       "slaveDelay": 0,
+		       "votes": 1
+		 }
+                 ]
 	    }
            ```
 	  + 404 - Returned if the ReplicaSet not exist  
@@ -91,13 +116,11 @@
 	  + 400 - Returned if delete was fail 
 
 <span id="rs-members"/>
-## RS Members
-
-### URI: `/rs/{id}/members`
+## `/rs/{id}/members`
  
 *Methods*:
 
-+ **POST** - add new node to replica set
++ **POST** - add new nodes to replica set
 	*Request Parameters*:
 
 	+ list of [member configuration](#rs-member-config) configurations
@@ -105,7 +128,6 @@
 		member options:<span id="rs-member-config"/>
 
 		+ **host** *[optional]* - [host](hosts#host) id
-                  + **hostCfg** *[optional]* - [host](hosts#host) config
 		+ **fastsync** *[optional]* - (default: false), perform fast of full sync.
 		+ **replIndexPrefetch** *[optional]* - (default: all),
 		+ **arbiterOnly** *[optional]* - (default: true), identifies an arbiter
@@ -118,35 +140,69 @@
 
 	Example:
     ```json
-	    {"nodes": [                
-		    {"hostCfg": 
-			{
-			"name": "mongod",
-			 "auth_key": "auth key",
-			 "timeout": 300,
-			 "options": {
-			      "nojournal": true,
-			      "smallfiles": true
-				  }
-			}
-		},
-		{"host": "ad14521c-645b9-dff7-9be9-19fd5e45561d"		
-		},
-		{"host": "ad19921c-6ab9-44f7-9be9-19fd5e89561d",
-		"arbiterOnly": true
-		} ]
+	    {"nodes": [
+		{"host": "ad14521c-645b9-dff7-9be9-19fd5e45561d"},
+		{"host": "ad19921c-6ab9-44f7-9be9-19fd5e89561d", "arbiterOnly": true},
+		{}, {} ]
 	    }
     ```
 
 
 	*available response representations:* 
 
-	  + 200 - Returned list of process result for each member 
+	  + 200 - Returned list of new members 
 
 	Example:  
            ```json
 	    {
-	        "result": [true, false, true]      
+       "member-c7e9b265-4f18-44f1-9d70-8a0ad244e5e3": {
+		       "host": "host-6e5c15c4-0ca6-4a06-894f-69da484470ed",
+		       "fastsync": false,
+		       "replIndexPrefetch": "all",
+		       "primary": false,
+		       "arbiterOnly": false,
+		       "hidden": false,
+		       "priority": 0,
+		       "tags": [],
+		       "slaveDelay": 0,
+		       "votes": 1
+		 },
+       "member-ef999a01-6dbb-4246-8454-b1002c817ed6": {
+		       "host": "host-ad19921c-6ab9-44f7-9be9-19fd5e89561d",
+		       "fastsync": false,
+		       "replIndexPrefetch": "all",
+		       "primary": false,
+		       "arbiterOnly": false,
+		       "hidden": false,
+		       "priority": 0,
+		       "tags": [],
+		       "slaveDelay": 0,
+		       "votes": 1
+		 },
+       "member-14392bc5-2847-4544-8f7c-2d89604489e3": {
+		       "host": "host-517ceac1-f8ba-462f-88c7-c82e0603f5a0",
+		       "fastsync": false,
+		       "replIndexPrefetch": "all",
+		       "primary": false,
+		       "arbiterOnly": false,
+		       "hidden": false,
+		       "priority": 0,
+		       "tags": [],
+		       "slaveDelay": 0,
+		       "votes": 1
+		 },
+       "member-bde9b8ae-0bfe-414e-b1b4-fc5fd6a23c4d": {
+		       "host": "e6294299-643e-400c-b3ed-8f4553db8a87",
+		       "fastsync": false,
+		       "replIndexPrefetch": "all",
+		       "primary": false,
+		       "arbiterOnly": false,
+		       "hidden": false,
+		       "priority": 0,
+		       "tags": [],
+		       "slaveDelay": 0,
+		       "votes": 1
+		 },
 	    }
            ```
 
@@ -156,16 +212,64 @@
 
 	  + 200 - application/json 
 
-	Example:  
+	Example:
            ```json
 	    {
-	      "members": ["member1", "member2", "member3"]
+       "member-c7e9b265-4f18-44f1-9d70-8a0ad244e5e3": {
+		       "host": "host-6e5c15c4-0ca6-4a06-894f-69da484470ed",
+		       "fastsync": false,
+		       "replIndexPrefetch": "all",
+		       "primary": false,
+		       "arbiterOnly": false,
+		       "hidden": false,
+		       "priority": 0,
+		       "tags": [],
+		       "slaveDelay": 0,
+		       "votes": 1
+		 },
+       "member-ef999a01-6dbb-4246-8454-b1002c817ed6": {
+		       "host": "host-ad19921c-6ab9-44f7-9be9-19fd5e89561d",
+		       "fastsync": false,
+		       "replIndexPrefetch": "all",
+		       "primary": false,
+		       "arbiterOnly": false,
+		       "hidden": false,
+		       "priority": 0,
+		       "tags": [],
+		       "slaveDelay": 0,
+		       "votes": 1
+		 },
+       "member-14392bc5-2847-4544-8f7c-2d89604489e3": {
+		       "host": "host-517ceac1-f8ba-462f-88c7-c82e0603f5a0",
+		       "fastsync": false,
+		       "replIndexPrefetch": "all",
+		       "primary": false,
+		       "arbiterOnly": false,
+		       "hidden": false,
+		       "priority": 0,
+		       "tags": [],
+		       "slaveDelay": 0,
+		       "votes": 1
+		 },
+       "member-bde9b8ae-0bfe-414e-b1b4-fc5fd6a23c4d": {
+		       "host": "e6294299-643e-400c-b3ed-8f4553db8a87",
+		       "fastsync": false,
+		       "replIndexPrefetch": "all",
+		       "primary": false,
+		       "arbiterOnly": false,
+		       "hidden": false,
+		       "priority": 0,
+		       "tags": [],
+		       "slaveDelay": 0,
+		       "votes": 1
+		 },
 	    }
            ```
+
 	  + 404 - Returned if the ReplicaSet not exist  
 
 <span id="rs-members-id"/>
-### URI: `/rs/{id}/members/{id}`
+## `/rs/{id}/members/{id}`
 
 *Methods*:
 
@@ -182,46 +286,21 @@
 	```json
 
 	{
-	"member1": {
-		"host": "ad19921c-6ab9-44f7-9be9-19fd5e89561d",
-		"fastsync": false,
-		"replIndexPrefetch": "all",
-		"primary": true,
-		"arbiterOnly": false,
-		"hidden": false,
-		"priority": 5,
-		"tags", "",
-		"slaveDelay": 0,
-		"votes": 1
-		},
-	"member2": {"host": 	"dg13421c-6ab9-44f7-9be9-19fd5e89561d",
+		"host": "host-e6294299-643e-400c-b3ed-8f4553db8a87",
 		"fastsync": false,
 		"replIndexPrefetch": "all",
 		"primary": false,
 		"arbiterOnly": false,
 		"hidden": false,
-		"priority": 2,
-		"tags", "",
+		"priority": 0,
+		"tags": [],
 		"slaveDelay": 0,
 		"votes": 1
-		},
-	"member3": {"host": "rt13421c-dab9-44f7-9be9-19fd5e89561d",
-		"fastsync": false,
-		"replIndexPrefetch": "all",
-		"primary": false,
-		"arbiterOnly": false,
-		"hidden": false,
-		"priority": 1,
-		"tags", "",
-		"slaveDelay": 0,
-		"votes": 1
-		}
 	}
 	```
 
-## RS Primary 
 <span id="rs-primary"/>
-### URI: `/rs/{id}/members/primary`
+## `/rs/{id}/members/primary`
 
 *Methods*:
 
@@ -250,7 +329,7 @@
 	  + 400 - Returned if delete was fail
 
 <span id="rs-primary-stepdown"/>
-### URI: `/rs/{id}/primary/stepdown`
+## `/rs/{id}/primary/stepdown`
 
 *Methods*:
 
@@ -270,9 +349,8 @@
 	  + 500 - if an error occurred when stepdown primary host  
 
 
-## RS Secondaries
 <span id="rs-secondaries"/>
-### URI: `/rs/{id}/secondaries`
+## `/rs/{id}/secondaries`
 
 *Methods*:
 
@@ -285,9 +363,42 @@
 	Response Example:  
            ```json
 	    {
-	     "secondaries": [{"id":
-	      "cf226ed5-9a17-4469-9588-472062ec7c87", "uri": 	"rs345:2212"},
-	      {"id": "ad19921c-6ab9-44f7-9be9-19fd5e89561d", "uri": "rs5:2212"}]
+	     "member-ef999a01-6dbb-4246-8454-b1002c817ed6": {
+		       "host": "host-ad19921c-6ab9-44f7-9be9-19fd5e89561d",
+		       "fastsync": false,
+		       "replIndexPrefetch": "all",
+		       "primary": false,
+		       "arbiterOnly": false,
+		       "hidden": false,
+		       "priority": 0,
+		       "tags": [],
+		       "slaveDelay": 0,
+		       "votes": 1
+		 },
+	     "member-14392bc5-2847-4544-8f7c-2d89604489e3": {
+		       "host": "host-517ceac1-f8ba-462f-88c7-c82e0603f5a0",
+		       "fastsync": false,
+		       "replIndexPrefetch": "all",
+		       "primary": false,
+		       "arbiterOnly": false,
+		       "hidden": false,
+		       "priority": 0,
+		       "tags": [],
+		       "slaveDelay": 0,
+		       "votes": 1
+		 },
+	     "member-bde9b8ae-0bfe-414e-b1b4-fc5fd6a23c4d": {
+		       "host": "e6294299-643e-400c-b3ed-8f4553db8a87",
+		       "fastsync": false,
+		       "replIndexPrefetch": "all",
+		       "primary": false,
+		       "arbiterOnly": false,
+		       "hidden": false,
+		       "priority": 0,
+		       "tags": [],
+		       "slaveDelay": 0,
+		       "votes": 1
+		 }
              }
            ```
 	  + 404 - Returned if the ReplicaSet not exist
@@ -301,9 +412,8 @@
 
 
 
-## RS Arbiters
 <span id="rs-arbiters"/>
-### URI: `/rs/{id}/arbiters`
+## `/rs/{id}/arbiters`
 
 *Methods*:
 
@@ -316,9 +426,42 @@
 Example:  
            ```json
     {
-      "arbiters": [
-      {"id": "cf226ed5-9a17-4469-9588-472062ec7c87", "uri": "rs345:2212"},
-      {"id": "ad19921c-6ab9-44f7-9be9-19fd5e89561d", "uri": "rs5:2212"} ]
+     "member-ef999a01-6dbb-4246-8454-b1002c817ed6": {
+		       "host": "host-ad19921c-6ab9-44f7-9be9-19fd5e89561d",
+		       "fastsync": false,
+		       "replIndexPrefetch": "all",
+		       "primary": false,
+		       "arbiterOnly": true,
+		       "hidden": false,
+		       "priority": 0,
+		       "tags": [],
+		       "slaveDelay": 0,
+		       "votes": 1
+		 },
+     "member-14392bc5-2847-4544-8f7c-2d89604489e3": {
+		       "host": "host-517ceac1-f8ba-462f-88c7-c82e0603f5a0",
+		       "fastsync": false,
+		       "replIndexPrefetch": "all",
+		       "primary": false,
+		       "arbiterOnly": true,
+		       "hidden": false,
+		       "priority": 0,
+		       "tags": [],
+		       "slaveDelay": 0,
+		       "votes": 1
+		 },
+     "member-bde9b8ae-0bfe-414e-b1b4-fc5fd6a23c4d": {
+		       "host": "e6294299-643e-400c-b3ed-8f4553db8a87",
+		       "fastsync": false,
+		       "replIndexPrefetch": "all",
+		       "primary": false,
+		       "arbiterOnly": true,
+		       "hidden": false,
+		       "priority": 0,
+		       "tags": [],
+		       "slaveDelay": 0,
+		       "votes": 1
+		 }
     }
            ```
   + 404 - Returned if the ReplicaSet not exist  
@@ -331,10 +474,8 @@ Example:
 	  + 400 - Returned if delete was fail
 
 
-
-## RS Hidden
 <span id="rs-hidden"/>
-### URI: `/rs/{id}/hidden`
+## `/rs/{id}/hidden`
 
 *Methods*:
 
@@ -345,9 +486,43 @@ Example:
 
 	Response Example:  
            ```json
-	    { "hidden": [      
-	      {"id": "cf226ed5-9a17-4469-9588-472062ec7c87", "uri": "rs345:2212"},
-	      {"id": "ad19921c-6ab9-44f7-9be9-19fd5e89561d", "uri": "rs5:2212"} ]
+	    { 
+            "member-ef999a01-6dbb-4246-8454-b1002c817ed6": {
+		       "host": "host-ad19921c-6ab9-44f7-9be9-19fd5e89561d",
+		       "fastsync": false,
+		       "replIndexPrefetch": "all",
+		       "primary": false,
+		       "arbiterOnly": false,
+		       "hidden": true,
+		       "priority": 0,
+		       "tags": [],
+		       "slaveDelay": 0,
+		       "votes": 1
+		 },
+            "member-14392bc5-2847-4544-8f7c-2d89604489e3": {
+		       "host": "host-517ceac1-f8ba-462f-88c7-c82e0603f5a0",
+		       "fastsync": false,
+		       "replIndexPrefetch": "all",
+		       "primary": false,
+		       "arbiterOnly": false,
+		       "hidden": true,
+		       "priority": 0,
+		       "tags": [],
+		       "slaveDelay": 0,
+		       "votes": 1
+		 },
+            "member-bde9b8ae-0bfe-414e-b1b4-fc5fd6a23c4d": {
+		       "host": "e6294299-643e-400c-b3ed-8f4553db8a87",
+		       "fastsync": false,
+		       "replIndexPrefetch": "all",
+		       "primary": false,
+		       "arbiterOnly": false,
+		       "hidden": true,
+		       "priority": 0,
+		       "tags": [],
+		       "slaveDelay": 0,
+		       "votes": 1
+		 }
 	    }
            ```
   	+ 404 - Returned if the ReplicaSet not exist  
