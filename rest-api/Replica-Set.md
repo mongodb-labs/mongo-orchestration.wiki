@@ -1,114 +1,161 @@
-URI: `/rs`  
-Create [ReplicaSet](http://www.mongodb.org/display/DOCS/Replica+Sets) configuration
+<span id="replica-set"/>
+### URI: `/rs`  
 
-*Methods*:  
-**POST** - create and get up new ReplicaSet
+[ReplicaSet](http://www.mongodb.org/display/DOCS/Replica+Sets) collection
 
-*Request Parameters*:
+*Methods*:
 
-+ **name** [required]          - name of replica set
-+ **secondary** *[optional]*     - number of standart secondary members.
-+ **secondaryOnly** *[optional]* - number of [Secondary-Only Members](http://docs.mongodb.org/manual/administration/replica-sets/#replica-set-secondary-only-members).
-+ **hidden** *[optional]*        - number of  [Hidden Members](http://docs.mongodb.org/manual/administration/replica-sets/#replica-set-hidden-members).
-+ **delayed** *[optional]*       - number of [Delayed Members](http://docs.mongodb.org/manual/administration/replica-sets/#replica-set-delayed-members).
-+ **arbiters** *[optional]*      - number of [Arbiters](http://docs.mongodb.org/manual/administration/replica-sets/#replica-set-arbiters).
-+ **nonVoting** *[optional]*      - number of [Non-Voting Members](http://docs.mongodb.org/manual/administration/replica-sets/#replica-set-non-voting-members).
-+ **timeout** *[optional]*      - (*default*: 320), specify how long, in seconds, a command can take before server times out.
++ **POST** - create and get up new ReplicaSet
 
-Example:
+	*Request Parameters*:
 
-    {
-      "name": "repl-1",
-      "secondary": 3,
-      "nonVoting": 1,
-      "hidden": 2,
-      "secondaryOnly": 1,
-      "timeout": 600
-    }
+	+ **members** *[optional]* - list of [members](#rs-members) ids
+	+ **cfg** *[optional]* - list of [member configuration](#rs-member-config)
+	+ **timeout** *[optional]*      - (*default*: 320), specify how long, in seconds, a command can take before server times out.
 
-    members: 8 = 1(master) + 3(secondary) + 1(nonvoting) + 2(hidden) + 1(secondaryOnly)
+	Example:
+
+	    {
+	      "members": ["member1", "member2", "member3"],
+	      "cfg": [
+		{"host": 		"ad19921c-6ab9-44f7-9be9-19fd5e89561d",
+		"arbiterOnly": true
+		},
+		{"hostCfg": 
+			{
+			"name": "mongod",
+			 "auth_key": "auth key",
+			 "timeout": 300,
+			 "options": {
+			      "nojournal": true,
+			      "smallfiles": true
+				  }
+			},
+                   "hidden": true
+		}
+		]
+	    }
 
 
-*available response representations:* 
+	*available response representations:* 
 
-  + 200 - Returned if create replica set was successful 
+	  + 200 - Returned if create replica set was successful 
 
-Example:  
+	Response Example:  
 
-    {
-      "name": "repl-1",
-      "master": {"id": "fg256ed5-9a18-4489-9590-423062ec7c87", "uri": "rsm1:2212"},
-      "secondary": [
-            {"id": "cf226ed5-9a17-4469-9588-472062ec7c87", "uri": "rs345:2212"},
-            {"id": "ad19921c-6ab9-44f7-9be9-19fd5e89561d", "uri": "rs5:2212"}
-          ],
-      "nonVoting": [{"id": "cf226ed5-9a18-4489-9590-423062ec7c87", "uri": "rs344:2212"}]
-    }
+	    {
+	      "name": "repl-1"
+	    }
 
   + 500 - Returned if create replica set was fail  
 
 
-URI: `/rs/{id}`
+### URI: `/rs/{id}`
 
-*Methods*:  
-**GET** - return info about ReplicaSet object  
+*Methods*:
 
-*available response representations:*
++ **GET** -  info about ReplicaSet object  
 
-  + 200 - application/json
+	*available response representations:*
+
+	  + 200 - application/json
  
-Example:  
+	Example:  
 
-    {
-      "name": "repl-1",
-      "master": {"id": "fg256ed5-9a18-4489-9590-423062ec7c87", "uri": "rsm1:2212"},
-      "secondary": [
-            {"id": "cf226ed5-9a17-4469-9588-472062ec7c87", "uri": "rs345:2212"},
-            {"id": "ad19921c-6ab9-44f7-9be9-19fd5e89561d", "uri": "rs5:2212"}
-          ],
-      "nonVoting": [{"id": "cf226ed5-9a18-4489-9590-423062ec7c87", "uri": "rs344:2212"}]
-    }
+	    {
+	      "name": "repl-1",
+	      "master": {"id": 	"fg256ed5-9a18-4489-9590-423062ec7c87", "uri": "rsm1:2212"},
+	      "secondary": [
+         	   {"id": "cf226ed5-9a17-4469-9588-472062ec7c87", "uri": "rs345:2212"},
+	            {"id": "ad19921c-6ab9-44f7-9be9-19fd5e89561d", "uri": "rs5:2212"}
+	          ],
+	      "nonVoting": [{"id": 	"cf226ed5-9a18-4489-9590-423062ec7c87", "uri": "rs344:2212"}]
+	    }
 
-  + 404 - Returned if the ReplicaSet not exist  
+	  + 404 - Returned if the ReplicaSet not exist  
 
-**DELETE** - remove ReplicaSet
++ **DELETE** - remove ReplicaSet
   
-*available response representations:*
+	*available response representations:*
  
-  + 204 - Returned if delete was successful 
-  + 400 - Returned if delete was fail 
+	  + 204 - Returned if delete was successful 
+	  + 400 - Returned if delete was fail 
 
+<span id="rs-members"/>
+## RS Members
 
-#### RS Hosts ####
-URI: `/rs/{id}/hosts`
+### URI: `/rs/{id}/members`
  
 *Methods*:
 
-**GET** - return list of ReplicaSets hosts
++ **POST** - add new node to replica set
+	*Request Parameters*:
 
-*available response representations:*
+	+ list of [member configuration](#rs-member-config) configurations
 
-  + 200 - application/json 
+		member options:<span id="rs-member-config"/>
 
-Example:  
+		+ **host** *[optional]* - [host](hosts#host) id
+                  + **hostCfg** *[optional]* - [host](hosts#host) config
+		+ **fastsync** *[optional]* - (default: false), perform fast of full sync.
+		+ **replIndexPrefetch** *[optional]* - (default: all),
+		+ **arbiterOnly** *[optional]* - (default: true), identifies an arbiter
+		+ **buildIndexes** *[optional]* - (default: true), determines whether the *mongod* builds indexes on this member.
+		+ **hidden** *[optinal]* - (default: false), identifies an hidden
+		+ **priority** *[optional]* - (defalult: 1), number between 0 and 1000 including decimals.
+		+ **tags** *[optional]* - (default: none), Used to represent arbitrary values for describing or tagging members for the purposes of extending write concern to allow configurable data center awareness.
+		+ **slaveDelay** *[optional]* - (defalult: 0), Describes the number of seconds “behind” the master that this replica set member should “lag”.
+		+ **votes** *[optional*] - (default: 1), Controls the number of votes a server has in a replica set election.
 
-    {
-      "master": {"id": "fg256ed5-9a18-4489-9590-423062ec7c87", "uri": "rsm1:2212"},
-      "secondary": [
-            {"id": "cf226ed5-9a17-4469-9588-472062ec7c87", "uri": "rs345:2212"},
-            {"id": "ad19921c-6ab9-44f7-9be9-19fd5e89561d", "uri": "rs5:2212"}
-          ],
-      "nonVoting": [{"id": "cf226ed5-9a18-4489-9590-423062ec7c87", "uri": "rs344:2212"}]
-    }
+	Example:
 
-  + 404 - Returned if the ReplicaSet not exist  
+	    {
+		{"hostCfg": 
+			{
+			"name": "mongod",
+			 "auth_key": "auth key",
+			 "timeout": 300,
+			 "options": {
+			      "nojournal": true,
+			      "smallfiles": true
+				  }
+			}
+		},
+		{"host": "ad14521c-645b9-dff7-9be9-19fd5e45561d"		
+		},
+		{"host": "ad19921c-6ab9-44f7-9be9-19fd5e89561d",
+		"arbiterOnly": true
+		}
+	    }
 
 
-URI: `/rs/{id}/hs`  
-see [Host](hosts) Collection
-  
-URI: `/rs/{id}/hs/{id}`  
-see [Host Object](host)  
+	*available response representations:* 
+
+	  + 200 - Returned if create replica set was successful 
+
+	Example:  
+
+	    {
+	      
+	    }
+
+
++ **GET** - return list of ReplicaSets members
+
+	*available response representations:*
+
+	  + 200 - application/json 
+
+	Example:  
+
+	    {
+	      
+	    }
+
+	  + 404 - Returned if the ReplicaSet not exist  
+
+
+
 
 #### RS Primary ####
 
