@@ -152,7 +152,7 @@
 	  + 404 - Returned if the ReplicaSet not exist  
 
 
-### URI: `/rs/{id}/members/{id}
+### URI: `/rs/{id}/members/{id}`
 
 *Methods*:
 
