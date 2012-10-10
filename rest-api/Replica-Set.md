@@ -64,12 +64,7 @@
 
 	    {
 	      "name": "repl-1",
-	      "master": {"id": 	"fg256ed5-9a18-4489-9590-423062ec7c87", "uri": "rsm1:2212"},
-	      "secondary": [
-         	   {"id": "cf226ed5-9a17-4469-9588-472062ec7c87", "uri": "rs345:2212"},
-	            {"id": "ad19921c-6ab9-44f7-9be9-19fd5e89561d", "uri": "rs5:2212"}
-	          ],
-	      "nonVoting": [{"id": 	"cf226ed5-9a18-4489-9590-423062ec7c87", "uri": "rs344:2212"}]
+	      "members": ["member1", "member2", "member3"]
 	    }
 
 	  + 404 - Returned if the ReplicaSet not exist  
@@ -131,12 +126,12 @@
 
 	*available response representations:* 
 
-	  + 200 - Returned if create replica set was successful 
+	  + 200 - Returned list of process result for each member 
 
 	Example:  
 
 	    {
-	      
+	        "result": [true, false, true]      
 	    }
 
 
@@ -149,171 +144,201 @@
 	Example:  
 
 	    {
-	      
+	      "members": ["member1", "member2", "member3"]
 	    }
 
 	  + 404 - Returned if the ReplicaSet not exist  
 
 
+### URI: `/rs/{id}/members/{id}
+
+*Methods*:
+
++ **GET** - info about member
+
+	*Request Parameters:* None
+
+	*available response representations:*
+
+	  + 200 - application/json
+
+	  Response Example
+
+	```json
+
+	{
+	"member1": {
+		"host": "ad19921c-6ab9-44f7-9be9-19fd5e89561d",
+		"fastsync": false,
+		"replIndexPrefetch": "all,
+		"primary": true,
+		"arbiterOnly": false,
+		"hidden": false,
+		"priority": 5,
+		"tags", "",
+		"slaveDelay": 0,
+		"votes": 1
+		},
+	"member2": {"host": 	"dg13421c-6ab9-44f7-9be9-19fd5e89561d",
+		"fastsync": false,
+		"replIndexPrefetch": "all,
+		"primary": false,
+		"arbiterOnly": false,
+		"hidden": false,
+		"priority": 2,
+		"tags", "",
+		"slaveDelay": 0,
+		"votes": 1
+		},
+	"member3": {"host": "rt13421c-dab9-44f7-9be9-19fd5e89561d",
+		"fastsync": false,
+		"replIndexPrefetch": "all,
+		"primary": false,
+		"arbiterOnly": false,
+		"hidden": false,
+		"priority": 1,
+		"tags", "",
+		"slaveDelay": 0,
+		"votes": 1
+		}
+	}
+	```
 
 
-#### RS Primary ####
+## RS Primary 
+<span id="rs-primary"/>
+### URI: `/rs/{id}/members/primary`
 
-URI: `/rs/{id}/primary`
+*Methods*:
 
-*Methods*:  
-**GET** - return primary [host](host) of ReplicaSet  
++ **GET** - return info about primary member
 
-Example:  
+	Example:  
 
-    {
-    "id": "ad19921c-6ab9-44f7-9be9-19fd5e89561d",
-    "uri": "192.168.1.0:2233",
-    "statuses": {"primary": true, "mongos": false, "locked": false},
-    "serverInfo": {"sysInfo": "Linux ip-10-2-29-40 2.6.21.7-2.ec2.v1.2.fc8xen #1 SMP Fri Nov 20 17:48:28 EST 2009 x86_64 BOOST_LIB_VERSION=1_49", 
-                  "version": "2.2.0", "debug": False, "maxBsonObjectSize": 16777216, "bits": 64, 
-                  "gitVersion": "f5e83eae9cfbec7fb7a071321928f00d1b0c5207"},
-    "procInfo": {"name": "mongod", "alive": true, params: {}}
-    }
-
-
-**DELETE** - remove primary host of ReplicaSet   
-
-URI: `/rs/{id}/primary/stepdown`
-
-*Methods*:  
-**PUT** - forces the primary of the replica set to relinquish its status as primary  
-*acceptable request representations:*  application/json  
-
-Request Example:
-
-    {
-      "timeout": 300
-    }
-*available response representations:*
-
-  + 200 - if the primary stepdown successfully
-
-Response Example:  
-
-    {
-    "id": "ad19921c-6ab9-44f7-9be9-19fd5e89561d",
-    "uri": "192.168.1.0:2233",
-    "statuses": {"primary": true, "mongos": false, "locked": false},
-    "serverInfo": {"sysInfo": "Linux ip-10-2-29-40 2.6.21.7-2.ec2.v1.2.fc8xen #1 SMP Fri Nov 20 17:48:28 EST 2009 x86_64 BOOST_LIB_VERSION=1_49", 
-                  "version": "2.2.0", "debug": False, "maxBsonObjectSize": 16777216, "bits": 64, 
-                  "gitVersion": "f5e83eae9cfbec7fb7a071321928f00d1b0c5207"},
-    "procInfo": {"name": "mongod", "alive": true, params: {}}
-    }
-
-  + 500 - if an error occurred when stepdown primary host  
+	    {
+		"host": "ad19921c-6ab9-44f7-9be9-19fd5e89561d",
+		"fastsync": false,
+		"replIndexPrefetch": "all,
+		"primary": true,
+		"arbiterOnly": false,
+		"hidden": false,
+		"priority": 5,
+		"tags", "",
+		"slaveDelay": 0,
+		"votes": 1
+	    }
 
 
-`/rs/{id}/primary/start`  
-`/rs/{id}/primary/stop`  
-`/rs/{id}/primary/restart`  
-see [Host Object](host)  
++ **DELETE** - remove primary host from ReplicaSet   
 
-#### RS Secondaries ####
-URI: `/rs/{id}/secondaries`
+<span id="rs-stepdown"/>
+### URI: `/rs/{id}/primary/stepdown`
 
-*Methods*:  
-**GET** - returl list of secondaries hosts
+*Methods*:
+
++ **PUT** - forces the primary of the replica set to relinquish its status as primary
+
+	*acceptable request representations:*  application/json  
+
+	Request Example:
+
+	    {
+	      "timeout": 300
+	    }
+
+	*available response representations:*
+
+	  + 200 - if the primary stepdown successfully
+	  + 500 - if an error occurred when stepdown primary host  
+
+
+## RS Secondaries
+<span id="rs-secondaries"/>
+### URI: `/rs/{id}/secondaries`
+
+*Methods*:
+
++ **GET** - returl list of secondaries hosts
  
-*available response representations:*
+	*available response representations:*
 
-  + 200 - application/json 
+	  + 200 - application/json 
 
-Example:  
+	Response Example:  
 
-    {
-      {"id": "cf226ed5-9a17-4469-9588-472062ec7c87", "uri": "rs345:2212"},
-      {"id": "ad19921c-6ab9-44f7-9be9-19fd5e89561d", "uri": "rs5:2212"}
-    }
+	    {
+	     "secondaries": ["id":
+	      "cf226ed5-9a17-4469-9588-472062ec7c87", "uri": 	"rs345:2212"},
+	      {"id": "ad19921c-6ab9-44f7-9be9-19fd5e89561d", "uri": "rs5:2212"}]
+             }
 
-  + 404 - Returned if the ReplicaSet not exist
+	  + 404 - Returned if the ReplicaSet not exist
 
-**DELETE** - remove all secondaries hosts
++ **DELETE** - remove all secondaries hosts
  
-*available response representations:*
+	*available response representations:*
 
-  + 204 - Returned if delete was successful
-  + 400 - Returned if delete was fail  
+	  + 204 - Returned if delete was successful
+	  + 400 - Returned if delete was fail  
 
 
-URI: `/rs/{id}/secondaries/random`
 
-*Methods*:  
-**GET** - return random [Host Object](host) from secondaries  
+## RS Arbiters
+<span id="rs-arbiters"/>
+### URI: `/rs/{id}/arbiters`
 
-URI: `/rs/{id}/secondaries/{id}`
+*Methods*:
 
-*Methods*:  
-**GET** -return [Host Object](host) from secondaries  
++ **GET** - return list of all arbiters for ReplicaSet  
 
-#### RS Arbiters ####
-URI: `/rs/{id}/arbiters`
+	*available response representations:*
 
-*Methods*:  
-**GET** - return list of all arbiters for ReplicaSet  
-*available response representations:*
-
-  + 200 - application/json 
+	  + 200 - application/json 
 
 Example:  
 
     {
+      "arbiters": [
       {"id": "cf226ed5-9a17-4469-9588-472062ec7c87", "uri": "rs345:2212"},
-      {"id": "ad19921c-6ab9-44f7-9be9-19fd5e89561d", "uri": "rs5:2212"}
+      {"id": "ad19921c-6ab9-44f7-9be9-19fd5e89561d", "uri": "rs5:2212"} ]
     }
 
   + 404 - Returned if the ReplicaSet not exist  
 
-**DELETE** - remove all ReplicaSets arbiters
++ **DELETE** - remove all ReplicaSets arbiters
  
-*available response representations:*
+	*available response representations:*
 
-  + 204 - Returned if delete was successful
-  + 400 - Returned if delete was fail
+	  + 204 - Returned if delete was successful
+	  + 400 - Returned if delete was fail
 
-URI: `/rs/{id}/arbiters/random`
 
-*Methods*:  
-**GET** -return random [Host Object](host) from arbiters  
 
-URI: `/rs/{id}/arbiters/{id}`
+## RS Hidden
+<span id="rs-hidden"/>
+### URI: `/rs/{id}/hidden`
 
-*Methods*:  
-**GET** -return [Host Object](host) from arbiters  
+*Methods*:
 
-#### RS Hidden ####
-URI: `/rs/{id}/hidden`
++ **GET** - returl list of all hidden hosts from ReplicaSet  
+	*available response representations:*
 
-*Methods*:  
-**GET** - returl list of all hidden hosts from ReplicaSet  
-*available response representations:*
+	  + 200 - application/json 
 
-  + 200 - application/json 
+	Response Example:  
 
-Example:  
+	    { "hidden": [      
+	      {"id": "cf226ed5-9a17-4469-9588-472062ec7c87", "uri": "rs345:2212"},
+	      {"id": "ad19921c-6ab9-44f7-9be9-19fd5e89561d", "uri": "rs5:2212"} ]
+	    }
 
-    {
-      {"id": "cf226ed5-9a17-4469-9588-472062ec7c87", "uri": "rs345:2212"},
-      {"id": "ad19921c-6ab9-44f7-9be9-19fd5e89561d", "uri": "rs5:2212"}
-    }
+  	+ 404 - Returned if the ReplicaSet not exist  
 
-  + 404 - Returned if the ReplicaSet not exist  
-
-**DELETE** - remove all hidden hosts from ReplicaSet
++ **DELETE** - remove all hidden hosts from ReplicaSet
  
-*available response representations:*
+	*available response representations:*
 
-  + 204 - Returned if delete was successful
-  + 400 - Returned if delete was fail
+	  + 204 - Returned if delete was successful
+	  + 400 - Returned if delete was fail
 
-
-URI: `/rs/{id}/hidden/random`
-
-*Methods*:  
-**GET** - return random [Host Object](host) from hidden  
 
