@@ -1,3 +1,11 @@
+##Index
++ [/hosts](#hosts)
++ [/host/{id}](#host)
++ [/hs/{id}/start](#host-start)
++ [/hs/{id}/stop](#host-stop)
++ [/hs/{id}/restart](#host-restart)
+
+##Hosts
 <span id="hosts"/>
 ### URI: `/hosts`  
 Collections contains all created hosts
