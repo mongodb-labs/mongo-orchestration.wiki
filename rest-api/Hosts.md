@@ -1,5 +1,5 @@
 <span id="hosts"/>
-## URI: `/hosts`  
+### URI: `/hosts`  
 Collections contains all created hosts
 
 *Methods*:
@@ -26,7 +26,7 @@ Collections contains all created hosts
 	+ **syncdelay** *[optional]* - (default: 60), maximum number of seconds between flushes of pending writes to disk.
 
 Request Example:  
-
+    ```json
     {
      "name": "mongod",
      "auth_key": "auth key",
@@ -36,27 +36,29 @@ Request Example:
           "smallfiles": true
       }
     }
+    ```
 
 *available response representations:*
 
   + 200 - Returned if create host was successful (return [host object](#host))  
 
 Response Example:  
-
+    ```json
     {
       "id": "ad19921c-6ab9-44f7-9be9-19fd5e89561d",
       "uri": "192.168.1.0:2233",
       "statuses": {"primary": true, "mongos": false, "locked": false},
       "serverInfo": {"sysInfo": "Linux ip-10-2-29-40 2.6.21.7-2.ec2.v1.2.fc8xen #1 SMP Fri Nov 20 17:48:28 EST 2009 x86_64 BOOST_LIB_VERSION=1_49", 
-                  "version": "2.2.0", "debug": False, "maxBsonObjectSize": 16777216, "bits": 64, 
+                  "version": "2.2.0", "debug": false, "maxBsonObjectSize": 16777216, "bits": 64, 
                   "gitVersion": "f5e83eae9cfbec7fb7a071321928f00d1b0c5207"},
-      "procInfo": {"name": "mongod", "alive": true, params: {}}
+      "procInfo": {"name": "mongod", "alive": true, "params": {}}
     }
+    ```
 
   + 500 - Returned if create host was fail  
 
 <span id="host"/>
-## URI: `/host/{id}`
+### URI: `/host/{id}`
 
 *Methods*:
 
@@ -69,16 +71,17 @@ Response Example:
 	  + 200 - application/json  
 
 	Response Example:  
-
+    ```json
         {
         "id": "ad19921c-6ab9-44f7-9be9-19fd5e89561d",
         "uri": "192.168.1.0:2233",
         "statuses": {"primary": true, "mongos": false, "locked": false},
         "serverInfo": {"sysInfo": "Linux ip-10-2-29-40 2.6.21.7-2.ec2.v1.2.fc8xen #1 SMP Fri Nov 20 17:48:28 EST 2009 x86_64 BOOST_LIB_VERSION=1_49", 
-                  "version": "2.2.0", "debug": False, "maxBsonObjectSize": 16777216, "bits": 64, 
+                  "version": "2.2.0", "debug": false, "maxBsonObjectSize": 16777216, "bits": 64, 
                   "gitVersion": "f5e83eae9cfbec7fb7a071321928f00d1b0c5207"},
-        "procInfo": {"name": "mongod", "alive": true, params: {}}
+        "procInfo": {"name": "mongod", "alive": true, "params": {}}
         }
+    ```
 
 	  + 404 - Returned if the host does not exist  
 
@@ -88,11 +91,11 @@ Response Example:
 
 	*available response representations:*
 
-		  + 204 - Returned if delete was successful
-		  + 400 - Returned if delete was fail 
+	  + 204 - Returned if delete was successful
+	  + 400 - Returned if delete was fail 
 
 <span id="host-start"/> 
-## URI: `/hs/{id}/start`
+### URI: `/hs/{id}/start`
 
 Get up host.
 
@@ -106,10 +109,12 @@ Get up host.
 
 
 Example:
-
+    ```json
     {
       "timeout": 300
     }
+    ```
+
 *available response representations:*
 
   + 200 - if the host started successfully
@@ -117,7 +122,7 @@ Example:
 
 
 <span id="host-stop"/>
-## URI: `/hs/{id}/stop`
+### URI: `/hs/{id}/stop`
 
 Stop host.
 
@@ -131,10 +136,11 @@ Stop host.
 
 
 Example:
-
+    ```json
     {
       "timeout": 300
     }
+    ```
 
 *available response representations:*
 
@@ -143,7 +149,7 @@ Example:
 
 
 <span id="host-restart"/>
-## URI: `/hs/{id}/restart`
+### URI: `/hs/{id}/restart`
 
 Restart host
 
@@ -155,12 +161,13 @@ Restart host
 
 + **timeout** *[optional]* - specify how long, in seconds, a command can take before server times out.  
 
-
 Example:
-
+    ```json
     {
       "timeout": 300
     }
+    ```
+
 *available response representations:*
 
   + 200 - if the host restarted successfully
