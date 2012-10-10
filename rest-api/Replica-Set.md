@@ -1,3 +1,16 @@
+##Index
+
++ [/rs](#replica-set)
++ [/rs/{id}](#rs-id)
++ [/rs/members](#rs-members)
++ [/rs/{id}/members/{id}](#rs-members-id)
++ [/rs/{id}/members/primary](#rs-primary)
++ [/rs/{id}/primary/stepdown](#rs-primary-stepdown)
++ [/rs/{id}/secondaries](#rs-secondaries)
++ [/rs/{id}/arbiters](#rs-arbiters)
++ [/rs/{id}/hidden](#rs-hidden)
+
+## Replica Set
 <span id="replica-set"/>
 ### URI: `/rs`  
 
@@ -50,7 +63,7 @@
            ```
   + 500 - Returned if create replica set was fail  
 
-
+<span id="rs-id" />
 ### URI: `/rs/{id}`
 
 *Methods*:
@@ -151,7 +164,7 @@
            ```
 	  + 404 - Returned if the ReplicaSet not exist  
 
-
+<span id="rs-members-id"/>
 ### URI: `/rs/{id}/members/{id}`
 
 *Methods*:
@@ -236,7 +249,7 @@
 	  + 204 - Returned if delete was successful
 	  + 400 - Returned if delete was fail
 
-<span id="rs-stepdown"/>
+<span id="rs-primary-stepdown"/>
 ### URI: `/rs/{id}/primary/stepdown`
 
 *Methods*:
