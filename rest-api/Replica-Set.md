@@ -301,7 +301,7 @@
 
     Example:
     ```json
-	    {"votes": 5}	    }
+	    {"votes": 5}
     ```
 
 	*available response representations:*
