@@ -2,6 +2,9 @@
 + [/rs/{id}](#rs-id)
 + [/rs/members](#rs-members)
 + [/rs/{id}/members/{id}](#rs-members-id)
++ [/rs/{id}/members/{id}/start](#rs-members-id-start)
++ [/rs/{id}/members/{id}/stop](#rs-members-id-stop)
++ [/rs/{id}/members/{id}/restart](#rs-members-id-restart)
 + [/rs/{id}/members/primary](#rs-primary)
 + [/rs/{id}/members/primary/stepdown](#rs-primary-stepdown)
 + [/rs/{id}/members/secondaries](#rs-secondaries)
@@ -19,17 +22,16 @@
 
 	*Request Parameters*:
 
-	+ **members** *[optional]* - list of nodes
-	+ **timeout** *[optional]*      - (*default*: 320), specify how long, in seconds, a command can take before server times out.
+	+ **members** *[optional]* - list of [member config](#rs-member-config)
+	+ **timeout** *[optional]*      - (*default*: 300*members), specify how long, in seconds, a command can take before server times out.
 
 	Example:
 ```json
 	    {
 	      "members": [
-		{"host": "ad19921c-6ab9-44f7-9be9-19fd5e89561d",
-		"arbiterOnly": true
+		{"arbiterOnly": true
 		},
-		{"hidden": true}, {}, {}
+		{"hidden": true}, {}, {}, {}
 		]
 	    } 
 ```
@@ -64,7 +66,7 @@
 	      "members": [
                    {
 		       "id": "member-ef999a01-6dbb-4246-8454-b1002c817ed6",
-		       "host": "host-ad19921c-6ab9-44f7-9be9-19fd5e89561d",
+		       "uri": "127.0.0.1:3333",
 		       "fastsync": false,
 		       "replIndexPrefetch": "all",
 		       "primary": true,
@@ -76,7 +78,7 @@
 		 },
                  {
 		       "id": "member-2a1790d3-73df-49cd-a619-45e5ea203cea",
-		       "host": "host-7f212928-0f16-418f-923b-d1d67de51aa8",
+		       "uri": "127.0.0.1:3335",
 		       "fastsync": false,
 		       "replIndexPrefetch": "all",
 		       "primary": false,
@@ -88,7 +90,7 @@
 		 },
                  {     
 		       "id": "member-c7e9b265-4f18-44f1-9d70-8a0ad244e5e3",
-		       "host": "host-6e5c15c4-0ca6-4a06-894f-69da484470ed",
+		       		       "uri": "127.0.0.1:3337",
 		       "fastsync": false,
 		       "replIndexPrefetch": "all",
 		       "primary": false,
@@ -122,7 +124,6 @@
 
 		member options:<span id="rs-member-config"/>
 
-		+ **host** *[optional]* - [host](hosts#host) id
 		+ **fastsync** *[optional]* - (default: false), perform fast of full sync.
 		+ **replIndexPrefetch** *[optional]* - (default: all),
 		+ **arbiterOnly** *[optional]* - (default: true), identifies an arbiter
@@ -135,9 +136,9 @@
 	Example:
     ```json
 	    {"nodes": [
-		{"host": "ad14521c-645b9-dff7-9be9-19fd5e45561d"},
-		{"host": "ad19921c-6ab9-44f7-9be9-19fd5e89561d", "arbiterOnly": true},
-		{}, {} ]
+		{},
+		{"arbiterOnly": true},
+		{"votes": 5}, {"votes": 3} ]
 	    }
     ```
 
@@ -150,7 +151,7 @@
            ```json
 	    {
        "member-c7e9b265-4f18-44f1-9d70-8a0ad244e5e3": {
-		       "host": "host-6e5c15c4-0ca6-4a06-894f-69da484470ed",
+		       "uri": "127.0.0.1:3333",
 		       "fastsync": false,
 		       "replIndexPrefetch": "all",
 		       "primary": false,
@@ -161,18 +162,18 @@
 		       "votes": 1
 		 },
        "member-ef999a01-6dbb-4246-8454-b1002c817ed6": {
-		       "host": "host-ad19921c-6ab9-44f7-9be9-19fd5e89561d",
+		       "uri": "127.0.0.1:3325",
 		       "fastsync": false,
 		       "replIndexPrefetch": "all",
 		       "primary": false,
-		       "arbiterOnly": false,
+		       "arbiterOnly": true,
 		       "hidden": false,
 		       "priority": 0,
 		       "slaveDelay": 0,
 		       "votes": 1
 		 },
        "member-14392bc5-2847-4544-8f7c-2d89604489e3": {
-		       "host": "host-517ceac1-f8ba-462f-88c7-c82e0603f5a0",
+		       "uri": "127.0.0.1:3636",
 		       "fastsync": false,
 		       "replIndexPrefetch": "all",
 		       "primary": false,
@@ -180,10 +181,10 @@
 		       "hidden": false,
 		       "priority": 0,
 		       "slaveDelay": 0,
-		       "votes": 1
+		       "votes": 5
 		 },
        "member-bde9b8ae-0bfe-414e-b1b4-fc5fd6a23c4d": {
-		       "host": "e6294299-643e-400c-b3ed-8f4553db8a87",
+		       "uri": "127.0.0.1:2123",
 		       "fastsync": false,
 		       "replIndexPrefetch": "all",
 		       "primary": false,
@@ -191,7 +192,7 @@
 		       "hidden": false,
 		       "priority": 0,
 		       "slaveDelay": 0,
-		       "votes": 1
+		       "votes": 3
 		 },
 	    }
            ```
@@ -206,7 +207,7 @@
            ```json
 	    {
        "member-c7e9b265-4f18-44f1-9d70-8a0ad244e5e3": {
-		       "host": "host-6e5c15c4-0ca6-4a06-894f-69da484470ed",
+		       "uri": "127.0.0.1:3536",
 		       "fastsync": false,
 		       "replIndexPrefetch": "all",
 		       "primary": false,
@@ -217,7 +218,7 @@
 		       "votes": 1
 		 },
        "member-ef999a01-6dbb-4246-8454-b1002c817ed6": {
-		       "host": "host-ad19921c-6ab9-44f7-9be9-19fd5e89561d",
+		       "uri": "127.0.0.1:3537",
 		       "fastsync": false,
 		       "replIndexPrefetch": "all",
 		       "primary": false,
@@ -228,7 +229,7 @@
 		       "votes": 1
 		 },
        "member-14392bc5-2847-4544-8f7c-2d89604489e3": {
-		       "host": "host-517ceac1-f8ba-462f-88c7-c82e0603f5a0",
+		       "uri": "127.0.0.1:3538",
 		       "fastsync": false,
 		       "replIndexPrefetch": "all",
 		       "primary": false,
@@ -239,7 +240,7 @@
 		       "votes": 1
 		 },
        "member-bde9b8ae-0bfe-414e-b1b4-fc5fd6a23c4d": {
-		       "host": "e6294299-643e-400c-b3ed-8f4553db8a87",
+		       "uri": "127.0.0.1:3539",
 		       "fastsync": false,
 		       "replIndexPrefetch": "all",
 		       "primary": false,
@@ -272,7 +273,7 @@
 	```json
 
 	{
-		"host": "host-e6294299-643e-400c-b3ed-8f4553db8a87",
+		"uri": "127.0.0.1:3536",
 		"fastsync": false,
 		"replIndexPrefetch": "all",
 		"primary": false,
@@ -283,6 +284,119 @@
 		"votes": 1
 	}
 	```
+
++ **PUT** - change member params
+
+	*Request Parameters:*
+
+	+ **fastsync** *[optional]* - (default: false), perform fast of full sync.
+	+ **replIndexPrefetch** *[optional]* - (default: all),
+	+ **arbiterOnly** *[optional]* - (default: true), identifies an arbiter
+	+ **buildIndexes** *[optional]* - (default: true), determines whether the *mongod* builds indexes on this member.
+	+ **hidden** *[optinal]* - (default: false), identifies an hidden
+	+ **priority** *[optional]* - (defalult: 1), number between 0 and 1000 including decimals.
+	+ **slaveDelay** *[optional]* - (defalult: 0), Describes the number of seconds “behind” the master that this replica set member should “lag”.
+	+ **votes** *[optional*] - (default: 1), Controls the number of votes a server has in a replica set election.
+
+	*available response representations:*
+
+	  + 200 - application/json
+
+	  Response Example
+
+	```json
+
+	{
+		"uri": "127.0.0.1:3536",
+		"fastsync": false,
+		"replIndexPrefetch": "all",
+		"primary": false,
+		"arbiterOnly": false,
+		"hidden": false,
+		"priority": 0,
+		"slaveDelay": 0,
+		"votes": 1
+	}
+	```
+
+	  + 500 - Returned if fail  
+
+<span id="rs-members-id-start"/>
+## `/rs/{id}/members/{id}/start`
+
+*Methods*:
+
++ **PUT** - get up sleeping member
+
+	*Request Parameters:*
+
+	+ **timeout** *[optional]*      - (*default*: 300), 	specify how long, in seconds, a command can take before server times out.
+
+	Example:
+```json
+	    {
+	      "timeout": 120
+	    } 
+```
+
+
+	*available response representations:*
+
+	  + 200 - if the host started successfully
+	  + 500 - if an error occurred while start host  
+
+
+
+<span id="rs-members-id-stop"/>
+## `/rs/{id}/members/{id}/stop`
+
+*Methods*:
+
++ **PUT** - stop member process
+
+	*Request Parameters:*
+
+	+ **timeout** *[optional]*      - (*default*: 300), 	specify how long, in seconds, a command can take before server times out.
+
+	Example:
+```json
+	    {
+	      "timeout": 120
+	    } 
+```
+
+
+	*available response representations:*
+
+	  + 200 - if the member stoped successfully
+	  + 500 - if an error occurred while stop member  
+
+
+<span id="rs-members-id-restart"/>
+## `/rs/{id}/members/{id}/restart`
+
+*Methods*:
+
++ **PUT** - restart member
+
+	*Request Parameters:*
+
+	+ **timeout** *[optional]*      - (*default*: 300), 	specify how long, in seconds, a command can take before server times out.
+
+	Example:
+```json
+	    {
+	      "timeout": 120
+	    } 
+```
+
+
+	*available response representations:*
+
+	  + 200 - if the memver restarted successfully
+	  + 500 - if an error occurred while restart member  
+
+
 
 <span id="rs-primary"/>
 ## `/rs/{id}/members/primary`
@@ -331,7 +445,6 @@
 
 	  + 200 - if the primary stepdown successfully
 	  + 500 - if an error occurred when stepdown primary host  
-
 
 <span id="rs-secondaries"/>
 ## `/rs/{id}/members/secondaries`
