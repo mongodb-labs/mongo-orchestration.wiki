@@ -298,6 +298,12 @@
 	+ **slaveDelay** *[optional]* - (defalult: 0), Describes the number of seconds “behind” the master that this replica set member should “lag”.
 	+ **votes** *[optional*] - (default: 1), Controls the number of votes a server has in a replica set election.
 
+
+    Example:
+    ```json
+	    {"votes": 5}	    }
+    ```
+
 	*available response representations:*
 
 	  + 200 - application/json
@@ -315,7 +321,7 @@
 		"hidden": false,
 		"priority": 0,
 		"slaveDelay": 0,
-		"votes": 1
+		"votes": 5
 	}
 	```
 
