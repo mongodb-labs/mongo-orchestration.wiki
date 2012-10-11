@@ -327,6 +327,14 @@
 
 	  + 500 - Returned if fail  
 
++ **DELETE** - remove member from replica set (stoped instances and erase all data)
+  
+	*available response representations:*
+ 
+	  + 204 - Returned if delete was successful 
+	  + 400 - Returned if delete was fail 
+
+
 <span id="rs-members-id-start"/>
 ## `/rs/{id}/members/{id}/start`
 
