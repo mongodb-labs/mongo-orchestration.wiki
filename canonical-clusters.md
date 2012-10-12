@@ -19,4 +19,7 @@ The second option is more invasive to existing tests, so I like the first better
 
 This would allow developers to use the orchestration service locally (a simple WEB UI would be nice), allow us to re-implement the matrix using the orchestration service (which defaults to known ports), and allow integration tests to use it directly.
 
-To handle different mongo versions, we can do that with environment variables or command like arguments to the service.
+To handle different mongo versions, we can do that with environment variables or command like arguments to the service.  
+
+Basically, to satisfy this requirement, need to be able to write scripts that use the orchestration service that are drop in replacements for the start/stop mongod scripts that are currently configured in jenkins: https://jenkins.10gen.com/configfiles/show?id=ScriptBuildStepConfigProvider.1325714887022 and https://jenkins.10gen.com/configfiles/show?id=ScriptBuildStepConfigProvider.1325717666721.
+
