@@ -1,164 +1,119 @@
 + [/hosts](#hosts)
-+ [/host/{id}](#host)
-+ [/hs/{id}/start](#host-start)
-+ [/hs/{id}/stop](#host-stop)
-+ [/hs/{id}/restart](#host-restart)
++ [/host/{host-id}](#host)
++ [/hs/{host-id}/start](#host-start)
++ [/hs/{host-id}/stop](#host-stop)
++ [/hs/{host-id}/restart](#host-restart)
 
 <span id="hosts"/>
-## `/hosts`  
+## <a id="hosts" href="#hosts">/hosts</a>
 Collections contains all created hosts
 
 *Methods*:
 
 + **POST**    - create and get up new host 
 
-*Request Parameters:*
- 
-+ **name** [required]      - name of process (mongod, mongos)
-+ **auth_key** *[optional]*  - authentication key
-+ **timeout** *[optional]*   - (default: 320) specify how long, in seconds, a command can take before server times out.
+    Example:  
+```javascript
+{
+  "name": "mongod",  // [required]      - name of process (mongod, mongos)
+  "auth_key": "auth key",  // [optional]  - authentication key
+  "timeout": 300,  // (default: 320) specify how long, in seconds, a command can take before server times out.
+}
+```
 
-Request Example:  
-    ```json
-    {
-     "name": "mongod",
-     "auth_key": "auth key",
-     "timeout": 300,
-    }
-    ```
-
-*available response representations:*
-
+  *available response representations:*  
   + 200 - Returned if create host was successful (return [host object](#host))  
-
-Response Example:  
-    ```json
-    {
-      "id": "ad19921c-6ab9-44f7-9be9-19fd5e89561d",
-      "uri": "192.168.1.0:2233",
-      "statuses": {"primary": true, "mongos": false, "locked": false},
-      "serverInfo": {"sysInfo": "Linux ip-10-2-29-40 2.6.21.7-2.ec2.v1.2.fc8xen #1 SMP Fri Nov 20 17:48:28 EST 2009 x86_64 BOOST_LIB_VERSION=1_49", 
-                  "version": "2.2.0", "debug": false, "maxBsonObjectSize": 16777216, "bits": 64, 
-                  "gitVersion": "f5e83eae9cfbec7fb7a071321928f00d1b0c5207"},
-      "procInfo": {"name": "mongod", "alive": true, "params": {}}
-    }
-    ```
-
+    Example:  
+```javascript
+{
+    "id": "ad19921c-6ab9-44f7-9be9-19fd5e89561d",
+    "uri": "192.168.1.0:2233",
+    "statuses": {"primary": true, "mongos": false, "locked": false},
+    "serverInfo": {"sysInfo": "Linux ip-10-2-29-40 2.6.21.7-2.ec2.v1.2.fc8xen #1 SMP Fri Nov 20 17:48:28 EST 2009 x86_64 BOOST_LIB_VERSION=1_49", 
+    "version": "2.2.0", "debug": false, "maxBsonObjectSize": 16777216, "bits": 64, 
+    "gitVersion": "f5e83eae9cfbec7fb7a071321928f00d1b0c5207"},
+    "procInfo": {"name": "mongod", "alive": true, "params": {}}
+}
+```
   + 500 - Returned if create host was fail  
 
-<span id="host"/>
-## `/host/{id}`
+## <a id="host" href="#host">/host/{host-id}</a>
 
 *Methods*:
 
 + **GET**     - info about host
 
-	*Request Parameters:* None
+  *available response representations:*
+  + 200 - application/json  
 
-	*available response representations:*
+  Example:  
+```javascript
+{
+  "id": "ad19921c-6ab9-44f7-9be9-19fd5e89561d",
+  "uri": "192.168.1.0:2233",
+  "statuses": {"primary": true, "mongos": false, "locked": false},
+  "serverInfo": {"sysInfo": "Linux ip-10-2-29-40 2.6.21.7-2.ec2.v1.2.fc8xen #1 SMP Fri Nov 20 17:48:28 EST 2009 x86_64 BOOST_LIB_VERSION=1_49", 
+  "version": "2.2.0", "debug": false, "maxBsonObjectSize": 16777216, "bits": 64, 
+  "gitVersion": "f5e83eae9cfbec7fb7a071321928f00d1b0c5207"},
+  "procInfo": {"name": "mongod", "alive": true, "params": {}}
+}
+```
+  + 404 - Returned if the host does not exist  
 
-	  + 200 - application/json  
-
-	Response Example:  
-    ```json
-        {
-        "id": "ad19921c-6ab9-44f7-9be9-19fd5e89561d",
-        "uri": "192.168.1.0:2233",
-        "statuses": {"primary": true, "mongos": false, "locked": false},
-        "serverInfo": {"sysInfo": "Linux ip-10-2-29-40 2.6.21.7-2.ec2.v1.2.fc8xen #1 SMP Fri Nov 20 17:48:28 EST 2009 x86_64 BOOST_LIB_VERSION=1_49", 
-                  "version": "2.2.0", "debug": false, "maxBsonObjectSize": 16777216, "bits": 64, 
-                  "gitVersion": "f5e83eae9cfbec7fb7a071321928f00d1b0c5207"},
-        "procInfo": {"name": "mongod", "alive": true, "params": {}}
-        }
-    ```
-
-	  + 404 - Returned if the host does not exist  
 
 + **DELETE**  - remove host with all data (log file, db files, ...)
 
-	*Request Parameters:* None
+    *available response representations:*
+    + 204 - Returned if delete was successful
+    + 400 - Returned if delete was fail 
 
-	*available response representations:*
-
-	  + 204 - Returned if delete was successful
-	  + 400 - Returned if delete was fail 
-
-<span id="host-start"/> 
-## `/hs/{id}/start`
-
+## <a id="host-start" href="#host-start">/hs/{id}/start</a>
 Get up host.
 
 *Methods*:
 
 + **PUT** - get up host  
 
-*Request Parameters*:
+    Example:
+```javascript
+{
+  "timeout": 300  // [optional] - specify how long, in seconds, a command can take before server times out.
+}
+```
 
-+ **timeout** *[optional]* - specify how long, in seconds, a command can take before server times out.  
+    *available response representations:*
+    + 200 - if the host started successfully
+    + 500 - if an error occurred when start host  
 
-
-Example:
-    ```json
-    {
-      "timeout": 300
-    }
-    ```
-
-*available response representations:*
-
-  + 200 - if the host started successfully
-  + 500 - if an error occurred when start host  
-
-
-<span id="host-stop"/>
-## `/hs/{id}/stop`
-
+## <a id="host-stop" href="#host-stop">/hs/{id}/stop</a>
 Stop host.
 
 *Methods*:
-
 + **PUT** - stop host (data files don't remove)  
 
-*Request Parameters*:
+    Example:
+```javascript
+{
+  "timeout": 300  // [optional] - specify how long, in seconds, a command can take before server times out.
+}
+```
 
-+ **timeout** *[optional]* - specify how long, in seconds, a command can take before server times out.  
+    *available response representations:*
+     + 200 - if the host stoped successfully
+     + 500 - if an error occurred when stop host  
 
-
-Example:
-    ```json
-    {
-      "timeout": 300
-    }
-    ```
-
-*available response representations:*
-
-  + 200 - if the host stoped successfully
-  + 500 - if an error occurred when stop host  
-
-
-<span id="host-restart"/>
-## `/hs/{id}/restart`
-
+## <a id="host-restart" href="#host-restart">/hs/{id}/restart</a>
 Restart host
 
 *Methods*:
-
 + **PUT** - restart host  
 
-*Request Parameters*:
-
-+ **timeout** *[optional]* - specify how long, in seconds, a command can take before server times out.  
-
-Example:
-    ```json
-    {
-      "timeout": 300
-    }
-    ```
-
-*available response representations:*
-
-  + 200 - if the host restarted successfully
-  + 500 - if an error occurred when restart host  
-
+    Example:
+```javascript
+{
+  "timeout": 300  // [optional] - specify how long, in seconds, a command can take before server times out.
+}
+```
+    *available response representations:*
+     + 200 - if the host restarted successfully
+     + 500 - if an error occurred when restart host  
