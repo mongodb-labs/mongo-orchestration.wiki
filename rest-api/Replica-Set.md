@@ -27,6 +27,7 @@
   	{"hidden": true}, 
         {}, {}, {}
       ],
+  "auth_key": "secret phrase"   // [optional]  - authentication key
   "timeout": 3000  // [optional] - (default: 300 members), specify how long, in seconds, a command can take before server times out.
 } 
 ```
@@ -57,6 +58,7 @@
 ```javascript
 {
    "repl": "repl-02f9818c-0f62-4da6-8a49-7252892ea8bc",
+   "auth_key": "secret phrase"  // authentication key
    "members": [{ "id": "member-ef999a01-6dbb-4246-8454-b1002c817ed6",  // member id
 		  "uri": "127.0.0.1:3333",  // connection uri
 		  "fastsync": false,  // perform fast of full sync.
