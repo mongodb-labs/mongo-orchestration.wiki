@@ -1,5 +1,4 @@
-+ [terms and definition](terms-and-definition)
 + [rest api](rest-api-index)
-    + [hosts](hosts)
-    + [replica set](replica-set)
-    + [shards](shards)
++ [hosts](hosts)
++ [replica set](replica-set)
++ [shards](shards)
