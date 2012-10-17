@@ -1,8 +1,8 @@
 + [/hosts](#hosts)
-+ [/host/{host-id}](#host)
-+ [/hs/{host-id}/start](#host-start)
-+ [/hs/{host-id}/stop](#host-stop)
-+ [/hs/{host-id}/restart](#host-restart)
++ [/hosts/{host-id}](#host)
++ [/hosts/{host-id}/start](#host-start)
++ [/hosts/{host-id}/stop](#host-stop)
++ [/hosts/{host-id}/restart](#host-restart)
 
 <span id="hosts"/>
 ## <a id="hosts" href="#hosts">/hosts</a>
@@ -39,7 +39,7 @@ Collections contains all created hosts
 ```
   + 500 - Returned if create host was fail  
 
-## <a id="host" href="#host">/host/{host-id}</a>
+## <a id="host" href="#host">/hosts/{host-id}</a>
 
 *Methods*:
 
@@ -69,7 +69,7 @@ Collections contains all created hosts
     + 204 - Returned if delete was successful
     + 400 - Returned if delete was fail 
 
-## <a id="host-start" href="#host-start">/hs/{id}/start</a>
+## <a id="host-start" href="#host-start">/hosts/{id}/start</a>
 Get up host.
 
 *Methods*:
@@ -87,7 +87,7 @@ Get up host.
     + 200 - if the host started successfully
     + 500 - if an error occurred when start host  
 
-## <a id="host-stop" href="#host-stop">/hs/{id}/stop</a>
+## <a id="host-stop" href="#host-stop">/hosts/{id}/stop</a>
 Stop host.
 
 *Methods*:
@@ -104,7 +104,7 @@ Stop host.
      + 200 - if the host stoped successfully
      + 500 - if an error occurred when stop host  
 
-## <a id="host-restart" href="#host-restart">/hs/{id}/restart</a>
+## <a id="host-restart" href="#host-restart">/hosts/{id}/restart</a>
 Restart host
 
 *Methods*:
