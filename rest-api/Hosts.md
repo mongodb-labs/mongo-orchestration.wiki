@@ -68,6 +68,7 @@ Collections contains all created hosts
     *available response representations:*
     + 204 - Returned if delete was successful
     + 400 - Returned if delete was fail 
+    + 404 - Returned if the host does not exist  
 
 ## <a id="host-start" href="#host-start">/hosts/{id}/start</a>
 Get up host.
@@ -86,6 +87,7 @@ Get up host.
     *available response representations:*
     + 200 - if the host started successfully
     + 500 - if an error occurred when start host  
+    + 404 - Returned if the host does not exist  
 
 ## <a id="host-stop" href="#host-stop">/hosts/{id}/stop</a>
 Stop host.
@@ -103,6 +105,7 @@ Stop host.
     *available response representations:*
      + 200 - if the host stoped successfully
      + 500 - if an error occurred when stop host  
+     + 404 - Returned if the host does not exist  
 
 ## <a id="host-restart" href="#host-restart">/hosts/{id}/restart</a>
 Restart host
@@ -119,3 +122,4 @@ Restart host
     *available response representations:*
      + 200 - if the host restarted successfully
      + 500 - if an error occurred when restart host  
+     + 404 - Returned if the host does not exist  
