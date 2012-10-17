@@ -26,13 +26,15 @@ Collections contains all created hosts
     Example:  
 ```javascript
 {
-    "id": "ad19921c-6ab9-44f7-9be9-19fd5e89561d",
-    "uri": "192.168.1.0:2233",
-    "statuses": {"primary": true, "mongos": false, "locked": false},
-    "serverInfo": {"sysInfo": "Linux ip-10-2-29-40 2.6.21.7-2.ec2.v1.2.fc8xen #1 SMP Fri Nov 20 17:48:28 EST 2009 x86_64 BOOST_LIB_VERSION=1_49", 
-    "version": "2.2.0", "debug": false, "maxBsonObjectSize": 16777216, "bits": 64, 
-    "gitVersion": "f5e83eae9cfbec7fb7a071321928f00d1b0c5207"},
-    "procInfo": {"name": "mongod", "params": {}}
+    "id": "ad19921c-6ab9-44f7-9be9-19fd5e89561d",  // host id
+    "uri": "192.168.1.0:2233",  // connection string
+    "statuses": {"primary": true, "mongos": false, "locked": false},  // host statuses
+    "serverInfo":   // information about the MongoDB server
+        {"sysInfo": "Linux ip-10-2-29-40 2.6.21.7-2.ec2.v1.2.fc8xen #1 SMP Fri Nov 20 17:48:28 EST 2009 x86_64 BOOST_LIB_VERSION=1_49", 
+         "version": "2.2.0", "debug": false, "maxBsonObjectSize": 16777216, "bits": 64, 
+         "gitVersion": "f5e83eae9cfbec7fb7a071321928f00d1b0c5207"
+        },
+    "procInfo": {"name": "mongod", "params": {}}  // information about the host instance
 }
 ```
   + 500 - Returned if create host was fail  
