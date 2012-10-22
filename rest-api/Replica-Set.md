@@ -23,8 +23,12 @@
 ```javascript
 {
   "members": // [optional] list of member config  
-      [ {"arbiterOnly": true, "procParams": {}},
-  	{"hidden": true, "procParams": {"fastsync": true}}, 
+      [ {"rsParams":{"arbiterOnly": true, "buildIndexes": false, "hidden": false, 
+                     "priority": 0, "slaveDelay": 0, "votes": 1}, 
+         "procParams": {"noprealloc": true}},
+  	{"rsParams":{"arbiterOnly": false, "buildIndexes": false, "hidden": true, 
+                     "priority": 0, "slaveDelay": 0, "votes": 1}, 
+         "procParams": {"noprealloc": true}}, 
         {}, {}, {}
       ],
   "auth_key": "secret phrase"   // [optional]  - authentication key
