@@ -23,8 +23,8 @@
 ```javascript
 {
   "members": // [optional] list of member config  
-      [ {"arbiterOnly": true},
-  	{"hidden": true}, 
+      [ {"arbiterOnly": true, "procParams": {}},
+  	{"hidden": true, "procParams": {"fastsync": true}}, 
         {}, {}, {}
       ],
   "auth_key": "secret phrase"   // [optional]  - authentication key
