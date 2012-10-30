@@ -65,43 +65,14 @@
     Example:
 ```javascript
 {
-   "repl": "repl-02f9818c-0f62-4da6-8a49-7252892ea8bc",
-   "auth_key": "secret phrase"  // authentication key
-   "members": [{ "id": "member-ef999a01-6dbb-4246-8454-b1002c817ed6",  // member id
-		  "uri": "127.0.0.1:3333",  // connection uri
-		  "fastsync": false,  // perform fast of full sync.
-		  "replIndexPrefetch": "all",  // index prefetch behavior
-		  "primary": true,  // is primary
-		  "arbiterOnly": false,  // identifies an arbiter
-		  "hidden": false,  // identifies an hidden
-		  "priority": 5,  // member priority
-		  "slaveDelay": 0,  // describes the number of seconds “behind” the master that this replica set member should “lag”.
-		  "votes": 1  // controls the number of votes a server has in a replica set election
-		 },
-                 { "id": "member-2a1790d3-73df-49cd-a619-45e5ea203cea",
-		   "uri": "127.0.0.1:3335",
-		   "fastsync": false,
-		    "replIndexPrefetch": "all",
-		    "primary": false,
-		    "arbiterOnly": true,
-		    "hidden": false,
-		    "priority": 0,
-		    "slaveDelay": 0,
-		    "votes": 1
-		 },
-                 { "id": "member-c7e9b265-4f18-44f1-9d70-8a0ad244e5e3",
-		   "uri": "127.0.0.1:3337",
-		   "fastsync": false,
-		   "replIndexPrefetch": "all",
-		   "primary": false,
-		   "arbiterOnly": false,
-		   "hidden": false,
-		   "priority": 0,
-		   "slaveDelay": 0,
-		   "votes": 1
-		 }
-              ]
-} 
+  "auth_key": "secret phrase",
+  "id": "default",
+  "members": [{"_id": 0, "host": "EPBYMINW0164T1:1029"},
+              {"_id": 1, "host": "EPBYMINW0164T1:1030"},
+              {"_id": 2, "host": "EPBYMINW0164T1:1031"},
+              {"_id": 3, "host": "EPBYMINW0164T1:1032"}
+             ]
+}
 ```
      + 404 - Returned if the ReplicaSet not exist  
 
