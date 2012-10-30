@@ -136,17 +136,21 @@
     + 200 - application/json
       Example:
 ```javascript
-{
-  "uri": "127.0.0.1:3536",
-  "fastsync": false,
-  "replIndexPrefetch": "all",
-  "primary": false,
-  "arbiterOnly": false,
-  "hidden": false,
-  "priority": 0,
-  "slaveDelay": 0,
-  "votes": 1
-}
+{"_id": 0,
+ "procInfo": { "alive": true,
+               "name": "mongod",
+               "optfile": "/tmp/mongo-7BL_DZ",
+               "params": { "dbpath": "/tmp/mongo-SsNAxJ",
+                           "nojournal": true,
+                           "noprealloc": true,
+                           "oplogSize": 10,
+                           "port": 1025,
+                           "replSet": "default",
+                           "smallfiles": true},
+               "pid": 19297},
+ "rsInfo": {"hidden": true, "primary": false, "secondary": true},
+ "statuses": {"locked": false, "mongos": false, "primary": false},
+ "uri": "EPBYMINW0164T1:1025"}
 ```
     + 404 - Returned if the member not exist
 
@@ -154,23 +158,27 @@
 
     Example:
 ```javascript
-{"votes": 5}
+{"rsParams": {"hidden": false, "priority": 5}}
 ```
     *available response representations:*
     + 200 - application/json
       Example
 ```javascript
-{
-  "uri": "127.0.0.1:3536",
-  "fastsync": false,
-  "replIndexPrefetch": "all",
-  "primary": false,
-  "arbiterOnly": false,
-  "hidden": false,
-  "priority": 0,
-  "slaveDelay": 0,
-  "votes": 5
-}
+{"_id": 0,
+ "procInfo": { "alive": True,
+               "name": "mongod",
+               "optfile": "/tmp/mongo-7BL_DZ",
+               "params": {"dbpath": "/tmp/mongo-SsNAxJ",
+                           "nojournal": true,
+                           "noprealloc": true,
+                           "oplogSize": 10,
+                           "port": 1025,
+                           "replSet": "default",
+                           "smallfiles": true},
+               "pid": 19297},
+ "rsInfo": {"primary": true, "secondary": false},
+ "statuses": {"locked": false, "mongos": false, "primary": true},
+ "uri": "EPBYMINW0164T1:1025"}
 ```
     + 500 - Returned if fail  
 
