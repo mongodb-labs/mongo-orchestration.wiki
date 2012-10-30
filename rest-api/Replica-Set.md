@@ -260,25 +260,23 @@
 
     Example:  
 ```javascript
-{
-  "uri": "127.0.0.1:2335",
-  "fastsync": false,
-  "replIndexPrefetch": "all",
-  "primary": true,
-  "arbiterOnly": false,
-  "hidden": false,
-  "priority": 5,
-  "slaveDelay": 0,
-  "votes": 1
-}
+{"_id": 2,
+ "procInfo": {"alive": True,
+               "name": "mongod",
+               "optfile": "/tmp/mongo-4AB_8X",
+               "params": {"dbpath": "/tmp/mongo-WYVmO5",
+                           "nojournal": true,
+                           "noprealloc": true,
+                           "oplogSize": 10,
+                           "port": 1028,
+                           "replSet": "default",
+                           "smallfiles": true},
+               "pid": 27188},
+ "rsInfo": {"primary": true, "secondary": false},
+ "statuses": {"locked": false, "mongos": false, "primary": true},
+ "uri": "EPBYMINW0164T1:1028"}
+
 ```
-
-+ **DELETE** - remove primary host from ReplicaSet   
-	*available response representations:*
-
-	  + 204 - Returned if delete was successful
-	  + 400 - Returned if delete was fail
-
 ## <a id="rs-primary-stepdown" href="#rs-primary-stepdown">/rs/{repl-id}/members/primary/stepdown</a>
 *Parameters*:
 + **repl-id** - string contains the replica set id
@@ -292,7 +290,7 @@
 	 Example:
 ```javascript
 {
-  "timeout": 120  // [optional] - (default: 300), specify how long, in seconds, a command can take before server times out.
+  "timeout": 120  // [optional] - (default: 60), number of seconds to avoid election to primary.
 } 
 ```
 
