@@ -315,6 +315,12 @@
   {"_id": 3, "host": "EPBYMINW0164T1:1029"}]
 ```
 
+
+	*available response representations:*
+
+	  + 200 - if the primary stepdown successfully
+	  + 500 - if an error occurred when stepdown primary host
+
 ## <a id="rs-arbiters" href="#rs-arbiters">/rs/{repl-id}/members/arbiters</a>
 *Parameters*:
 + **repl-id** - string contains the replica set id
@@ -331,6 +337,11 @@
   {"_id": 4, "host": "EPBYMINW0164T1:1032"}]
 ```
 
+	*available response representations:*
+
+	  + 200 - if the primary stepdown successfully
+	  + 500 - if an error occurred when stepdown primary host
+
 ## <a id="rs-hidden" href="#rs-hidden">/rs/{repl-id}/members/hidden</a>
 *Parameters*:
 + **repl-id** - string contains the replica set id
@@ -342,42 +353,11 @@
     + 200 - application/json 
       Example:  
 ```javascript
-{ 
-  "member-ef999a01-6dbb-4246-8454-b1002c817ed6": {
-      "uri": "127.0.0.1:2226",
-      "fastsync": false,
-      "replIndexPrefetch": "all",
-      "primary": false,
-      "arbiterOnly": false,
-      "hidden": true,
-      "priority": 0,
-      "slaveDelay": 0,
-      "votes": 1 },
-  "member-14392bc5-2847-4544-8f7c-2d89604489e3": {
-      "uri": "127.0.0.1:2221",
-      "fastsync": false,
-      "replIndexPrefetch": "all",
-      "primary": false,
-      "arbiterOnly": false,
-      "hidden": true,
-      "priority": 0,
-      "slaveDelay": 0,
-      "votes": 1 },
-  "member-bde9b8ae-0bfe-414e-b1b4-fc5fd6a23c4d": {
-      "uri": "127.0.0.1:2223",
-      "fastsync": false,
-      "replIndexPrefetch": "all",
-      "primary": false,
-      "arbiterOnly": false,
-      "hidden": true,
-      "priority": 0,
-      "slaveDelay": 0,
-      "votes": 1 }
-}
+[ {"_id": 0, "host": "EPBYMINW0164T1:1025"},
+  {"_id": 4, "host": "EPBYMINW0164T1:1032"}]
 ```
 
-+ **DELETE** - remove all hidden hosts from ReplicaSet
+	*available response representations:*
 
-    *available response representations:*
-    + 204 - Returned if delete was successful
-    + 400 - Returned if delete was fail
+	  + 200 - if the primary stepdown successfully
+	  + 500 - if an error occurred when stepdown primary host
