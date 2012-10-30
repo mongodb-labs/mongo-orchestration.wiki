@@ -22,18 +22,16 @@
     Example:
 ```javascript
 {
-  "members": // [optional] list of member config  
-      [ {"rsParams":{"arbiterOnly": true, "buildIndexes": false, "hidden": false, 
-                     "priority": 0, "slaveDelay": 0, "votes": 1}, 
-         "procParams": {"noprealloc": true}},
-  	{"rsParams":{"arbiterOnly": false, "buildIndexes": false, "hidden": true, 
-                     "priority": 0, "slaveDelay": 0, "votes": 1}, 
-         "procParams": {"noprealloc": true}}, 
-        {}, {}, {}
-      ],
+  "id": "default",  // [optional] replica set name
   "auth_key": "secret phrase"   // [optional]  - authentication key
-  "timeout": 3000  // [optional] - (default: 300 members), specify how long, in seconds, a command can take before server times out.
-} 
+  "timeout": 300  // [optional] - (default: 300), specify how long, in seconds, a command can take before server times out.
+  "members": // list of member config   
+     [ {"rsParams": {"hidden":true, "priority":0}}, 
+       {"rsParams":{"arbiterOnly":true}}, 
+       {}, // use default parameters
+       {}  // use default parameters
+     ]
+}
 ```
 
     *available response representations:*
@@ -42,7 +40,13 @@
         Example:  
 ```javascript
 {
-   "repl": "repl-02f9818c-0f62-4da6-8a49-7252892ea8bc"
+  "auth_key": "secret phrase",
+  "id": "default",
+  "members": [{"_id": 0, "host": "EPBYMINW0164T1:1029"},
+              {"_id": 1, "host": "EPBYMINW0164T1:1030"},
+              {"_id": 2, "host": "EPBYMINW0164T1:1031"},
+              {"_id": 3, "host": "EPBYMINW0164T1:1032"}
+             ]
 }
 ```
      + 500 - Returned if create replica set was fail 
