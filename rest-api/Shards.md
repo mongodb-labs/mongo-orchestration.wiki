@@ -1,1 +1,301 @@
-IN DEVELOPMENT
++ [/sh](#shard)
++ [/sh/{sh-id}](#sh-id)
++ [/sh/members](#rs-members)
++ [/sh/{sh-id}/members/{id}](#rs-members-id)
++ [/sh/{sh-id}/configservers](#sh-configservers)
++ [/sh/{sh-id}/routers](#sh_routers)
+
+## <a id="shard" href="#shard">/sh</a>
+
+[Sharding](http://docs.mongodb.org/manual/sharding/)
+
+*Methods*:
+
++ **POST** - create and get up new Shard Cluster
+
+    Example:
+```javascript
+{ 
+  "id": "shard_cluster_1",  // [optional] configuration name
+  "routers": [ {"port": 2323}, {} ], // list of routers
+  "configsvrs": [ {"port": 2315}, {}, {} ], // list of config servers
+  "members": [  // list of members
+        { 
+          "id": "sh01",  // [optional] shard name
+          "shardParams": {}  // [optional] shard configuration, host by default
+        }, 
+        { "id": "sh02", "shardParams": {"port": 2320}}, 
+        { "id": "sh-rs-01",  // replica set as member
+          "shardParams": 
+              { "id": "rs1", 
+                "members": [ {}, {}]
+              }
+        }
+  ] 
+}
+
+```
+
+    *available response representations:*
+     + 200 - Returned if create shard cluster was successful
+
+        Example:  
+```javascript
+{ "id": "shard_cluster_1",
+  "configsvrs": [ { "hostname": "127.0.1.1:2315",
+                     "id": "66b6192f-c338-47ca-8b46-0a5a81e7ab78"},
+                  { "hostname": "127.0.1.1:1032",
+                    "id": "af30b29b-c6a9-492f-b6c7-fbedc247d4d3"},
+                  { "hostname": "127.0.1.1:1033",
+                    "id": "5425a57c-7a0a-43ca-bb9d-385f91bdd39d"}],
+ "routers": [  { "hostname": "127.0.1.1:2323",
+                 "id": "9e51064c-138c-4fa6-a186-91de1b4c0254"},
+              {  "hostname": "127.0.1.1:1034",
+                 "id": "a91c86dd-d574-400e-8900-46fb96ed2c34"}
+            ],
+ "members": [
+      { "id": "sh01",  // shard name
+         "_id": "1e787c2f-5ef8-4034-8c93-50b41187fe1d", // original id (host id)
+         "isHost": True
+      },
+      { "id": "sh-rs-01", 
+        "_id": "rs1", // original configuration id (replica set id)
+        "isReplicaSet": True
+      },
+      { "id": "sh02",
+        "_id": "0c49d544-9582-4ef8-8f88-729ddd15a5cc",
+        "isHost": True}
+            ]
+}
+```
+     + 500 - Returned if create shard cluster was fail 
+
+## <a id="sh-id" href="#sh-id">/sh/{sh-id}</a>
+*Parameters*:
++ **sh id** - string contains the shard cluster id
+
+*Methods*:
+
++ **GET** -  info about configuration  
+
+    *available response representations:*
+     + 200 - application/json
+
+    Example:
+```javascript
+{ "id": "shard_cluster_1",
+  "configsvrs": [ { "hostname": "127.0.1.1:2315",
+                     "id": "66b6192f-c338-47ca-8b46-0a5a81e7ab78"},
+                  { "hostname": "127.0.1.1:1032",
+                    "id": "af30b29b-c6a9-492f-b6c7-fbedc247d4d3"},
+                  { "hostname": "127.0.1.1:1033",
+                    "id": "5425a57c-7a0a-43ca-bb9d-385f91bdd39d"}],
+ "routers": [  { "hostname": "127.0.1.1:2323",
+                 "id": "9e51064c-138c-4fa6-a186-91de1b4c0254"},
+              {  "hostname": "127.0.1.1:1034",
+                 "id": "a91c86dd-d574-400e-8900-46fb96ed2c34"}
+            ],
+ "members": [
+      { "id": "sh01",  // shard name
+         "_id": "1e787c2f-5ef8-4034-8c93-50b41187fe1d", // original id (host id)
+         "isHost": True
+      },
+      { "id": "sh-rs-01", 
+        "_id": "rs1", // original configuration id (replica set id)
+        "isReplicaSet": True
+      },
+      { "id": "sh02",
+        "_id": "0c49d544-9582-4ef8-8f88-729ddd15a5cc",
+        "isHost": True}
+            ]
+}
+```
+     + 404 - Returned if the Shard Cluster doesn't exist  
+
++ **DELETE** - remove Shard Cluster
+  
+	*available response representations:*
+ 
+	  + 204 - Returned if delete was successful 
+	  + 400 - Returned if delete was fail 
+
+## <a id="sh-members" href="#sh-members">/sh/{sh-id}/members</a>
+*Parameters*:
++ **sh-id** - string contains the shard cluster id
+
+*Methods*:
+
++ **POST** - add member to shard cluster
+
+    Example:
+```javascript
+{ "id": "sh01" }  // is host
+```
+or
+```javascript
+{ "id": "sh-rs", "shardParams": {"id": "rs7", "members": [{}, {}]}}  // is replica set
+```
+
+    *available response representations:* 
+    + 200 - Returned info about new member 
+
+       Example:  
+```javascript
+{  "id": "sh03",  // shard name
+   "_id": "179974a1-c42b-460c-84c4-7f352b4b154d",  // original host id
+   "isHost": true}
+```
+or
+```javascript
+{  "id": "sh-rs",  // shard name
+   "_id": "rs7",   // original replica set id
+   "isReplicaSet": true
+}
+```
+    + 500 - Returned if create shard cluster was fail 
+
++ **GET** - return list of Shard Cluster's members
+
+	*available response representations:*
+
+	  + 200 - application/json 
+
+	    Example:
+```javascript
+[ { "id": "sh-rs-01",
+     "_id": "rs1", 
+     "isReplicaSet": true
+  },
+  { "id": "sh-rs",,
+    "_id": "rs7",  
+    "isReplicaSet": true
+  },
+  { "id": "c66c707d-6e74-4b0a-b4db-7ade1c92ff5f",
+    "_id": "c0642fe6-85eb-4b7d-b721-300375e4518e",  
+    "isHost": true
+  },
+  { "id": "sh01",
+    "_id": "e6d3e7ae-abd2-4c4c-bb77-806b469f2619",  
+    "isHost": true
+  },
+  { "id": "sh03",
+    "_id": "179974a1-c42b-460c-84c4-7f352b4b154d",  
+    "isHost": true
+  },
+  { "id": "sh02",
+    "_id": "1420609d-d958-4180-b27e-6d8cc07bc883",  
+    "isHost": true
+  }
+]
+```
+	  + 404 - Returned if the Shard Cluster doesn't exist  
+
+## <a id="sh-members-id" href="#sh-members-id">/sh/{sh-id}/members/{member-id}</a>
+*Parameters*:
++ **sh-id** - string contains the shard cluster id
++ **member-id** - string contains the member id
+
+*Methods*:
+
++ **GET** - info about member
+    *available response representations:*
+    + 200 - application/json
+      Example:
+```javascript
+{ "id": "sh01",
+  "_id": "e6d3e7ae-abd2-4c4c-bb77-806b469f2619",
+  "isHost": True
+}
+```
+    + 404 - Returned if the member doesn't exist
+
+
++ **DELETE** - remove member from shard cluster
+  
+	*available response representations:*
+ 
+	  + 204 - application/json  
+	    Example:
+```javascript
+{ "msg": "draining started successfully",  // shard still exists
+  "ok": 1.0,
+  "shard": "sh01",
+  "state": "started"
+}
+```
+or
+```javascript
+{ "msg": "removeshard completed successfully",  // shard has removed
+  "ok": 1.0,
+  "shard": "sh01",
+  "state": "completed"
+}
+	  + 400 - Returned if delete was fail 
+
+
+## <a id="sh-configservers" href="#sh-configservers">/sh/{sh-id}/members/configservers</a>
+*Parameters*:
++ **sh-id** - string contains the shard cluster id
+
+*Methods*:
+
++ **GET** - returl list of configservers
+  
+    *available response representations:*
+    + 200 - application/json 
+      Example:  
+```javascript
+[ { "hostname": "127.0.1.1:2315",
+   "id": "a32183c6-d984-47ec-b3bb-7d7222ab825e"
+  },
+ { "hostname": "127.0.1.1:1025",
+   "id": "0eb4fa94-eeef-44cb-9d35-672ca5b60d4d"
+ },
+ { "hostname": "127.0.1.1:1026",
+   "id": "cbd6b114-fbe0-4cfd-8de2-b2b49b21c112"
+ }
+]
+```
+	*available response representations:*
+
+	  + 200 - if the primary stepdown successfully
+	  + 500 - if an error occurred when stepdown primary host
+
+## <a id="sh-routers" href="#sh-routers">/sh/{sh-id}/members/routers</a>
+*Parameters*:
++ **sh-id** - string contains the replica set id
+
+*Methods*:
+
++ **GET** - return list of all arbiters for ReplicaSet  
+
+    *available response representations:*
+    + 200 - application/json 
+     Example:  
+```javascript
+[ { "hostname": "127.0.1.1:2323",
+    "id": "003bec3d-c717-4591-9a2b-192a37aa7ec1"
+  },
+ {  "hostname": "127.0.1.1:1027",
+    "id": "2bc02907-88c7-4595-a4b1-d9355a5f76a6"
+  }
+]
+```
+
++ **POST** - add new router to shard cluster
+
+    Example:
+```javascript
+{ }
+```
+
+    *available response representations:* 
+    + 200 - Returned info about new router 
+
+       Example:  
+```javascript
+{   "hostname": "127.0.1.1:2323",
+    "id": "003bec3d-c717-4591-9a2b-192a37aa7ec1"
+}
+```
+    + 500 - Returned if create shard cluster was fail 
