@@ -3,7 +3,7 @@
 + [/sh/members](#sh-members)
 + [/sh/{sh-id}/members/{id}](#sh-members-id)
 + [/sh/{sh-id}/configservers](#sh-configservers)
-+ [/sh/{sh-id}/routers](#sh_routers)
++ [/sh/{sh-id}/routers](#sh-routers)
 
 ## <a id="shard" href="#shard">/sh</a>
 
