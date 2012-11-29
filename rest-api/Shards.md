@@ -1,7 +1,7 @@
 + [/sh](#shard)
 + [/sh/{sh-id}](#sh-id)
-+ [/sh/members](#rs-members)
-+ [/sh/{sh-id}/members/{id}](#rs-members-id)
++ [/sh/members](#sh-members)
++ [/sh/{sh-id}/members/{id}](#sh-members-id)
 + [/sh/{sh-id}/configservers](#sh-configservers)
 + [/sh/{sh-id}/routers](#sh_routers)
 
@@ -230,6 +230,7 @@ or
   "shard": "sh01",
   "state": "completed"
 }
+```
 	  + 400 - Returned if delete was fail 
 
 
