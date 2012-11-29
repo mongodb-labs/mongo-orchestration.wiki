@@ -197,7 +197,7 @@ or
 
 *Methods*:
 
-+ **GET** - info about member
++ **GET** - info about member  
     *available response representations:*
     + 200 - application/json
       Example:
