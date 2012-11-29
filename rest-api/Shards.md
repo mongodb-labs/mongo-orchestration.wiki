@@ -295,8 +295,8 @@ or
 
        Example:  
 ```javascript
-{   "hostname": "127.0.1.1:2323",
-    "id": "003bec3d-c717-4591-9a2b-192a37aa7ec1"
+{ "hostname": u'127.0.1.1:1091',
+   "id": "89b5c675-9cea-402b-a393-52dcd1353c75"
 }
 ```
     + 500 - Returned if create shard cluster was fail 
