@@ -83,13 +83,21 @@ Each of members has **two** type of parameters:
     Example:
 ```javascript
 {
-  "auth_key": "secret phrase",
-  "id": "default",
-  "members": [{"_id": 0, "host": "EPBYMINW0164T1:1029"},
-              {"_id": 1, "host": "EPBYMINW0164T1:1030"},
-              {"_id": 2, "host": "EPBYMINW0164T1:1031"},
-              {"_id": 3, "host": "EPBYMINW0164T1:1032"}
-             ]
+ "auth_key": "secret phrase",
+ "id": "default",
+ "members": [{"_id": 0,
+               "host": "localhost:3333",
+               "host_id": "0438e87a-3487-47a1-96f7-b95f533b6387"},
+              {"_id": 1,
+               "host": "localhost:3334",
+               "host_id": "aa1acb8c-bc8e-4490-acea-945be43cab04"},
+              {"_id": 2,
+               "host": "localhost:1025",
+               "host_id": "bc0bd1fd-826e-401e-8033-f3203e922621"},
+              {"_id": 3,
+               "host": "localhost:1026",
+               "host_id": "c933572d-4824-42a7-a0d9-3386335a945a"}
+           ]
 }
 ```
      + 404 - Returned if the ReplicaSet not exist  
