@@ -5,11 +5,11 @@
 + [/rs/{repl-id}/members/{id}/start](#rs-members-id-start)
 + [/rs/{repl-id}/members/{id}/stop](#rs-members-id-stop)
 + [/rs/{repl-id}/members/{id}/restart](#rs-members-id-restart)
-+ [/rs/{repl-id}/members/primary](#rs-primary)
-+ [/rs/{repl-id}/members/primary/stepdown](#rs-primary-stepdown)
-+ [/rs/{repl-id}/members/secondaries](#rs-secondaries)
-+ [/rs/{repl-id}/members/arbiters](#rs-arbiters)
-+ [/rs/{repl-id}/members/hidden](#rs-hidden)
++ [/rs/{repl-id}/primary](#rs-primary)
++ [/rs/{repl-id}/primary/stepdown](#rs-primary-stepdown)
++ [/rs/{repl-id}/secondaries](#rs-secondaries)
++ [/rs/{repl-id}/arbiters](#rs-arbiters)
++ [/rs/{repl-id}/hidden](#rs-hidden)
 
 ## <a id="replica-set" href="#replica-set">/rs</a>
 
@@ -186,20 +186,23 @@ Each of members has **two** type of parameters:
       Example:
 ```javascript
 {"_id": 0,
- "procInfo": { "alive": true,
-               "name": "mongod",
-               "optfile": "/tmp/mongo-7BL_DZ",
-               "params": { "dbpath": "/tmp/mongo-SsNAxJ",
-                           "nojournal": true,
-                           "noprealloc": true,
+ "host_id": "0438e87a-3487-47a1-96f7-b95f533b6387",
+ "procInfo": {"alive": True,
+               "name": "/usr/bin/mongod",
+               "optfile": "/tmp/mongo-uG9WXg",
+               "params": {"auth": True,
+                           "dbpath": "/tmp/mongo-3OsuAx",
+                           "keyFile": "/tmp/mongo-3OsuAx/key",
+                           "nojournal": True,
+                           "noprealloc": True,
                            "oplogSize": 10,
-                           "port": 1025,
+                           "port": 3333,
                            "replSet": "default",
-                           "smallfiles": true},
-               "pid": 19297},
- "rsInfo": {"hidden": true, "primary": false, "secondary": true},
- "statuses": {"locked": false, "mongos": false, "primary": false},
- "uri": "EPBYMINW0164T1:1025"}
+                           "smallfiles": True},
+               "pid": 32607},
+ "rsInfo": {"hidden": True, "primary": False, "secondary": True},
+ "statuses": {"locked": False, "mongos": False, "primary": False},
+ "uri": "localhost:3333"}
 ```
     + 404 - Returned if the member not exist
 
@@ -214,20 +217,23 @@ Each of members has **two** type of parameters:
       Example
 ```javascript
 {"_id": 0,
- "procInfo": { "alive": True,
-               "name": "mongod",
-               "optfile": "/tmp/mongo-7BL_DZ",
-               "params": {"dbpath": "/tmp/mongo-SsNAxJ",
-                           "nojournal": true,
-                           "noprealloc": true,
+ "host_id": "74c74524-b66b-4f04-bbbc-14d78f86961c",
+ "procInfo": {"alive": True,
+               "name": "/usr/bin/mongod",
+               "optfile": "/tmp/mongo-JV_MLO",
+               "params": {"auth": True,
+                           "dbpath": "/tmp/mongo-Yn2i5o",
+                           "keyFile": "/tmp/mongo-Yn2i5o/key",
+                           "nojournal": True,
+                           "noprealloc": True,
                            "oplogSize": 10,
-                           "port": 1025,
+                           "port": 3333,
                            "replSet": "default",
-                           "smallfiles": true},
-               "pid": 19297},
- "rsInfo": {"primary": true, "secondary": false},
- "statuses": {"locked": false, "mongos": false, "primary": true},
- "uri": "EPBYMINW0164T1:1025"}
+                           "smallfiles": True},
+               "pid": 2521},
+ "rsInfo": {"primary": True, "secondary": False},
+ "statuses": {"locked": False, "mongos": False, "primary": True},
+ "uri": "localhost:3333"}
 ```
     + 500 - Returned if fail  
 
@@ -299,7 +305,7 @@ Each of members has **two** type of parameters:
 	  + 200 - if the memver restarted successfully
 	  + 500 - if an error occurred while restart member  
 
-## <a id="rs-primary" href="#rs-primary">/rs/{repl-id}/members/primary</a>
+## <a id="rs-primary" href="#rs-primary">/rs/{repl-id}/primary</a>
 *Parameters*:
 + **repl-id** - string contains the replica set id
 
@@ -310,23 +316,26 @@ Each of members has **two** type of parameters:
     Example:  
 ```javascript
 {"_id": 2,
+ "host_id": "7be3c58c-823e-447d-b2f7-e197a96255b2",
  "procInfo": {"alive": True,
-               "name": "mongod",
-               "optfile": "/tmp/mongo-4AB_8X",
-               "params": {"dbpath": "/tmp/mongo-WYVmO5",
-                           "nojournal": true,
-                           "noprealloc": true,
+               "name": "/usr/bin/mongod",
+               "optfile": "/tmp/mongo-4DfJHa",
+               "params": {"auth": True,
+                           "dbpath": "/tmp/mongo-Ysc3IY",
+                           "keyFile": "/tmp/mongo-Ysc3IY/key",
+                           "nojournal": True,
+                           "noprealloc": True,
                            "oplogSize": 10,
-                           "port": 1028,
+                           "port": 1025,
                            "replSet": "default",
-                           "smallfiles": true},
-               "pid": 27188},
- "rsInfo": {"primary": true, "secondary": false},
- "statuses": {"locked": false, "mongos": false, "primary": true},
- "uri": "EPBYMINW0164T1:1028"}
+                           "smallfiles": True},
+               "pid": 2613},
+ "rsInfo": {"primary": True, "secondary": False},
+ "statuses": {"locked": False, "mongos": False, "primary": True},
+ "uri": "localhost:1025"}
 
 ```
-## <a id="rs-primary-stepdown" href="#rs-primary-stepdown">/rs/{repl-id}/members/primary/stepdown</a>
+## <a id="rs-primary-stepdown" href="#rs-primary-stepdown">/rs/{repl-id}/primary/stepdown</a>
 *Parameters*:
 + **repl-id** - string contains the replica set id
 
@@ -348,7 +357,7 @@ Each of members has **two** type of parameters:
 	  + 200 - if the primary stepdown successfully
 	  + 500 - if an error occurred when stepdown primary host  
 
-## <a id="rs-secondaries" href="#rs-secondaries">/rs/{repl-id}/members/secondaries</a>
+## <a id="rs-secondaries" href="#rs-secondaries">/rs/{repl-id}/secondaries</a>
 *Parameters*:
 + **repl-id** - string contains the replica set id
 
@@ -360,8 +369,12 @@ Each of members has **two** type of parameters:
     + 200 - application/json 
       Example:  
 ```javascript
-[ {"_id": 0, "host": "EPBYMINW0164T1:1025"},
-  {"_id": 3, "host": "EPBYMINW0164T1:1029"}]
+[{"_id": 3,
+  "host": "localhost:1026",
+  "host_id": "0606d2e7-0a09-4841-a5a5-95dd44f067cb"},
+ {"_id": 4,
+  "host": "localhost:4444",
+  "host_id": "c1466b1b-7b93-481d-8747-4cf5ea32d3c1"}]
 ```
 
 
@@ -370,7 +383,7 @@ Each of members has **two** type of parameters:
 	  + 200 - if the primary stepdown successfully
 	  + 500 - if an error occurred when stepdown primary host
 
-## <a id="rs-arbiters" href="#rs-arbiters">/rs/{repl-id}/members/arbiters</a>
+## <a id="rs-arbiters" href="#rs-arbiters">/rs/{repl-id}/arbiters</a>
 *Parameters*:
 + **repl-id** - string contains the replica set id
 
@@ -382,8 +395,10 @@ Each of members has **two** type of parameters:
     + 200 - application/json 
      Example:  
 ```javascript
-[ {"_id": 1, "host": "EPBYMINW0164T1:1029"},
-  {"_id": 4, "host": "EPBYMINW0164T1:1032"}]
+[{"_id": 1,
+  "host": "localhost:3334",
+  "host_id": "18792b23-269b-4508-a54f-dc47639e26ee"
+}]
 ```
 
 	*available response representations:*
@@ -391,7 +406,7 @@ Each of members has **two** type of parameters:
 	  + 200 - if the primary stepdown successfully
 	  + 500 - if an error occurred when stepdown primary host
 
-## <a id="rs-hidden" href="#rs-hidden">/rs/{repl-id}/members/hidden</a>
+## <a id="rs-hidden" href="#rs-hidden">/rs/{repl-id}/hidden</a>
 *Parameters*:
 + **repl-id** - string contains the replica set id
 
@@ -402,8 +417,10 @@ Each of members has **two** type of parameters:
     + 200 - application/json 
       Example:  
 ```javascript
-[ {"_id": 0, "host": "EPBYMINW0164T1:1025"},
-  {"_id": 4, "host": "EPBYMINW0164T1:1032"}]
+[{"_id": 4,
+  "host": "localhost:4444",
+  "host_id": "dda3d844-3633-4279-bbf5-a79a58661b60"
+}]
 ```
 
 	*available response representations:*
