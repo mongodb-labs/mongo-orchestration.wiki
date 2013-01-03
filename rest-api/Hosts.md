@@ -10,7 +10,12 @@ Collections contains all created hosts
 
 *Methods*:
 
-+ **POST**    - create and get up new host 
++ **POST**    - create and get up new host   
+**mongo-orchestration** uses specific values for some parameters for best  performance:
+```javascript
+{"noprealloc": true, "nojournal": true, "smallfiles": true, "oplogSize": 10}
+```
+default values of other params according [mongodb specs](http://docs.mongodb.org/manual/reference/configuration-options/)  
 
     Example:  
 ```javascript
