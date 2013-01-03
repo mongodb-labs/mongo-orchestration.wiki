@@ -119,18 +119,31 @@ Each of members has **two** type of parameters:
 
     Example:
 ```javascript
-{ "rsParams": { "hidden": true, "priority":0 } }
+{ "rsParams": { "hidden": true, "priority":0 }, "procParams": {"port": 4444} }
 ```
     *available response representations:* 
     + 200 - Returned list of all members 
 
        Example:  
 ```javascript
-[{"_id": 0, "host": "EPBYMINW0164T1:1025"},
- {"_id": 1, "host": "EPBYMINW0164T1:1026"},
- {"_id": 2, "host": "EPBYMINW0164T1:1027"},
- {"_id": 3, "host": "EPBYMINW0164T1:1028"},
- {"_id": 4, "host": "EPBYMINW0164T1:1029"}]
+{"_id": 4,
+ "host_id": "657b7fce-c8bf-4d61-96a3-0d4325e8ee5d",
+ "procInfo": {"alive": True,
+               "name": "/usr/bin/mongod",
+               "optfile": "/tmp/mongo-GNl2Qp",
+               "params": {"auth": True,
+                           "dbpath": "/tmp/mongo-Doob71",
+                           "keyFile": "/tmp/mongo-Doob71/key",
+                           "nojournal": True,
+                           "noprealloc": True,
+                           "oplogSize": 10,
+                           "port": 4444,
+                           "replSet": "default",
+                           "smallfiles": True},
+               "pid": 935},
+ "rsInfo": {"hidden": True, "primary": False, "secondary": True},
+ "statuses": {"locked": False, "mongos": False, "primary": False},
+ "uri": "localhost:4444"}
 ```
     + 500 - Returned if create replica set was fail 
 
