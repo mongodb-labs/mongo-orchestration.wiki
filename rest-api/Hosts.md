@@ -16,8 +16,12 @@ Collections contains all created hosts
 ```javascript
 {
   "name": "mongod",  // [required]      - name of process (mongod, mongos)
-  "auth_key": "auth key",  // [optional]  - authentication key
+  "procParams": {"port": 3333}, // [required] (default: {}) - specific configuration options http://docs.mongodb.org/manual/reference/configuration-options/
+  "auth_key": "secret",  // [optional]  - authentication key
   "timeout": 300,  // (default: 320) specify how long, in seconds, a command can take before server times out.
+  "login": "admin", // [optional] - username for the admin collection
+  "password": "adminpass", // [optional] - password
+  "autostart": true // [optional] (default: true) - autostart instance
 }
 ```
 
@@ -26,16 +30,30 @@ Collections contains all created hosts
     Example:  
 ```javascript
 {
-    "id": "ad19921c-6ab9-44f7-9be9-19fd5e89561d",  // host id
-    "uri": "192.168.1.0:2233",  // connection string
-    "statuses": {"primary": true, "mongos": false, "locked": false},  // host statuses
-    "serverInfo":   // information about the MongoDB server
-        {"sysInfo": "Linux ip-10-2-29-40 2.6.21.7-2.ec2.v1.2.fc8xen #1 SMP Fri Nov 20 17:48:28 EST 2009 x86_64 BOOST_LIB_VERSION=1_49", 
-         "version": "2.2.0", "debug": false, "maxBsonObjectSize": 16777216, "bits": 64, 
-         "gitVersion": "f5e83eae9cfbec7fb7a071321928f00d1b0c5207"
-        },
-    "procInfo": {"name": "mongod", "params": {}}  // information about the host instance
-}
+ "id": "68955ef7-7ef4-46e8-8d9c-aa570bbfe53e",
+ "procInfo": {"alive": True,
+               "name": "/usr/bin/mongod",
+               "optfile": "/tmp/mongo-a6Y0JH",
+               "params": {"auth": True,
+                           "dbpath": "/tmp/mongo-MgMvCd",
+                           "keyFile": "/tmp/mongo-MgMvCd/key",
+                           "nojournal": True,
+                           "noprealloc": True,
+                           "oplogSize": 10,
+                           "port": 3333,
+                           "smallfiles": True},
+               "pid": 8819},
+ "serverInfo": {"bits": 64,
+                 "debug": False,
+                 "gitVersion": "d6764bf8dfe0685521b8bc7b98fd1fab8cfeb5ae",
+                 "maxBsonObjectSize": 16777216,
+                 "ok": 1.0,
+                 "sysInfo": "Linux ip-10-2-29-40 2.6.21.7-2.ec2.v1.2.fc8xen #1 SMP Fri Nov 20 17:48:28 EST 2009 x86_64 BOOST_LIB_VERSION=1_49",
+                 "version": "2.2.1",
+                 "versionArray": [2, 2, 1, 0]},
+ "statuses": {"locked": False, "mongos": False, "primary": True},
+ "uri": "localhost:3333"}
+
 ```
   + 500 - Returned if create host was fail  
 
