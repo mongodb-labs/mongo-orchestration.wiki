@@ -52,33 +52,34 @@ Shard Cluster Configuration contains:
 
         Example:  
 ```javascript
-{u'configsvrs': [{u'hostname': u'localhost:2315',
-                  u'id': u'1429155e-0105-4726-8090-aa742a83a01f'},
-                 {u'hostname': u'localhost:1025',
-                  u'id': u'f0e9afa8-01c3-48b0-bb8c-27d5f8c31b58'},
-                 {u'hostname': u'localhost:1026',
-                  u'id': u'eee965a4-574e-4fe5-852a-7ed53e6e047c'}],
- u'id': u'shard_cluster_1',
- u'members': [{u'_id': u'90cefef6-c091-4ae1-90f7-e03bb51a135a',
-               u'id': u'dd2ed2bc-1a8d-49b6-a7cd-414c919a3586',
-               u'isHost': true,
-               u'tags': []},
-              {u'_id': u'0d6901ea-1064-42ac-9311-0876d070bb9c',
-               u'id': u'sh01',
-               u'isHost': true,
-               u'tags': [u'tag1', u'tag2']},
-              {u'_id': u'rs1',
-               u'id': u'sh-rs-01',
-               u'isReplicaSet': true,
-               u'tags': [u'replTag']},
-              {u'_id': u'34afd26e-3eef-4c55-ba63-7573cc7f3929',
-               u'id': u'sh02',
-               u'isHost': true,
-               u'tags': [u'otherTag']}],
- u'routers': [{u'hostname': u'localhost:2323',
-               u'id': u'e36d9885-d71b-4c16-ac58-f3b1d82a3c19'},
-              {u'hostname': u'localhost:1027',
-               u'id': u'7ed0eee0-ce7f-4ea7-ad1f-224ecbf0f082'}]}
+{"configsvrs": [{"hostname": "localhost:2315",
+                  "id": "1429155e-0105-4726-8090-aa742a83a01f"},
+                 {"hostname": "localhost:1025",
+                  "id": "f0e9afa8-01c3-48b0-bb8c-27d5f8c31b58"},
+                 {"hostname": "localhost:1026",
+                  "id": "eee965a4-574e-4fe5-852a-7ed53e6e047c"}],
+ "id": "shard_cluster_1",
+ "members": [{"_id": "90cefef6-c091-4ae1-90f7-e03bb51a135a",
+               "id": "dd2ed2bc-1a8d-49b6-a7cd-414c919a3586",
+               "isHost": true,
+               "tags": []},
+              {"_id": "0d6901ea-1064-42ac-9311-0876d070bb9c",
+               "id": "sh01",
+               "isHost": true,
+               "tags": ["tag1", "tag2"]},
+              {"_id": "rs1",
+               "id": "sh-rs-01",
+               "isReplicaSet": true,
+               "tags": ["replTag"]},
+              {"_id": "34afd26e-3eef-4c55-ba63-7573cc7f3929",
+               "id": "sh02",
+               "isHost": true,
+               "tags": ["otherTag"]}],
+ "routers": [{"hostname": "localhost:2323",
+               "id": "e36d9885-d71b-4c16-ac58-f3b1d82a3c19"},
+              {"hostname": "localhost:1027",
+               "id": "7ed0eee0-ce7f-4ea7-ad1f-224ecbf0f082"}]}
+
 ```
      + 500 - Returned if create shard cluster was fail 
 
@@ -95,32 +96,34 @@ Shard Cluster Configuration contains:
 
     Example:
 ```javascript
-{ "id": "shard_cluster_1",
-  "configsvrs": [ { "hostname": "127.0.1.1:2315",
-                     "id": "66b6192f-c338-47ca-8b46-0a5a81e7ab78"},
-                  { "hostname": "127.0.1.1:1032",
-                    "id": "af30b29b-c6a9-492f-b6c7-fbedc247d4d3"},
-                  { "hostname": "127.0.1.1:1033",
-                    "id": "5425a57c-7a0a-43ca-bb9d-385f91bdd39d"}],
- "routers": [  { "hostname": "127.0.1.1:2323",
-                 "id": "9e51064c-138c-4fa6-a186-91de1b4c0254"},
-              {  "hostname": "127.0.1.1:1034",
-                 "id": "a91c86dd-d574-400e-8900-46fb96ed2c34"}
-            ],
- "members": [
-      { "id": "sh01",  // shard name
-         "_id": "1e787c2f-5ef8-4034-8c93-50b41187fe1d", // original id (host id)
-         "isHost": True
-      },
-      { "id": "sh-rs-01", 
-        "_id": "rs1", // original configuration id (replica set id)
-        "isReplicaSet": True
-      },
-      { "id": "sh02",
-        "_id": "0c49d544-9582-4ef8-8f88-729ddd15a5cc",
-        "isHost": True}
-            ]
-}
+{"configsvrs": [{"hostname": "localhost:2315",
+                  "id": "1429155e-0105-4726-8090-aa742a83a01f"},
+                 {"hostname": "localhost:1025",
+                  "id": "f0e9afa8-01c3-48b0-bb8c-27d5f8c31b58"},
+                 {"hostname": "localhost:1026",
+                  "id": "eee965a4-574e-4fe5-852a-7ed53e6e047c"}],
+ "id": "shard_cluster_1",
+ "members": [{"_id": "90cefef6-c091-4ae1-90f7-e03bb51a135a",
+               "id": "dd2ed2bc-1a8d-49b6-a7cd-414c919a3586",
+               "isHost": true,
+               "tags": []},
+              {"_id": "0d6901ea-1064-42ac-9311-0876d070bb9c",
+               "id": "sh01",
+               "isHost": true,
+               "tags": ["tag1", "tag2"]},
+              {"_id": "rs1",
+               "id": "sh-rs-01",
+               "isReplicaSet": true,
+               "tags": ["replTag"]},
+              {"_id": "34afd26e-3eef-4c55-ba63-7573cc7f3929",
+               "id": "sh02",
+               "isHost": true,
+               "tags": ["otherTag"]}],
+ "routers": [{"hostname": "localhost:2323",
+               "id": "e36d9885-d71b-4c16-ac58-f3b1d82a3c19"},
+              {"hostname": "localhost:1027",
+               "id": "7ed0eee0-ce7f-4ea7-ad1f-224ecbf0f082"}]}
+
 ```
      + 404 - Returned if the Shard Cluster doesn't exist  
 
