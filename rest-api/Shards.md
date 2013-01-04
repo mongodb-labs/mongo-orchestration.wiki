@@ -7,7 +7,7 @@
 
 ## <a id="shard" href="#shard">/sh</a>
 
-[Sharding](http://docs.mongodb.org/manual/sharding/)
+[MongoDB Sharding Manual](http://docs.mongodb.org/manual/sharding/)
 
 *Methods*:
 
