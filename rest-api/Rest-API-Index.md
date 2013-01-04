@@ -23,6 +23,6 @@
 + [/sh](shards#wiki-shard) [POST]  
   - [/sh/{sh-id}](shards#wiki-sh-id) [GET, DELETE]  
     + [/sh/{sh-id}/members](shards#wiki-sh-members) [GET, POST]  
-      - [/sh/{sh-id}/members/{id}](shards#wiki-sh-members) [GET, DELETE]  
+      - [/sh/{sh-id}/members/{id}](shards#wiki-sh-members-id) [GET, DELETE]  
     + [/sh/{sh-id}/configservers](shards#wiki-sh-configservers) [GET]  
     + [/sh/{sh-id}/routers](shards#wiki-sh-routers) [GET, POST]  
