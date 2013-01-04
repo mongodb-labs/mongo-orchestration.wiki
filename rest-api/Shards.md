@@ -251,7 +251,7 @@ or
 	  + 400 - Returned if delete was fail 
 
 
-## <a id="sh-configservers" href="#sh-configservers">/sh/{sh-id}/members/configservers</a>
+## <a id="sh-configservers" href="#sh-configservers">/sh/{sh-id}/configservers</a>
 *Parameters*:
 + **sh-id** - string contains the shard cluster id
 
@@ -277,7 +277,7 @@ or
 	  + 200 - if the primary stepdown successfully
 	  + 500 - if an error occurred when stepdown primary host
 
-## <a id="sh-routers" href="#sh-routers">/sh/{sh-id}/members/routers</a>
+## <a id="sh-routers" href="#sh-routers">/sh/{sh-id}/routers</a>
 *Parameters*:
 + **sh-id** - string contains the replica set id
 
