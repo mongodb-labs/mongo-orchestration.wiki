@@ -15,6 +15,9 @@
 
 Shard Cluster Configuration contains:  
 + **id** - cluster name
++ **auth_key** - authentication key
++ **login** - username for the admin collection
++ **password** - password
 + **routers** - list of routers configurations
 + **configsvrs** - list of config servers configurations
 + **members** - cluster's shards
