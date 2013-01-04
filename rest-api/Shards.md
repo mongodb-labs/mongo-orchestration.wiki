@@ -11,7 +11,20 @@
 
 *Methods*:
 
-+ **POST** - create and get up new Shard Cluster
++ **POST** - create and get up new Shard Cluster  
+
+Shard Cluster Configuration contains:  
++ **id** - cluster name
++ **routers** - list of routers configurations
++ **configsvrs** - list of config servers configurations
++ **members** - cluster's shards
+  
+*routers* configuration is a [host config](hosts#wiki-hosts) with name=mongos  
+*configsvrs* configuration is a [host config](hosts#wiki-hosts) with name=mongod and configsvr=true  
+*members* configuration contains:
++ **id** - shard name 
++ **shardParams** - [host config](hosts#wiki-hosts) if shard is a host , otherwise [replicaset config](replica-set#wiki-replica-set).
+
 
     Example:
 ```javascript
