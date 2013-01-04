@@ -1,6 +1,6 @@
 + [/sh](#shard)
 + [/sh/{sh-id}](#sh-id)
-+ [/sh/members](#sh-members)
++ [/sh/{sh-id}/members](#sh-members)
 + [/sh/{sh-id}/members/{id}](#sh-members-id)
 + [/sh/{sh-id}/configservers](#sh-configservers)
 + [/sh/{sh-id}/routers](#sh-routers)
