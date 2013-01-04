@@ -14,41 +14,36 @@
 + **POST** - create and get up new Shard Cluster  
 
 Shard Cluster Configuration contains:  
-+ **id** - cluster name
-+ **auth_key** - authentication key
-+ **login** - username for the admin collection
-+ **password** - password
-+ **routers** - list of routers configurations
-+ **configsvrs** - list of config servers configurations
-+ **members** - cluster's shards
++ **id** - cluster name (optional)
++ **auth_key** - authentication key (optional)
++ **login** - username for the admin collection (optional)
++ **password** - password (optional)
++ **routers** - list of routers configurations (required, default: [{}])
++ **configsvrs** - list of config servers configurations (required, default: [{}])
++ **members** - cluster's shards (required)
   
 *routers* configuration is a [host config](hosts#wiki-hosts) with name=mongos  
 *configsvrs* configuration is a [host config](hosts#wiki-hosts) with name=mongod and configsvr=true  
 *members* configuration contains:
 + **id** - shard name 
-+ **shardParams** - [host config](hosts#wiki-hosts) if shard is a host , otherwise [replicaset config](replica-set#wiki-replica-set).
++ **shardParams** - [host config](hosts#wiki-hosts) if shard is a host , otherwise [replicaset config](replica-set#wiki-replica-set).   
+*shardParams* can contains option 'tags' as a list of shard tags.
 
 
     Example:
 ```javascript
-{ 
-  "id": "shard_cluster_1",  // [optional] configuration name
-  "routers": [ {"port": 2323}, {} ], // list of routers
-  "configsvrs": [ {"port": 2315}, {}, {} ], // list of config servers
-  "members": [  // list of members
-        { 
-          "id": "sh01",  // [optional] shard name
-          "shardParams": {}  // [optional] shard configuration, host by default
-        }, 
-        { "id": "sh02", "shardParams": {"port": 2320}}, 
-        { "id": "sh-rs-01",  // replica set as member
-          "shardParams": 
-              { "id": "rs1", 
-                "members": [ {}, {}]
-              }
-        }
-  ] 
-}
+{"id":"shard_cluster_1", 
+"auth_key": "secret", // [optional]  - authentication key
+"login": "admin", // [optional] - username for the admin collection
+"password":"adminpass",  // [optional] - password
+"routers": [{"port":2323}, {}], // list of routers
+"configsvrs": [{"port": 2315}, {}, {}], // list of config servers
+"members": [  // list of members
+    {"id": "sh01", "shardParams":{"tags": ["tag1", "tag2"]}}, // host
+    {"id": "sh02", "shardParams": {"port":2320, "tags": ["otherTag"]}}, // host
+    {"id": "sh-rs-01", "shardParams": {"id": "rs1", "tags": ["replTag"], "members": [{}, {}]}},  // replicaset
+   {} // host with deafult options
+]}
 
 ```
 
@@ -57,32 +52,33 @@ Shard Cluster Configuration contains:
 
         Example:  
 ```javascript
-{ "id": "shard_cluster_1",
-  "configsvrs": [ { "hostname": "127.0.1.1:2315",
-                     "id": "66b6192f-c338-47ca-8b46-0a5a81e7ab78"},
-                  { "hostname": "127.0.1.1:1032",
-                    "id": "af30b29b-c6a9-492f-b6c7-fbedc247d4d3"},
-                  { "hostname": "127.0.1.1:1033",
-                    "id": "5425a57c-7a0a-43ca-bb9d-385f91bdd39d"}],
- "routers": [  { "hostname": "127.0.1.1:2323",
-                 "id": "9e51064c-138c-4fa6-a186-91de1b4c0254"},
-              {  "hostname": "127.0.1.1:1034",
-                 "id": "a91c86dd-d574-400e-8900-46fb96ed2c34"}
-            ],
- "members": [
-      { "id": "sh01",  // shard name
-         "_id": "1e787c2f-5ef8-4034-8c93-50b41187fe1d", // original id (host id)
-         "isHost": True
-      },
-      { "id": "sh-rs-01", 
-        "_id": "rs1", // original configuration id (replica set id)
-        "isReplicaSet": True
-      },
-      { "id": "sh02",
-        "_id": "0c49d544-9582-4ef8-8f88-729ddd15a5cc",
-        "isHost": True}
-            ]
-}
+{u'configsvrs': [{u'hostname': u'localhost:2315',
+                  u'id': u'1429155e-0105-4726-8090-aa742a83a01f'},
+                 {u'hostname': u'localhost:1025',
+                  u'id': u'f0e9afa8-01c3-48b0-bb8c-27d5f8c31b58'},
+                 {u'hostname': u'localhost:1026',
+                  u'id': u'eee965a4-574e-4fe5-852a-7ed53e6e047c'}],
+ u'id': u'shard_cluster_1',
+ u'members': [{u'_id': u'90cefef6-c091-4ae1-90f7-e03bb51a135a',
+               u'id': u'dd2ed2bc-1a8d-49b6-a7cd-414c919a3586',
+               u'isHost': true,
+               u'tags': []},
+              {u'_id': u'0d6901ea-1064-42ac-9311-0876d070bb9c',
+               u'id': u'sh01',
+               u'isHost': true,
+               u'tags': [u'tag1', u'tag2']},
+              {u'_id': u'rs1',
+               u'id': u'sh-rs-01',
+               u'isReplicaSet': true,
+               u'tags': [u'replTag']},
+              {u'_id': u'34afd26e-3eef-4c55-ba63-7573cc7f3929',
+               u'id': u'sh02',
+               u'isHost': true,
+               u'tags': [u'otherTag']}],
+ u'routers': [{u'hostname': u'localhost:2323',
+               u'id': u'e36d9885-d71b-4c16-ac58-f3b1d82a3c19'},
+              {u'hostname': u'localhost:1027',
+               u'id': u'7ed0eee0-ce7f-4ea7-ad1f-224ecbf0f082'}]}
 ```
      + 500 - Returned if create shard cluster was fail 
 
