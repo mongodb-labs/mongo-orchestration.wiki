@@ -144,7 +144,7 @@ Shard Cluster Configuration contains:
 
     Example:
 ```javascript
-{ "id": "sh01" }  // is host
+{ "id": "sh03" }  // is host
 ```
 or
 ```javascript
@@ -156,15 +156,19 @@ or
 
        Example:  
 ```javascript
-{  "id": "sh03",  // shard name
-   "_id": "179974a1-c42b-460c-84c4-7f352b4b154d",  // original host id
-   "isHost": true}
+{"_id": "5bd0292c-485b-48c7-b67b-2b61f9137656",
+ "id": "sh03",
+ "isHost": true,
+ "tags": []}
+
 ```
 or
 ```javascript
-{  "id": "sh-rs",  // shard name
-   "_id": "rs7",   // original replica set id
-   "isReplicaSet": true
+{
+  "_id": "rs7", 
+  "id": "sh-rs", 
+  "isReplicaSet": true, 
+  "tags": []
 }
 ```
     + 500 - Returned if create shard cluster was fail 
@@ -177,30 +181,27 @@ or
 
 	    Example:
 ```javascript
-[ { "id": "sh-rs-01",
-     "_id": "rs1", 
-     "isReplicaSet": true
-  },
-  { "id": "sh-rs",,
-    "_id": "rs7",  
-    "isReplicaSet": true
-  },
-  { "id": "c66c707d-6e74-4b0a-b4db-7ade1c92ff5f",
-    "_id": "c0642fe6-85eb-4b7d-b721-300375e4518e",  
-    "isHost": true
-  },
-  { "id": "sh01",
-    "_id": "e6d3e7ae-abd2-4c4c-bb77-806b469f2619",  
-    "isHost": true
-  },
-  { "id": "sh03",
-    "_id": "179974a1-c42b-460c-84c4-7f352b4b154d",  
-    "isHost": true
-  },
-  { "id": "sh02",
-    "_id": "1420609d-d958-4180-b27e-6d8cc07bc883",  
-    "isHost": true
-  }
+[{"_id": "d9025f00-f3d1-4924-bb63-2d08c0a56b0f",
+  "id": "b5de7c5d-a853-4328-b18f-25ad3233c38c",
+  "isHost": true,
+  "tags": []},
+ {"_id": "rs1",
+  "id": "sh-rs-01",
+  "isReplicaSet": true,
+  "tags": ["replTag"]},
+ {"_id": "rs7", "id": "sh-rs", "isReplicaSet": true, "tags": []},
+ {"_id": "0f5a8d24-5233-4652-8bf5-a0799ed3ba0c",
+  "id": "sh01",
+  "isHost": true,
+  "tags": ["tag1", "tag2"]},
+ {"_id": "5bd0292c-485b-48c7-b67b-2b61f9137656",
+  "id": "sh03",
+  "isHost": true,
+  "tags": []},
+ {"_id": "ed349746-3eb6-483c-821e-5a1dc0acbfd4",
+  "id": "sh02",
+  "isHost": true,
+  "tags": ["otherTag"]}
 ]
 ```
 	  + 404 - Returned if the Shard Cluster doesn't exist  
@@ -217,9 +218,10 @@ or
     + 200 - application/json
       Example:
 ```javascript
-{ "id": "sh01",
-  "_id": "e6d3e7ae-abd2-4c4c-bb77-806b469f2619",
-  "isHost": True
+{ "_id": "0f5a8d24-5233-4652-8bf5-a0799ed3ba0c",
+  "id": "sh01",
+  "isHost": true,
+  "tags": ["tag1", "tag2"]
 }
 ```
     + 404 - Returned if the member doesn't exist
@@ -261,15 +263,13 @@ or
     + 200 - application/json 
       Example:  
 ```javascript
-[ { "hostname": "127.0.1.1:2315",
-   "id": "a32183c6-d984-47ec-b3bb-7d7222ab825e"
-  },
- { "hostname": "127.0.1.1:1025",
-   "id": "0eb4fa94-eeef-44cb-9d35-672ca5b60d4d"
- },
- { "hostname": "127.0.1.1:1026",
-   "id": "cbd6b114-fbe0-4cfd-8de2-b2b49b21c112"
- }
+[
+ {"hostname": "localhost:2315",
+  "id": "e5b737c3-ba74-455d-8d3f-968e31f66618"},
+ {"hostname": "localhost:1025",
+  "id": "9f1ff976-3693-4fac-ab27-d10e71c92422"},
+ {"hostname": "localhost:1026",
+  "id": "725dc748-a4df-4519-a9d4-05f0346da329"}
 ]
 ```
 	*available response representations:*
@@ -289,12 +289,11 @@ or
     + 200 - application/json 
      Example:  
 ```javascript
-[ { "hostname": "127.0.1.1:2323",
-    "id": "003bec3d-c717-4591-9a2b-192a37aa7ec1"
-  },
- {  "hostname": "127.0.1.1:1027",
-    "id": "2bc02907-88c7-4595-a4b1-d9355a5f76a6"
-  }
+[
+ {"hostname": "localhost:2323",
+  "id": "c37d5b66-fa36-4fc4-9508-2f17df9497b2"},
+ {"hostname": "localhost:1027",
+  "id": "a5d69ccc-75ff-4200-9add-d1212c4e9a50"}
 ]
 ```
 
@@ -302,7 +301,7 @@ or
 
     Example:
 ```javascript
-{ }
+{"port": 2121}
 ```
 
     *available response representations:* 
@@ -310,7 +309,7 @@ or
 
        Example:  
 ```javascript
-{ "hostname": u'127.0.1.1:1091',
+{ "hostname": "localhost:2121",
    "id": "89b5c675-9cea-402b-a393-52dcd1353c75"
 }
 ```
