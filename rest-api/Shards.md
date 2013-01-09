@@ -40,7 +40,7 @@ Shard Cluster Configuration contains:
 "configsvrs": [{"port": 2315}, {}, {}], // list of config servers
 "members": [  // list of members
     {"id": "sh01", "shardParams":{"tags": ["tag1", "tag2"]}}, // host
-    {"id": "sh02", "shardParams": {"port":2320, "tags": ["otherTag"]}}, // host
+    {"id": "sh02", "shardParams": {"procParams": {"port":2320}, "tags": ["otherTag"]}}, // host
     {"id": "sh-rs-01", "shardParams": {"id": "rs1", "tags": ["replTag"], "members": [{}, {}]}},  // replicaset
    {} // host with deafult options
 ]}
