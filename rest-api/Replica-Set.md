@@ -306,7 +306,7 @@ Each of members has **two** type of parameters:
 	  + 200 - if the memver restarted successfully
 	  + 500 - if an error occurred while restart member  
 
-## <a id="rs-members-id-restart" href="#rs-members-id-freeze">/rs/{repl-id}/members/{member-id}/freeze</a>
+## <a id="rs-members-id-freeze" href="#rs-members-id-freeze">/rs/{repl-id}/members/{member-id}/freeze</a>
 *Parameters*:
 + **repl-id** - string contains the replica set id
 + **member-id** - string contains the member id
