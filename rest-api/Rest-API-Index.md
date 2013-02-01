@@ -13,6 +13,7 @@
               + [/rs/{repl-id}/members/{member-id}/start](replica-set#wiki-rs-members-id-start) [PUT]
               + [/rs/{repl-id}/members/{member-id}/stop](replica-set#wiki-rs-members-id-stop) [PUT]
               + [/rs/{repl-id}/members/{member-id}/restart](replica-set#wiki-rs-members-id-restart) [PUT]
+              + [/rs/{repl-id}/members/{member-id}/freeze](replica-set#wiki-rs-members-id-freeze) [PUT]
            + [/rs/{repl-id}/primary](replica-set#wiki-rs-primary) [GET, PUT, DELETE]
            + [/rs/{repl-id}/primary/stepdown](replica-set#wiki-rs-primary-stepdown) [PUT]
            + [/rs/{repl-id}/secondaries](replica-set#wiki-rs-secondaries) [GET, DELETE]
