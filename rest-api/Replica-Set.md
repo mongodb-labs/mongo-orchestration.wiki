@@ -5,6 +5,7 @@
 + [/rs/{repl-id}/members/{id}/start](#rs-members-id-start)
 + [/rs/{repl-id}/members/{id}/stop](#rs-members-id-stop)
 + [/rs/{repl-id}/members/{id}/restart](#rs-members-id-restart)
++ [/rs/{repl-id}/members/{id}/freeze](#rs-members-id-freeze)
 + [/rs/{repl-id}/primary](#rs-primary)
 + [/rs/{repl-id}/primary/stepdown](#rs-primary-stepdown)
 + [/rs/{repl-id}/secondaries](#rs-secondaries)
@@ -304,6 +305,26 @@ Each of members has **two** type of parameters:
 
 	  + 200 - if the memver restarted successfully
 	  + 500 - if an error occurred while restart member  
+
+## <a id="rs-members-id-restart" href="#rs-members-id-freeze">/rs/{repl-id}/members/{member-id}/freeze</a>
+*Parameters*:
++ **repl-id** - string contains the replica set id
++ **member-id** - string contains the member id
+
+*Methods*:
+
++ **PUT** - freeze member
+    Example:
+```javascript
+{
+  "timeout": 120  // [optional] - (default: 60), specify the duration in seconds of this operation.
+} 
+```
+
+	*available response representations:*
+
+	  + 200 - if the member freezed successfully
+	  + 500 - if an error occurred while freeze member  
 
 ## <a id="rs-primary" href="#rs-primary">/rs/{repl-id}/primary</a>
 *Parameters*:
