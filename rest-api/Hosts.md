@@ -22,6 +22,7 @@ default values of other params according [mongodb specs](http://docs.mongodb.org
 {
   "name": "mongod",  // [required]      - name of process (mongod, mongos)
   "procParams": {"port": 3333}, // [required] (default: {}) - specific configuration options http://docs.mongodb.org/manual/reference/configuration-options/
+  "sslParams": { "sslCAFile" : "~/ca.pem" }, // [optional] - SSL options http://docs.mongodb.org/manual/administration/ssl/
   "auth_key": "secret",  // [optional]  - authentication key
   "timeout": 300,  // (default: 320) specify how long, in seconds, a command can take before server times out.
   "login": "admin", // [optional] - username for the admin collection
