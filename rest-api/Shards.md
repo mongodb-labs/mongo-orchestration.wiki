@@ -36,6 +36,7 @@ Shard Cluster Configuration contains:
 "auth_key": "secret", // [optional]  - authentication key
 "login": "admin", // [optional] - username for the admin collection
 "password":"adminpass",  // [optional] - password
+"sslParams": { "sslCAFile" : "~/ca.pem" }, // [optional] - SSL options http://docs.mongodb.org/manual/administration/ssl/
 "routers": [{"port":2323}, {}], // list of routers
 "configsvrs": [{"port": 2315}, {}, {}], // list of config servers
 "members": [  // list of members
@@ -314,3 +315,22 @@ or
 }
 ```
     + 500 - Returned if create shard cluster was fail 
+
+## <a id="sh-routers-delete" href="#sh-routers-delete">/sh/{sh-id}/routers/{router-id}</a>
+*Parameters*:
++ **router-id** - string contains the router id
+
+*Methods*:
+
++ **DELETE** - delete router from shard cluster
+
+    *available response representations:*
+    + 200 - Returned info about routers
+
+       Example: 
+```javascript
+{'ok': 1,
+ 'routers': [u'e5858165-929b-48bc-ac0d-87cf31655ea8', u'302ed013-5ce7-45e0-b5ba-132e6d52caec']}
+
+```
+    + 500 - Returned if delete router of shard cluster was fail 
