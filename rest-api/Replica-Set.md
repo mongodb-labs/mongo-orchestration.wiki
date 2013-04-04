@@ -28,10 +28,11 @@
   "login": "admin", // [optional] - username for the admin collection
   "password": "adminpass", // [optional] - password
   "timeout": 300,  // [optional] - (default: 300), specify how long, in seconds, a command can take before server times out.
+  "sslParams": { "sslCAFile" : "~/ca.pem" }, // [optional] - SSL options http://docs.mongodb.org/manual/administration/ssl/
   "members": // list of member config   
      [ {"rsParams": {"hidden":true, "priority":0}, "procParams": {"port":3333, "smallfiles": true}}, 
        {"rsParams":{"arbiterOnly":true}, "procParams": {"port": 3334}}, 
-       {}, // use default parameters
+       {"sslParams": { "sslCAFile" : "~/ca.pem" }}, // use default parameters with SSL
        {}  // use default parameters
      ]
 }
