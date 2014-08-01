@@ -79,7 +79,8 @@ Shard Cluster Configuration contains:
  "routers": [{"hostname": "localhost:2323",
                "id": "e36d9885-d71b-4c16-ac58-f3b1d82a3c19"},
               {"hostname": "localhost:1027",
-               "id": "7ed0eee0-ce7f-4ea7-ad1f-224ecbf0f082"}]}
+               "id": "7ed0eee0-ce7f-4ea7-ad1f-224ecbf0f082"}],
+ "uri": "localhost:2323,localhost:1027"}
 
 ```
      + 500 - Returned if create shard cluster was fail 
