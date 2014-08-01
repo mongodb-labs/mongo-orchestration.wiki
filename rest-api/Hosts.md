@@ -37,6 +37,7 @@ default values of other params according [mongodb specs](http://docs.mongodb.org
 ```javascript
 {
  "id": "68955ef7-7ef4-46e8-8d9c-aa570bbfe53e",
+ "orchestration": "hosts",
  "procInfo": {"alive": True,
                "name": "/usr/bin/mongod",
                "optfile": "/tmp/mongo-a6Y0JH",
