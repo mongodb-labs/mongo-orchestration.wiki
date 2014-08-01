@@ -20,6 +20,7 @@ default values of other params according [mongodb specs](http://docs.mongodb.org
     Example:  
 ```javascript
 {
+  "id": "single_mongod", // [optional]  - id of cluster, otherwise uuid will be generated for id
   "name": "mongod",  // [required]      - name of process (mongod, mongos)
   "procParams": {"port": 3333}, // [required] (default: {}) - specific configuration options http://docs.mongodb.org/manual/reference/configuration-options/
   "sslParams": { "sslCAFile" : "~/ca.pem" }, // [optional] - SSL options http://docs.mongodb.org/manual/administration/ssl/
@@ -36,7 +37,7 @@ default values of other params according [mongodb specs](http://docs.mongodb.org
     Example:  
 ```javascript
 {
- "id": "68955ef7-7ef4-46e8-8d9c-aa570bbfe53e",
+ "id": "single_mongod",
  "orchestration": "hosts",
  "procInfo": {"alive": True,
                "name": "/usr/bin/mongod",
