@@ -66,7 +66,8 @@ Each of members has **two** type of parameters:
               {"_id": 3,
                "host": "localhost:1026",
                "host_id": "c933572d-4824-42a7-a0d9-3386335a945a"}
-           ]
+           ],
+ "uri": "localhost:3333,localhost:3334,localhost:1025,localhost:1026/?replicaSet=default"
 }
 ```
      + 500 - Returned if create replica set was fail 
