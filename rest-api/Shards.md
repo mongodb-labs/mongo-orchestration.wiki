@@ -76,6 +76,7 @@ Shard Cluster Configuration contains:
                "id": "sh02",
                "isHost": true,
                "tags": ["otherTag"]}],
+ "orchestration" : "sh",
  "routers": [{"hostname": "localhost:2323",
                "id": "e36d9885-d71b-4c16-ac58-f3b1d82a3c19"},
               {"hostname": "localhost:1027",
