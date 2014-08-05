@@ -1,5 +1,6 @@
 + [terms and definition](wiki/terms-and-definition)
 + [rest api](wiki/rest-api-index)
+    + [/](wiki/base)
     + [hosts](wiki/hosts)
     + [replica set](wiki/replica-set)
     + [shards](wiki/shards)
