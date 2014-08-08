@@ -1,6 +1,6 @@
 + [/rs](#replica-set)
 + [/rs/{repl-id}](#rs-id)
-+ [/rs/members](#rs-members)
++ [/rs/{repl-id}/members](#rs-members)
 + [/rs/{repl-id}/members/{id}](#rs-members-id)
 + [/rs/{repl-id}/members/{id}/start](#rs-members-id-start)
 + [/rs/{repl-id}/members/{id}/stop](#rs-members-id-stop)
