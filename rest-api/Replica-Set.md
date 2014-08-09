@@ -386,7 +386,7 @@ Each of members has **two** type of parameters:
 
 *Methods*:
 
-+ **GET** - returl list of secondaries hosts
++ **GET** - return list of secondaries hosts
   
     *available response representations:*
     + 200 - application/json 
