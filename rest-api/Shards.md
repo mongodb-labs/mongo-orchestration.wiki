@@ -1,9 +1,10 @@
 + [/sh](#shard)
 + [/sh/{sh-id}](#sh-id)
 + [/sh/{sh-id}/members](#sh-members)
-+ [/sh/{sh-id}/members/{id}](#sh-members-id)
++ [/sh/{sh-id}/members/{id}](#sh-members-id)re
 + [/sh/{sh-id}/configservers](#sh-configservers)
 + [/sh/{sh-id}/routers](#sh-routers)
++ [/sh/{sh-id}/routers/{router-id}](#sh-routers-delete)
 
 ## <a id="shard" href="#shard">/sh</a>
 
@@ -260,7 +261,7 @@ or
 
 *Methods*:
 
-+ **GET** - returl list of configservers
++ **GET** - return list of configservers
   
     *available response representations:*
     + 200 - application/json 
