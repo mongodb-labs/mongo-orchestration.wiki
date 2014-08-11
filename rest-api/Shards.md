@@ -1,10 +1,10 @@
-+ [/sh](#shard)
-+ [/sh/{sh-id}](#sh-id)
-+ [/sh/{sh-id}/members](#sh-members)
-+ [/sh/{sh-id}/members/{member-id}](#sh-members-id)
-+ [/sh/{sh-id}/configservers](#sh-configservers)
-+ [/sh/{sh-id}/routers](#sh-routers)
-+ [/sh/{sh-id}/routers/{router-id}](#sh-routers-delete)
++ [/sh](#shard) POST
++ [/sh/{sh-id}](#sh-id) GET DELETE
++ [/sh/{sh-id}/members](#sh-members) POST GET
++ [/sh/{sh-id}/members/{member-id}](#sh-members-id) GET DELETE
++ [/sh/{sh-id}/configservers](#sh-configservers) GET
++ [/sh/{sh-id}/routers](#sh-routers) GET POST 
++ [/sh/{sh-id}/routers/{router-id}](#sh-routers-delete) DELETE
 
 ## <a name="shard" href="#shard">/sh</a>
 
