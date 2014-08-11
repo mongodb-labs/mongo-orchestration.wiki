@@ -6,7 +6,7 @@
 + [/sh/{sh-id}/routers](#sh-routers)
 + [/sh/{sh-id}/routers/{router-id}](#sh-routers-delete)
 
-## <a id="shard" href="#shard">/sh</a>
+## <a name="shard" href="#shard">/sh</a>
 
 [MongoDB Sharding Manual](http://docs.mongodb.org/manual/sharding/)
 
@@ -87,7 +87,7 @@ Shard Cluster Configuration contains:
 ```
      + 500 - Returned if create shard cluster was fail 
 
-## <a id="sh-id" href="#sh-id">/sh/{sh-id}</a>
+## <a name="sh-id" href="#sh-id">/sh/{sh-id}</a>
 *Parameters*:
 + **sh id** - string contains the shard cluster id
 
@@ -138,7 +138,7 @@ Shard Cluster Configuration contains:
 	  + 204 - Returned if delete was successful 
 	  + 400 - Returned if delete was fail 
 
-## <a id="sh-members" href="#sh-members">/sh/{sh-id}/members</a>
+## <a name="sh-members" href="#sh-members">/sh/{sh-id}/members</a>
 *Parameters*:
 + **sh-id** - string contains the shard cluster id
 
@@ -210,7 +210,7 @@ or
 ```
 	  + 404 - Returned if the Shard Cluster doesn't exist  
 
-## <a id="sh-members-id" href="#sh-members-id">/sh/{sh-id}/members/{member-id}</a>
+## <a name="sh-members-id" href="#sh-members-id">/sh/{sh-id}/members/{member-id}</a>
 *Parameters*:
 + **sh-id** - string contains the shard cluster id
 + **member-id** - string contains the member id
@@ -255,7 +255,7 @@ or
 	  + 400 - Returned if delete was fail 
 
 
-## <a id="sh-configservers" href="#sh-configservers">/sh/{sh-id}/configservers</a>
+## <a name="sh-configservers" href="#sh-configservers">/sh/{sh-id}/configservers</a>
 *Parameters*:
 + **sh-id** - string contains the shard cluster id
 
@@ -281,7 +281,7 @@ or
 	  + 200 - if the primary stepdown successfully
 	  + 500 - if an error occurred when stepdown primary host
 
-## <a id="sh-routers" href="#sh-routers">/sh/{sh-id}/routers</a>
+## <a name="sh-routers" href="#sh-routers">/sh/{sh-id}/routers</a>
 *Parameters*:
 + **sh-id** - string contains the replica set id
 
