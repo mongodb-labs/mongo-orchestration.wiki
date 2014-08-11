@@ -240,7 +240,7 @@ Each of members has **two** type of parameters:
 ```
     + 500 - Returned if fail  
 
-+ **DELETE** - remove member from replica set (stoped instances and erase all data)
++ **DELETE** - remove member from replica set (stopped instances and erase all data)
   
 	*available response representations:*
  
@@ -284,7 +284,7 @@ Each of members has **two** type of parameters:
 ```
 	*available response representations:*
 
-	  + 200 - if the member stoped successfully
+	  + 200 - if the member stopped successfully
 	  + 500 - if an error occurred while stop member  
 
 
