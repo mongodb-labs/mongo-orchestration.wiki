@@ -5,7 +5,7 @@
 + [/hosts/{host-id}/restart](#host-restart)
 
 <span id="hosts"/>
-## <a id="hosts" href="#hosts">/hosts</a>
+## <a name="hosts" href="#hosts">/hosts</a>
 Collections contains all created hosts
 
 *Methods*:
@@ -65,7 +65,7 @@ default values of other params according [mongodb specs](http://docs.mongodb.org
 ```
   + 500 - Returned if create host was fail  
 
-## <a id="host" href="#host">/hosts/{host-id}</a>
+## <a name="host" href="#host">/hosts/{host-id}</a>
 
 *Methods*:
 
@@ -96,7 +96,7 @@ default values of other params according [mongodb specs](http://docs.mongodb.org
     + 400 - Returned if delete was fail 
     + 404 - Returned if the host does not exist  
 
-## <a id="host-start" href="#host-start">/hosts/{id}/start</a>
+## <a name="host-start" href="#host-start">/hosts/{id}/start</a>
 Get up host.
 
 *Methods*:
@@ -115,7 +115,7 @@ Get up host.
     + 500 - if an error occurred when start host  
     + 404 - Returned if the host does not exist  
 
-## <a id="host-stop" href="#host-stop">/hosts/{id}/stop</a>
+## <a name="host-stop" href="#host-stop">/hosts/{id}/stop</a>
 Stop host.
 
 *Methods*:
@@ -133,7 +133,7 @@ Stop host.
      + 500 - if an error occurred when stop host  
      + 404 - Returned if the host does not exist  
 
-## <a id="host-restart" href="#host-restart">/hosts/{id}/restart</a>
+## <a name="host-restart" href="#host-restart">/hosts/{id}/restart</a>
 Restart host
 
 *Methods*:
