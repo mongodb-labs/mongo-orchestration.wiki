@@ -1,7 +1,7 @@
 + [/sh](#shard)
 + [/sh/{sh-id}](#sh-id)
 + [/sh/{sh-id}/members](#sh-members)
-+ [/sh/{sh-id}/members/{id}](#sh-members-id)re
++ [/sh/{sh-id}/members/{member-id}](#sh-members-id)
 + [/sh/{sh-id}/configservers](#sh-configservers)
 + [/sh/{sh-id}/routers](#sh-routers)
 + [/sh/{sh-id}/routers/{router-id}](#sh-routers-delete)
