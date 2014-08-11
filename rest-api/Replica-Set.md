@@ -1,16 +1,16 @@
-+ [/rs](#replica-set)
-+ [/rs/{repl-id}](#rs-id)
-+ [/rs/{repl-id}/members](#rs-members)
-+ [/rs/{repl-id}/members/{member-id}](#rs-members-id)
-+ [/rs/{repl-id}/members/{member-id}/start](#rs-members-id-start)
-+ [/rs/{repl-id}/members/{member-id}/stop](#rs-members-id-stop)
-+ [/rs/{repl-id}/members/{member-id}/restart](#rs-members-id-restart)
-+ [/rs/{repl-id}/members/{member-id}/freeze](#rs-members-id-freeze)
-+ [/rs/{repl-id}/primary](#rs-primary)
-+ [/rs/{repl-id}/primary/stepdown](#rs-primary-stepdown)
-+ [/rs/{repl-id}/secondaries](#rs-secondaries)
-+ [/rs/{repl-id}/arbiters](#rs-arbiters)
-+ [/rs/{repl-id}/hidden](#rs-hidden)
++ [/rs](#replica-set) POST
++ [/rs/{repl-id}](#rs-id) GET DELETE
++ [/rs/{repl-id}/members](#rs-members) POST GET
++ [/rs/{repl-id}/members/{member-id}](#rs-members-id) GET PUT DELETE
++ [/rs/{repl-id}/members/{member-id}/start](#rs-members-id-start) PUT
++ [/rs/{repl-id}/members/{member-id}/stop](#rs-members-id-stop) PUT
++ [/rs/{repl-id}/members/{member-id}/restart](#rs-members-id-restart) PUT
++ [/rs/{repl-id}/members/{member-id}/freeze](#rs-members-id-freeze) PUT
++ [/rs/{repl-id}/primary](#rs-primary) GET
++ [/rs/{repl-id}/primary/stepdown](#rs-primary-stepdown) PUT
++ [/rs/{repl-id}/secondaries](#rs-secondaries) GET
++ [/rs/{repl-id}/arbiters](#rs-arbiters) GET
++ [/rs/{repl-id}/hidden](#rs-hidden) GET
 
 ## <a name="replica-set" href="#replica-set">/rs</a>
 
