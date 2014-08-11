@@ -12,7 +12,7 @@
 + [/rs/{repl-id}/arbiters](#rs-arbiters)
 + [/rs/{repl-id}/hidden](#rs-hidden)
 
-## <a id="replica-set" href="#replica-set">/rs</a>
+## <a name="replica-set" href="#replica-set">/rs</a>
 
 [ReplicaSet](http://www.mongodb.org/display/DOCS/Replica+Sets) collection
 
@@ -72,7 +72,7 @@ Each of members has **two** type of parameters:
 ```
      + 500 - Returned if create replica set was fail 
 
-## <a id="rs-id" href="#rs-id">/rs/{repl-id}</a>
+## <a name="rs-id" href="#rs-id">/rs/{repl-id}</a>
 *Parameters*:
 + **repl id** - string contains the replica set id
 
@@ -112,7 +112,7 @@ Each of members has **two** type of parameters:
 	  + 204 - Returned if delete was successful 
 	  + 400 - Returned if delete was fail 
 
-## <a id="rs-members" href="#rs-members">/rs/{repl-id}/members</a>
+## <a name="rs-members" href="#rs-members">/rs/{repl-id}/members</a>
 *Parameters*:
 + **repl-id** - string contains the replica set id
 
@@ -176,7 +176,7 @@ Each of members has **two** type of parameters:
 ```
 	  + 404 - Returned if the ReplicaSet not exist  
 
-## <a id="rs-members-id" href="#rs-members-id">/rs/{repl-id}/members/{member-id}</a>
+## <a name="rs-members-id" href="#rs-members-id">/rs/{repl-id}/members/{member-id}</a>
 *Parameters*:
 + **repl-id** - string contains the replica set id
 + **member-id** - string contains the member id
@@ -248,7 +248,7 @@ Each of members has **two** type of parameters:
 	  + 400 - Returned if delete was fail 
 
 
-## <a id="rs-members-id-start" href="#rs-members-id-start">/rs/{repl-id}/members/{member-id}/start</a>
+## <a name="rs-members-id-start" href="#rs-members-id-start">/rs/{repl-id}/members/{member-id}/start</a>
 *Parameters*:
 + **repl-id** - string contains the replica set id
 + **member-id** - string contains the member id
@@ -267,7 +267,7 @@ Each of members has **two** type of parameters:
 	  + 200 - if the host started successfully
 	  + 500 - if an error occurred while start host  
 
-## <a id="rs-members-id-stop" href="#rs-members-id-stop">/rs/{repl-id}/members/{member-id}/stop</a>
+## <a name="rs-members-id-stop" href="#rs-members-id-stop">/rs/{repl-id}/members/{member-id}/stop</a>
 *Parameters*:
 + **repl-id** - string contains the replica set id
 + **member-id** - string contains the member id
@@ -288,7 +288,7 @@ Each of members has **two** type of parameters:
 	  + 500 - if an error occurred while stop member  
 
 
-## <a id="rs-members-id-restart" href="#rs-members-id-restart">/rs/{repl-id}/members/{member-id}/restart</a>
+## <a name="rs-members-id-restart" href="#rs-members-id-restart">/rs/{repl-id}/members/{member-id}/restart</a>
 *Parameters*:
 + **repl-id** - string contains the replica set id
 + **member-id** - string contains the member id
@@ -308,7 +308,7 @@ Each of members has **two** type of parameters:
 	  + 200 - if the memver restarted successfully
 	  + 500 - if an error occurred while restart member  
 
-## <a id="rs-members-id-freeze" href="#rs-members-id-freeze">/rs/{repl-id}/members/{member-id}/freeze</a>
+## <a name="rs-members-id-freeze" href="#rs-members-id-freeze">/rs/{repl-id}/members/{member-id}/freeze</a>
 *Parameters*:
 + **repl-id** - string contains the replica set id
 + **member-id** - string contains the member id
@@ -328,7 +328,7 @@ Each of members has **two** type of parameters:
 	  + 200 - if the member freezed successfully
 	  + 500 - if an error occurred while freeze member  
 
-## <a id="rs-primary" href="#rs-primary">/rs/{repl-id}/primary</a>
+## <a name="rs-primary" href="#rs-primary">/rs/{repl-id}/primary</a>
 *Parameters*:
 + **repl-id** - string contains the replica set id
 
@@ -358,7 +358,7 @@ Each of members has **two** type of parameters:
  "uri": "localhost:1025"}
 
 ```
-## <a id="rs-primary-stepdown" href="#rs-primary-stepdown">/rs/{repl-id}/primary/stepdown</a>
+## <a name="rs-primary-stepdown" href="#rs-primary-stepdown">/rs/{repl-id}/primary/stepdown</a>
 *Parameters*:
 + **repl-id** - string contains the replica set id
 
@@ -380,7 +380,7 @@ Each of members has **two** type of parameters:
 	  + 200 - if the primary stepdown successfully
 	  + 500 - if an error occurred when stepdown primary host  
 
-## <a id="rs-secondaries" href="#rs-secondaries">/rs/{repl-id}/secondaries</a>
+## <a name="rs-secondaries" href="#rs-secondaries">/rs/{repl-id}/secondaries</a>
 *Parameters*:
 + **repl-id** - string contains the replica set id
 
@@ -406,7 +406,7 @@ Each of members has **two** type of parameters:
 	  + 200 - if the primary stepdown successfully
 	  + 500 - if an error occurred when stepdown primary host
 
-## <a id="rs-arbiters" href="#rs-arbiters">/rs/{repl-id}/arbiters</a>
+## <a name="rs-arbiters" href="#rs-arbiters">/rs/{repl-id}/arbiters</a>
 *Parameters*:
 + **repl-id** - string contains the replica set id
 
@@ -429,7 +429,7 @@ Each of members has **two** type of parameters:
 	  + 200 - if the primary stepdown successfully
 	  + 500 - if an error occurred when stepdown primary host
 
-## <a id="rs-hidden" href="#rs-hidden">/rs/{repl-id}/hidden</a>
+## <a name="rs-hidden" href="#rs-hidden">/rs/{repl-id}/hidden</a>
 *Parameters*:
 + **repl-id** - string contains the replica set id
 
