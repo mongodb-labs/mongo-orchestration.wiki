@@ -319,7 +319,7 @@ or
 ```
     + 500 - Returned if create shard cluster was fail 
 
-## [/sh/{sh-id}/routers/{router-id}](#sh-routers-delete)
+## <a name="sh-routers-delete">/sh/{sh-id}/routers/{router-id}</a>
 *Parameters*:
 + **router-id** - string contains the router id
 
