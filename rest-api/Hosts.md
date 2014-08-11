@@ -1,8 +1,8 @@
-+ [/hosts](#hosts)
-+ [/hosts/{host-id}](#host)
-+ [/hosts/{host-id}/start](#host-start)
-+ [/hosts/{host-id}/stop](#host-stop)
-+ [/hosts/{host-id}/restart](#host-restart)
++ [/hosts](#hosts) POST
++ [/hosts/{host-id}](#host) GET
++ [/hosts/{host-id}/start](#host-start) PUT
++ [/hosts/{host-id}/stop](#host-stop) PUT
++ [/hosts/{host-id}/restart](#host-restart) PUT
 
 <span id="hosts"/>
 ## <a name="hosts" href="#hosts">/hosts</a>
