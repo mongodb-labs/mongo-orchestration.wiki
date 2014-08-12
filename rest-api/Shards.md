@@ -287,7 +287,7 @@ or
 
 *Methods*:
 
-+ **GET** - return list of all arbiters for ReplicaSet  
++ **GET** - return list of all routers for a sharded cluster  
 
     *available response representations:*
     + 200 - application/json 
