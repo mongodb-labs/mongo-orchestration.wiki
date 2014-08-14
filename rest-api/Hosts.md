@@ -1,4 +1,4 @@
-+ [/hosts](#hosts) POST
++ [/hosts](#hosts) POST GET
 + [/hosts/{host-id}](#host) GET
 + [/hosts/{host-id}/start](#host-start) PUT
 + [/hosts/{host-id}/stop](#host-stop) PUT
@@ -63,7 +63,18 @@ default values of other params according [mongodb specs](http://docs.mongodb.org
  "uri": "localhost:3333"}
 
 ```
+  + 500 - Returned if the Host could not be created.
+
++ **GET**    - Get a listing of all Host ids
+
+  *available response representations:*
+  + 200 - This should always be the reponse code.
+    Example:
+```javascript
+["host_1", "host_2", "host_3"]
+```
   + 500 - Returned if create host was fail  
+
 
 ## <a name="host" href="#host">/hosts/{host-id}</a>
 
