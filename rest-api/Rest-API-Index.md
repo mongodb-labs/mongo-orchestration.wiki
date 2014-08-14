@@ -1,5 +1,5 @@
 ### Hosts ###
-+ [/hosts](hosts#wiki-hosts) [POST]  
++ [/hosts](hosts#wiki-hosts) [POST, GET]  
   - [/hosts/{host-id}](hosts#wiki-host) [GET, DELETE]  
       + [/hosts/{host-id}/start](hosts#wiki-host-start) [PUT]  
       + [/hosts/{host-id}/stop](hosts#wiki-host-stop) [PUT]  
