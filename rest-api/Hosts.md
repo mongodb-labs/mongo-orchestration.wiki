@@ -20,7 +20,7 @@ default values of other params according [mongodb specs](http://docs.mongodb.org
 Example:  
 ```javascript
 {
-  "preset": "basic.json", // [optional] - configuration file on server, ex. configurations/hosts/basic.json
+  "preset": "basic.json", // [optional] - configuration file on server, e.g., configurations/hosts/basic.json
   "id": "single_mongod", // [optional]  - id of cluster, otherwise uuid will be generated for id
   "name": "mongod",  // [required]      - name of process (mongod, mongos)
   "procParams": {"port": 3333}, // [required] (default: {}) - specific configuration options http://docs.mongodb.org/manual/reference/configuration-options/
@@ -40,7 +40,7 @@ The update is a deep merge so that individual leaf values can be overridden by s
 Minimal example:  
 ```javascript
 {
-  "preset": "basic.json", // [optional] - configuration file on server, ex. configurations/hosts/basic.json
+  "preset": "basic.json", // [optional] - configuration file on server, e.g., configurations/hosts/basic.json
 }
 ```
 All parameters are supplied from the server-side configuration file.
