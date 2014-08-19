@@ -33,7 +33,9 @@ Shard Cluster Configuration contains:
 
     Example:
 ```javascript
-{"id":"shard_cluster_1", 
+{
+"preset": "basic.json", // [optional] - configuration file on server, ex. configurations/sh/basic.json
+"id":"shard_cluster_1", 
 "auth_key": "secret", // [optional]  - authentication key
 "login": "admin", // [optional] - username for the admin collection
 "password":"adminpass",  // [optional] - password
