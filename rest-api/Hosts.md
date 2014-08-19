@@ -17,7 +17,7 @@ Collections contains all created hosts
 ```
 default values of other params according [mongodb specs](http://docs.mongodb.org/manual/reference/configuration-options/)  
 
-    Example:  
+Example:  
 ```javascript
 {
   "preset": "basic.json", // [optional] - configuration file on server, ex. configurations/hosts/basic.json
@@ -32,6 +32,19 @@ default values of other params according [mongodb specs](http://docs.mongodb.org
   "autostart": true // [optional] (default: true) - autostart instance
 }
 ```
+If `preset` is specified, parameters are first loaded from the server-side configuration file,
+e.g., `configurations/hosts/basic.json`,
+and then the parameters are updated with any other supplied parameters.
+The update is a deep merge so that individual leaf values can be overridden by supplied parameters.
+
+Minimal example:  
+```javascript
+{
+  "preset": "basic.json", // [optional] - configuration file on server, ex. configurations/hosts/basic.json
+}
+```
+All parameters are supplied from the server-side configuration file.
+If `id` is not specified in the configuration file, a uuid is generated for the `id`.
 
   *available response representations:*  
   + 200 - Returned if create host was successful (return [host object](#host))  
