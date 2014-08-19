@@ -34,7 +34,7 @@ Example:
 ```
 If `preset` is specified, parameters are first loaded from the server-side configuration file,
 e.g., `configurations/hosts/basic.json`,
-and then the parameters are updated with any other supplied parameters.
+and then updated with any other supplied parameters.
 The update is a deep merge so that individual leaf values can be overridden by supplied parameters.
 
 Minimal example:  
