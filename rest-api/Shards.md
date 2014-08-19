@@ -34,19 +34,19 @@ Shard Cluster Configuration contains:
     Example:
 ```javascript
 {
-"preset": "basic.json", // [optional] - configuration file on server, ex. configurations/sh/basic.json
-"id":"shard_cluster_1", 
-"auth_key": "secret", // [optional]  - authentication key
-"login": "admin", // [optional] - username for the admin collection
-"password":"adminpass",  // [optional] - password
-"sslParams": { "sslCAFile" : "~/ca.pem" }, // [optional] - SSL options http://docs.mongodb.org/manual/administration/ssl/
-"routers": [{"port":2323}, {}], // list of routers
-"configsvrs": [{"port": 2315}, {}, {}], // list of config servers
-"members": [  // list of members
-    {"id": "sh01", "shardParams":{"tags": ["tag1", "tag2"]}}, // host
-    {"id": "sh02", "shardParams": {"procParams": {"port":2320}, "tags": ["otherTag"]}}, // host
-    {"id": "sh-rs-01", "shardParams": {"id": "rs1", "tags": ["replTag"], "members": [{}, {}]}},  // replicaset
-   {} // host with deafult options
+  "preset": "basic.json", // [optional] - configuration file on server, ex. configurations/sh/basic.json
+  "id":"shard_cluster_1", // [optional]
+  "auth_key": "secret", // [optional]  - authentication key
+  "login": "admin", // [optional] - username for the admin collection
+  "password":"adminpass",  // [optional] - password
+  "sslParams": { "sslCAFile" : "~/ca.pem" }, // [optional] - SSL options http://docs.mongodb.org/manual/administration/ssl/
+  "routers": [{"port":2323}, {}], // list of routers
+  "configsvrs": [{"port": 2315}, {}, {}], // list of config servers
+  "members": [  // list of members
+      {"id": "sh01", "shardParams":{"tags": ["tag1", "tag2"]}}, // host
+      {"id": "sh02", "shardParams": {"procParams": {"port":2320}, "tags": ["otherTag"]}}, // host
+      {"id": "sh-rs-01", "shardParams": {"id": "rs1", "tags": ["replTag"], "members": [{}, {}]}},  // replicaset
+   {} // host with default options
 ]}
 
 ```
