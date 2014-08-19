@@ -23,7 +23,7 @@
     Example:
 ```javascript
 {
-  "preset": "basic.json", // [optional] - configuration file on server, ex. configurations/rs/basic.json
+  "preset": "basic.json", // [optional] - configuration file on server, e.g., configurations/rs/basic.json
   "id": "default",  // [optional] replica set name
   "auth_key": "secret phrase",   // [optional]  - authentication key
   "login": "admin", // [optional] - username for the admin collection
@@ -38,6 +38,20 @@
      ]
 }
 ```
+If `preset` is specified, parameters are first loaded from the server-side configuration file,
+e.g., `configurations/rs/basic.json`,
+and then updated with any other supplied parameters.
+The update is a deep merge so that individual leaf values can be overridden by supplied parameters.
+
+Minimal example:  
+```javascript
+{
+  "preset": "basic.json", // [optional] - configuration file on server, e.g., configurations/rs/basic.json
+}
+```
+In this minimal example, all parameters are supplied from the server-side configuration file.
+If `id` is not specified in the configuration file, a uuid is generated for the `id`.
+
 **mongo-orchestration** uses specific values for members parameters for best performance: 
 ```javascript
 {"noprealloc": true, "nojournal": true, "smallfiles": true, "oplogSize": 10}
