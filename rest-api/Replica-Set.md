@@ -23,6 +23,7 @@
     Example:
 ```javascript
 {
+  "preset": "basic.json", // [optional] - configuration file on server, ex. configurations/rs/basic.json
   "id": "default",  // [optional] replica set name
   "auth_key": "secret phrase",   // [optional]  - authentication key
   "login": "admin", // [optional] - username for the admin collection
