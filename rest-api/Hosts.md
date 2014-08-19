@@ -43,7 +43,7 @@ Minimal example:
   "preset": "basic.json", // [optional] - configuration file on server, e.g., configurations/hosts/basic.json
 }
 ```
-All parameters are supplied from the server-side configuration file.
+In this minimal example, all parameters are supplied from the server-side configuration file.
 If `id` is not specified in the configuration file, a uuid is generated for the `id`.
 
   *available response representations:*  
