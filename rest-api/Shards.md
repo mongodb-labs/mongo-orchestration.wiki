@@ -34,7 +34,7 @@ Shard Cluster Configuration contains:
     Example:
 ```javascript
 {
-  "preset": "basic.json", // [optional] - configuration file on server, ex. configurations/sh/basic.json
+  "preset": "basic.json", // [optional] - configuration file on server, e.g., configurations/sh/basic.json
   "id":"shard_cluster_1", // [optional]
   "auth_key": "secret", // [optional]  - authentication key
   "login": "admin", // [optional] - username for the admin collection
@@ -50,6 +50,19 @@ Shard Cluster Configuration contains:
 ]}
 
 ```
+If `preset` is specified, parameters are first loaded from the server-side configuration file,
+e.g., `configurations/sh/basic.json`,
+and then updated with any other supplied parameters.
+The update is a deep merge so that individual leaf values can be overridden by supplied parameters.
+
+Minimal example:  
+```javascript
+{
+  "preset": "basic.json", // [optional] - configuration file on server, e.g., configurations/sh/basic.json
+}
+```
+In this minimal example, all parameters are supplied from the server-side configuration file.
+If `id` is not specified in the configuration file, a uuid is generated for the `id`.
 
     *available response representations:*
      + 200 - Returned if create shard cluster was successful
