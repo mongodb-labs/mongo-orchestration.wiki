@@ -118,7 +118,7 @@ Each of members has **two** type of parameters:
            ]
 }
 ```
-     + 404 - Returned if the ReplicaSet not exist  
+  + 404 - Returned if the ReplicaSet does not exist  
 
 + **DELETE** - remove ReplicaSet
   
