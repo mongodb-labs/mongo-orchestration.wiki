@@ -1,5 +1,5 @@
 + [/hosts](#hosts) POST GET
-+ [/hosts/{host-id}](#host) GET
++ [/hosts/{host-id}](#host) PUT GET DELETE
 + [/hosts/{host-id}/start](#host-start) PUT
 + [/hosts/{host-id}/stop](#host-stop) PUT
 + [/hosts/{host-id}/restart](#host-restart) PUT
@@ -93,6 +93,10 @@ If `id` is not specified in the configuration file, a uuid is generated for the 
 ## <a name="host" href="#host">/hosts/{host-id}</a>
 
 *Methods*:
+
++ **PUT**     - Create a new host with given `host-id`.
+
+This functions in much the same way as a `POST` request to [`/hosts`](#hosts), except that the caller is providing the `id` of the host as part of the URI instead of the request body. The response from the server is identical to one from a `POST` to `/hosts`.
 
 + **GET**     - info about host
 
