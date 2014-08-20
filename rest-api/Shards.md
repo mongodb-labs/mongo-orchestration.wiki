@@ -65,7 +65,7 @@ If `id` is not specified in the configuration file, a uuid is generated for the 
 
 *available response representations:*
 
-+ 200 - Returned if create shard cluster was successful
+  + 200 - Returned if create shard cluster was successful
 
 Example:  
 ```javascript
