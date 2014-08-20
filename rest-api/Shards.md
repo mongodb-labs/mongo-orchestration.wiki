@@ -65,7 +65,7 @@ If `id` is not specified in the configuration file, a uuid is generated for the 
 
 *available response representations:*
 
-  + 200 - Returned if create shard cluster was successful
++ 200 - Returned if create shard cluster was successful
 
 Example:  
 ```javascript
@@ -306,7 +306,7 @@ Example:
 *available response representations:*
 
 + 200 - if the primary stepdown successfully
-    + 500 - if an error occurred when stepdown primary host
++ 500 - if an error occurred when stepdown primary host
 
 ## <a name="sh-routers" href="#sh-routers">/sh/{sh-id}/routers</a>
 *Parameters*:
@@ -318,7 +318,7 @@ Example:
 
 *available response representations:*
 
-    + 200 - application/json 
++ 200 - application/json 
 
 Example:  
 ```javascript
@@ -339,7 +339,7 @@ Example:
 
 *available response representations:* 
 
-    + 200 - Returned info about new router 
++ 200 - Returned info about new router 
 
 Example:  
 ```javascript
@@ -348,7 +348,7 @@ Example:
 }
 ```
 
-    + 500 - Returned if create shard cluster was fail 
++ 500 - Returned if create shard cluster was fail 
 
 ## <a name="sh-routers-delete">/sh/{sh-id}/routers/{router-id}</a>
 *Parameters*:
@@ -360,7 +360,7 @@ Example:
 
 *available response representations:*
 
-     + 200 - Returned info about routers
++ 200 - Returned info about routers
 
 Example: 
 ```javascript
@@ -369,4 +369,4 @@ Example:
 
 ```
 
-    + 500 - Returned if delete router of shard cluster was fail 
++ 500 - Returned if delete router of shard cluster was fail 
