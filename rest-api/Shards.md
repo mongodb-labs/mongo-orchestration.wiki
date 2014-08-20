@@ -30,8 +30,7 @@ Shard Cluster Configuration contains:
 + **shardParams** - [host config](hosts#wiki-hosts) if shard is a host , otherwise [replicaset config](replica-set#wiki-replica-set).   
 *shardParams* can contains option 'tags' as a list of shard tags.
 
-
-    Example:
+Example:
 ```javascript
 {
   "preset": "basic.json", // [optional] - configuration file on server, e.g., configurations/sh/basic.json
@@ -64,10 +63,11 @@ Minimal example:
 In this minimal example, all parameters are supplied from the server-side configuration file.
 If `id` is not specified in the configuration file, a uuid is generated for the `id`.
 
-    *available response representations:*
-     + 200 - Returned if create shard cluster was successful
+*available response representations:*
 
-        Example:  
+    + 200 - Returned if create shard cluster was successful
+
+Example:  
 ```javascript
 {"configsvrs": [{"hostname": "localhost:2315",
                   "id": "1429155e-0105-4726-8090-aa742a83a01f"},
@@ -100,6 +100,7 @@ If `id` is not specified in the configuration file, a uuid is generated for the 
  "uri": "localhost:2323,localhost:1027"}
 
 ```
+
      + 500 - Returned if create shard cluster was fail 
 
 ## <a name="sh-id" href="#sh-id">/sh/{sh-id}</a>
@@ -110,10 +111,11 @@ If `id` is not specified in the configuration file, a uuid is generated for the 
 
 + **GET** -  info about configuration  
 
-    *available response representations:*
+*available response representations:*
+
      + 200 - application/json
 
-    Example:
+Example:
 ```javascript
 {"configsvrs": [{"hostname": "localhost:2315",
                   "id": "1429155e-0105-4726-8090-aa742a83a01f"},
@@ -144,14 +146,15 @@ If `id` is not specified in the configuration file, a uuid is generated for the 
                "id": "7ed0eee0-ce7f-4ea7-ad1f-224ecbf0f082"}]}
 
 ```
-     + 404 - Returned if the Shard Cluster doesn't exist  
+
+    + 404 - Returned if the Shard Cluster doesn't exist  
 
 + **DELETE** - remove Shard Cluster
   
-	*available response representations:*
+*available response representations:*
  
-	  + 204 - Returned if delete was successful 
-	  + 400 - Returned if delete was fail 
+    + 204 - Returned if delete was successful 
+    + 400 - Returned if delete was fail 
 
 ## <a name="sh-members" href="#sh-members">/sh/{sh-id}/members</a>
 *Parameters*:
@@ -161,7 +164,7 @@ If `id` is not specified in the configuration file, a uuid is generated for the 
 
 + **POST** - add member to shard cluster
 
-    Example:
+Example:
 ```javascript
 { "id": "sh03" }  // is host
 ```
@@ -170,10 +173,11 @@ or
 { "id": "sh-rs", "shardParams": {"id": "rs7", "members": [{}, {}]}}  // is replica set
 ```
 
-    *available response representations:* 
+*available response representations:*
+
     + 200 - Returned info about new member 
 
-       Example:  
+Example:  
 ```javascript
 {"_id": "5bd0292c-485b-48c7-b67b-2b61f9137656",
  "id": "sh03",
@@ -190,15 +194,16 @@ or
   "tags": []
 }
 ```
+
     + 500 - Returned if create shard cluster was fail 
 
 + **GET** - return list of Shard Cluster's members
 
-	*available response representations:*
+*available response representations:*
 
-	  + 200 - application/json 
+    + 200 - application/json 
 
-	    Example:
+Example:
 ```javascript
 [{"_id": "d9025f00-f3d1-4924-bb63-2d08c0a56b0f",
   "id": "b5de7c5d-a853-4328-b18f-25ad3233c38c",
@@ -223,7 +228,8 @@ or
   "tags": ["otherTag"]}
 ]
 ```
-	  + 404 - Returned if the Shard Cluster doesn't exist  
+
+    + 404 - Returned if the Shard Cluster doesn't exist  
 
 ## <a name="sh-members-id" href="#sh-members-id">/sh/{sh-id}/members/{member-id}</a>
 *Parameters*:
@@ -234,8 +240,10 @@ or
 
 + **GET** - info about member  
     *available response representations:*
-    + 200 - application/json
-      Example:
+
+     + 200 - application/json
+
+Example:
 ```javascript
 { "_id": "0f5a8d24-5233-4652-8bf5-a0799ed3ba0c",
   "id": "sh01",
@@ -243,15 +251,16 @@ or
   "tags": ["tag1", "tag2"]
 }
 ```
-    + 404 - Returned if the member doesn't exist
 
+    + 404 - Returned if the member doesn't exist
 
 + **DELETE** - remove member from shard cluster
   
-	*available response representations:*
+*available response representations:*
  
-	  + 204 - application/json  
-	    Example:
+    + 204 - application/json  
+
+Example:
 ```javascript
 { "msg": "draining started successfully",  // shard still exists
   "ok": 1.0,
@@ -267,8 +276,8 @@ or
   "state": "completed"
 }
 ```
-	  + 400 - Returned if delete was fail 
 
++ 400 - Returned if delete was fail 
 
 ## <a name="sh-configservers" href="#sh-configservers">/sh/{sh-id}/configservers</a>
 *Parameters*:
@@ -278,9 +287,11 @@ or
 
 + **GET** - return list of configservers
   
-    *available response representations:*
+*available response representations:*
+
     + 200 - application/json 
-      Example:  
+
+Example:  
 ```javascript
 [
  {"hostname": "localhost:2315",
@@ -291,10 +302,11 @@ or
   "id": "725dc748-a4df-4519-a9d4-05f0346da329"}
 ]
 ```
-	*available response representations:*
 
-	  + 200 - if the primary stepdown successfully
-	  + 500 - if an error occurred when stepdown primary host
+*available response representations:*
+
+    + 200 - if the primary stepdown successfully
+    + 500 - if an error occurred when stepdown primary host
 
 ## <a name="sh-routers" href="#sh-routers">/sh/{sh-id}/routers</a>
 *Parameters*:
@@ -304,9 +316,11 @@ or
 
 + **GET** - return list of all routers for a sharded cluster  
 
-    *available response representations:*
+*available response representations:*
+
     + 200 - application/json 
-     Example:  
+
+Example:  
 ```javascript
 [
  {"hostname": "localhost:2323",
@@ -318,20 +332,22 @@ or
 
 + **POST** - add new router to shard cluster
 
-    Example:
+Example:
 ```javascript
 {"port": 2121}
 ```
 
-    *available response representations:* 
+*available response representations:* 
+
     + 200 - Returned info about new router 
 
-       Example:  
+Example:  
 ```javascript
 { "hostname": "localhost:2121",
    "id": "89b5c675-9cea-402b-a393-52dcd1353c75"
 }
 ```
+
     + 500 - Returned if create shard cluster was fail 
 
 ## <a name="sh-routers-delete">/sh/{sh-id}/routers/{router-id}</a>
@@ -342,13 +358,15 @@ or
 
 + **DELETE** - delete router from shard cluster
 
-    *available response representations:*
-    + 200 - Returned info about routers
+*available response representations:*
 
-       Example: 
+     + 200 - Returned info about routers
+
+Example: 
 ```javascript
 {'ok': 1,
  'routers': [u'e5858165-929b-48bc-ac0d-87cf31655ea8', u'302ed013-5ce7-45e0-b5ba-132e6d52caec']}
 
 ```
+
     + 500 - Returned if delete router of shard cluster was fail 
