@@ -65,7 +65,7 @@ If `id` is not specified in the configuration file, a uuid is generated for the 
 
 *available response representations:*
 
-    + 200 - Returned if create shard cluster was successful
++ 200 - Returned if create shard cluster was successful
 
 Example:  
 ```javascript
@@ -101,7 +101,7 @@ Example:
 
 ```
 
-     + 500 - Returned if create shard cluster was fail 
++ 500 - Returned if create shard cluster was fail 
 
 ## <a name="sh-id" href="#sh-id">/sh/{sh-id}</a>
 *Parameters*:
@@ -113,7 +113,7 @@ Example:
 
 *available response representations:*
 
-     + 200 - application/json
++ 200 - application/json
 
 Example:
 ```javascript
@@ -147,14 +147,14 @@ Example:
 
 ```
 
-    + 404 - Returned if the Shard Cluster doesn't exist  
++ 404 - Returned if the Shard Cluster doesn't exist  
 
 + **DELETE** - remove Shard Cluster
   
 *available response representations:*
  
-    + 204 - Returned if delete was successful 
-    + 400 - Returned if delete was fail 
++ 204 - Returned if delete was successful 
++ 400 - Returned if delete was fail 
 
 ## <a name="sh-members" href="#sh-members">/sh/{sh-id}/members</a>
 *Parameters*:
@@ -175,7 +175,7 @@ or
 
 *available response representations:*
 
-    + 200 - Returned info about new member 
++ 200 - Returned info about new member 
 
 Example:  
 ```javascript
@@ -195,13 +195,13 @@ or
 }
 ```
 
-    + 500 - Returned if create shard cluster was fail 
++ 500 - Returned if create shard cluster was fail 
 
 + **GET** - return list of Shard Cluster's members
 
 *available response representations:*
 
-    + 200 - application/json 
++ 200 - application/json 
 
 Example:
 ```javascript
@@ -229,7 +229,7 @@ Example:
 ]
 ```
 
-    + 404 - Returned if the Shard Cluster doesn't exist  
++ 404 - Returned if the Shard Cluster doesn't exist  
 
 ## <a name="sh-members-id" href="#sh-members-id">/sh/{sh-id}/members/{member-id}</a>
 *Parameters*:
@@ -241,7 +241,7 @@ Example:
 + **GET** - info about member  
     *available response representations:*
 
-     + 200 - application/json
++ 200 - application/json
 
 Example:
 ```javascript
@@ -252,13 +252,13 @@ Example:
 }
 ```
 
-    + 404 - Returned if the member doesn't exist
++ 404 - Returned if the member doesn't exist
 
 + **DELETE** - remove member from shard cluster
   
 *available response representations:*
  
-    + 204 - application/json  
++ 204 - application/json  
 
 Example:
 ```javascript
@@ -289,7 +289,7 @@ or
   
 *available response representations:*
 
-    + 200 - application/json 
++ 200 - application/json 
 
 Example:  
 ```javascript
@@ -305,7 +305,7 @@ Example:
 
 *available response representations:*
 
-    + 200 - if the primary stepdown successfully
++ 200 - if the primary stepdown successfully
     + 500 - if an error occurred when stepdown primary host
 
 ## <a name="sh-routers" href="#sh-routers">/sh/{sh-id}/routers</a>
