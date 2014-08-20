@@ -1,5 +1,5 @@
 + [/sh](#shard) POST
-+ [/sh/{sh-id}](#sh-id) GET DELETE
++ [/sh/{sh-id}](#sh-id) PUT GET DELETE
 + [/sh/{sh-id}/members](#sh-members) POST GET
 + [/sh/{sh-id}/members/{member-id}](#sh-members-id) GET DELETE
 + [/sh/{sh-id}/configservers](#sh-configservers) GET
@@ -108,6 +108,9 @@ Example:
 + **sh id** - string contains the shard cluster id
 
 *Methods*:
++ **PUT** -  Create a new Sharded Cluster with the given `sh-id`.
+
+This functions in much the same way as a `POST` request to [`/sh`](#shard) except that the `id` is given as part of the URI rather than the request body. The response from the server is identical to that of a `POST` to `/sh`.
 
 + **GET** -  info about configuration  
 
