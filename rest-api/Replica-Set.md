@@ -1,5 +1,5 @@
 + [/rs](#replica-set) POST
-+ [/rs/{repl-id}](#rs-id) GET DELETE
++ [/rs/{repl-id}](#rs-id) PUT GET DELETE
 + [/rs/{repl-id}/members](#rs-members) POST GET
 + [/rs/{repl-id}/members/{member-id}](#rs-members-id) GET PUT DELETE
 + [/rs/{repl-id}/members/{member-id}/start](#rs-members-id-start) PUT
@@ -92,6 +92,9 @@ Each of members has **two** type of parameters:
 + **repl id** - string contains the replica set id
 
 *Methods*:
++ **PUT** -  Create a new Replica Set with the given `repl-id`.
+
+This functions in much the same way as a `POST` request to [`/rs`](#replica-set), except that the `id` is given as part of the URI rather than the request body. The response from the server is identical to that of a `POST` to `/rs`.
 
 + **GET** -  info about ReplicaSet object  
 
