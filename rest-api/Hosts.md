@@ -97,7 +97,7 @@ This functions in much the same way as a `POST` request to [`/hosts`](#hosts), e
 
 + **POST**    - Issue a command to the server.
 
-The request body is of the form `{"action": "<ACTION NAME>"}`.
+The request body is of the form `{"action": "<COMMAND NAME>"}`.
 
 Currently available commands are as follows:
   + start
