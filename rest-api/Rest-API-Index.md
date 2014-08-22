@@ -1,9 +1,6 @@
 ### Hosts ###
 + [/hosts](hosts#wiki-hosts) [POST, GET]  
-  - [/hosts/{host-id}](hosts#wiki-host) [PUT, GET, DELETE]  
-      + [/hosts/{host-id}/start](hosts#wiki-host-start) [PUT]  
-      + [/hosts/{host-id}/stop](hosts#wiki-host-stop) [PUT]  
-      + [/hosts/{host-id}/restart](hosts#wiki-host-restart) [PUT]  
+  - [/hosts/{host-id}](hosts#wiki-host) [PUT, POST, GET, DELETE] 
 
 ### ReplicaSet ###
 + [/rs](replica-set#wiki-replica-set) [POST]  
