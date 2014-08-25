@@ -1,3 +1,5 @@
+This page lists all the URIs and HTTP methods that may be used on them. In general, requests and response bodies are sent and received in JSON using the `application/json` mimetype unless otherwise documented. Mongo Orchestration uses Python's [json](https://docs.python.org/2/library/json.html) module, which is a strict JSON parser.
+
 ### Hosts ###
 + [/hosts](hosts#wiki-hosts) [POST, GET]  
   - [/hosts/{host-id}](hosts#wiki-host) [PUT, POST, GET, DELETE] 
