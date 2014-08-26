@@ -17,10 +17,10 @@ default values of other params according [mongodb specs](http://docs.mongodb.org
 Example:  
 ```javascript
 {
+  "name": "mongod",  // [required] - name of process (mongod, mongos)
   "preset": "basic.json", // [optional] - configuration file on server, e.g., configurations/hosts/basic.json
   "id": "single_mongod", // [optional]  - id of cluster, otherwise uuid will be generated for id
-  "name": "mongod",  // [required]      - name of process (mongod, mongos)
-  "procParams": {"port": 3333}, // [required] (default: {}) - specific configuration options http://docs.mongodb.org/manual/reference/configuration-options/
+  "procParams": {"port": 3333}, // [optional] (default: {}) - specific configuration options http://docs.mongodb.org/manual/reference/configuration-options/
   "sslParams": { "sslCAFile" : "~/ca.pem" }, // [optional] - SSL options http://docs.mongodb.org/manual/administration/ssl/
   "auth_key": "secret",  // [optional]  - authentication key
   "timeout": 300,  // (default: 320) specify how long, in seconds, a command can take before server times out.
@@ -33,6 +33,8 @@ If `preset` is specified, parameters are first loaded from the server-side confi
 e.g., `configurations/hosts/basic.json`,
 and then updated with any other supplied parameters.
 The update is a deep merge so that individual leaf values can be overridden by supplied parameters.
+
+The `procParams` key has special handling for "setParameter" so you can specify the parameters themselves as json objects: `{ "procParams": { "setParameter":  { "enableTestCommands": 1 } } }`
 
 Minimal example:  
 ```javascript
