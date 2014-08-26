@@ -71,7 +71,8 @@ If `id` is not specified in the configuration file, a uuid is generated for the 
                  "version": "2.2.1",
                  "versionArray": [2, 2, 1, 0]},
  "statuses": {"locked": False, "mongos": False, "primary": True},
- "uri": "localhost:3333"}
+ "uri": "localhost:3333",
+ "mongodb_uri": "mongodb://localhost:3333"}
 
 ```
   + 500 - Returned if the Host could not be created.
@@ -119,6 +120,7 @@ Currently available commands are as follows:
 {
   "id": "ad19921c-6ab9-44f7-9be9-19fd5e89561d",
   "uri": "192.168.1.0:2233",
+  "mongodb_uri": "mongodb://192.168.1.0:2233",
   "statuses": {"primary": true, "mongos": false, "locked": false},
   "serverInfo": {"sysInfo": "Linux ip-10-2-29-40 2.6.21.7-2.ec2.v1.2.fc8xen #1 SMP Fri Nov 20 17:48:28 EST 2009 x86_64 BOOST_LIB_VERSION=1_49", 
   "version": "2.2.0", "debug": false, "maxBsonObjectSize": 16777216, "bits": 64, 
