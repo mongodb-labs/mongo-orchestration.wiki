@@ -97,7 +97,8 @@ Example:
                "id": "e36d9885-d71b-4c16-ac58-f3b1d82a3c19"},
               {"hostname": "localhost:1027",
                "id": "7ed0eee0-ce7f-4ea7-ad1f-224ecbf0f082"}],
- "uri": "localhost:2323,localhost:1027"}
+ "uri": "localhost:2323,localhost:1027",
+ "mongodb_uri": "mongodb://localhost:2323,localhost:1027"}
 
 ```
 
