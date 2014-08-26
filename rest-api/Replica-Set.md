@@ -83,7 +83,8 @@ Each of members has **two** type of parameters:
                "host_id": "c933572d-4824-42a7-a0d9-3386335a945a"}
            ],
  "orchestration": "rs",
- "uri": "localhost:3333,localhost:3334,localhost:1025,localhost:1026/?replicaSet=default"}
+ "uri": "localhost:3333,localhost:3334,localhost:1025,localhost:1026/?replicaSet=default",
+ "mongodb_uri": "mongodb://localhost:3333,localhost:3334,localhost:1025,localhost:1026/?replicaSet=default"}
 ```
      + 500 - Returned if create replica set was fail 
 
@@ -164,7 +165,8 @@ This functions in much the same way as a `POST` request to [`/rs`](#replica-set)
                "pid": 935},
  "rsInfo": {"hidden": True, "primary": False, "secondary": True},
  "statuses": {"locked": False, "mongos": False, "primary": False},
- "uri": "localhost:4444"}
+ "uri": "localhost:4444",
+ "mongodb_uri": "mongodb://localhost:4444"}
 ```
     + 500 - Returned if create replica set was fail 
 
@@ -223,7 +225,8 @@ This functions in much the same way as a `POST` request to [`/rs`](#replica-set)
                "pid": 32607},
  "rsInfo": {"hidden": True, "primary": False, "secondary": True},
  "statuses": {"locked": False, "mongos": False, "primary": False},
- "uri": "localhost:3333"}
+ "uri": "localhost:3333",
+ "mongodb_uri": "mongodb://localhost:3333"}
 ```
     + 404 - Returned if the member not exist
 
@@ -254,7 +257,8 @@ This functions in much the same way as a `POST` request to [`/rs`](#replica-set)
                "pid": 2521},
  "rsInfo": {"primary": True, "secondary": False},
  "statuses": {"locked": False, "mongos": False, "primary": True},
- "uri": "localhost:3333"}
+ "uri": "localhost:3333",
+ "mongodb_uri": "mongodb://localhost:3333"}
 ```
     + 500 - Returned if fail  
 
@@ -373,7 +377,8 @@ This functions in much the same way as a `POST` request to [`/rs`](#replica-set)
                "pid": 2613},
  "rsInfo": {"primary": True, "secondary": False},
  "statuses": {"locked": False, "mongos": False, "primary": True},
- "uri": "localhost:1025"}
+ "uri": "localhost:1025",
+ "mongodb_uri": "mongodb://localhost:1025"}
 
 ```
 ## <a name="rs-primary-stepdown" href="#rs-primary-stepdown">/rs/{repl-id}/primary/stepdown</a>
