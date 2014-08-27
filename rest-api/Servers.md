@@ -114,8 +114,6 @@ Currently available commands are as follows:
   + 404 - No server exists with the given `server-id`
   + 500 - Error
 
-At present, issuing a `start` when a server is already running results in a second server, so check status with GET to avoid this issue.
-
 + **GET**     - info about host
 
   *available response representations:*
