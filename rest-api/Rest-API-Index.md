@@ -15,7 +15,7 @@ This page lists all the URIs and HTTP methods that may be used on them. In gener
            + [/replica_sets/{repl-id}/hidden](replica-sets#wiki-rs-hidden) [GET, DELETE]
 
 ### Sharded Clusters ###
-+ [/sharded_clusters](shards#wiki-shard) [POST]
++ [/sharded_clusters](sharded-clusters#wiki-shard) [POST]
   - [/sharded_clusters/{cluster-id}](sharded-clusters#wiki-cluster-id) [PUT, GET, DELETE]
     + [/sharded_clusters/{cluster-id}/shards](sharded-clusters#wiki-sh-members) [GET, POST]
       - [/sharded_clusters/{cluster-id}/shards/{shard-id}](sharded-clusters#wiki-sh-members-id) [GET, DELETE]
