@@ -1,8 +1,8 @@
-+ [/servers](#hosts) POST GET
-+ [/servers/{server-id}](#host) PUT POST GET DELETE
++ [/servers](#servers) POST GET
++ [/servers/{server-id}](#server) PUT POST GET DELETE
 
 <span id="hosts"/>
-## <a name="hosts" href="#hosts">/servers</a>
+## <a name="hosts" href="#servers">/servers</a>
 Collections contains all created hosts
 
 *Methods*:
@@ -46,7 +46,7 @@ In this minimal example, all parameters are supplied from the server-side config
 If `id` is not specified in the configuration file, a uuid is generated for the `id`.
 
   *available response representations:*  
-  + 200 - Returned if create host was successful (return [host object](#host))  
+  + 200 - Returned if create host was successful (return [host object](#server))  
     Example:  
 ```javascript
 {
@@ -90,13 +90,13 @@ If `id` is not specified in the configuration file, a uuid is generated for the 
   + 500 - Returned if create host was fail  
 
 
-## <a name="host" href="#host">/servers/{server-id}</a>
+## <a name="host" href="#server">/servers/{server-id}</a>
 
 *Methods*:
 
 + **PUT**     - Create a new host with given `server-id`.
 
-This functions in much the same way as a `POST` request to [`/servers`](#hosts), except that the caller is providing the `id` of the host as part of the URI instead of the request body. The response from the server is identical to one from a `POST` to `/servers`.
+This functions in much the same way as a `POST` request to [`/servers`](#servers), except that the caller is providing the `id` of the host as part of the URI instead of the request body. The response from the server is identical to one from a `POST` to `/servers`.
 
 + **POST**    - Issue a command to the server.
 
