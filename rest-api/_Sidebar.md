@@ -1,4 +1,4 @@
 + [rest api index](rest-api-index)
-+ [hosts](hosts)
-+ [replica set](replica-set)
-+ [shards](shards)
++ [servers](hosts)
++ [replica sets](replica-set)
++ [sharded clusters](shards)
