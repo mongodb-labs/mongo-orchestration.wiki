@@ -1,12 +1,12 @@
-+ [/sh](#shard) POST
-+ [/sh/{sh-id}](#sh-id) PUT GET DELETE
-+ [/sh/{sh-id}/members](#sh-members) POST GET
-+ [/sh/{sh-id}/members/{member-id}](#sh-members-id) GET DELETE
-+ [/sh/{sh-id}/configservers](#sh-configservers) GET
-+ [/sh/{sh-id}/routers](#sh-routers) GET POST 
-+ [/sh/{sh-id}/routers/{router-id}](#sh-routers-delete) DELETE
++ [/sharded_clusters](#shard) POST
++ [/sharded_clusters/{cluster-id}](#cluster-id) PUT GET DELETE
++ [/sharded_clusters/{cluster-id}/shards](#sh-members) POST GET
++ [/sharded_clusters/{cluster-id}/shards/{shard-id}](#sh-members-id) GET DELETE
++ [/sharded_clusters/{cluster-id}/configservers](#sh-configservers) GET
++ [/sharded_clusters/{cluster-id}/routers](#sh-routers) GET POST 
++ [/sharded_clusters/{cluster-id}/routers/{router-id}](#sh-routers-delete) DELETE
 
-## <a name="shard" href="#shard">/sh</a>
+## <a name="shard" href="#shard">/sharded_clusters</a>
 
 [MongoDB Sharding Manual](http://docs.mongodb.org/manual/sharding/)
 
@@ -104,14 +104,14 @@ Example:
 
 + 500 - Returned if create shard cluster was fail 
 
-## <a name="sh-id" href="#sh-id">/sh/{sh-id}</a>
+## <a name="cluster-id" href="#cluster-id">/sharded_clusters/{cluster-id}</a>
 *Parameters*:
 + **sh id** - string contains the shard cluster id
 
 *Methods*:
-+ **PUT** -  Create a new Sharded Cluster with the given `sh-id`.
++ **PUT** -  Create a new Sharded Cluster with the given `cluster-id`.
 
-This functions in much the same way as a `POST` request to [`/sh`](#shard) except that the `id` is given as part of the URI rather than the request body. The response from the server is identical to that of a `POST` to `/sh`.
+This functions in much the same way as a `POST` request to [`/sharded_clusters`](#shard) except that the `id` is given as part of the URI rather than the request body. The response from the server is identical to that of a `POST` to `/sharded_clusters`.
 
 + **GET** -  info about configuration  
 
@@ -160,9 +160,9 @@ Example:
 + 204 - Returned if delete was successful 
 + 400 - Returned if delete was fail 
 
-## <a name="sh-members" href="#sh-members">/sh/{sh-id}/members</a>
+## <a name="sh-members" href="#sh-members">/sharded_clusters/{cluster-id}/shards</a>
 *Parameters*:
-+ **sh-id** - string contains the shard cluster id
++ **cluster-id** - string contains the shard cluster id
 
 *Methods*:
 
@@ -235,10 +235,10 @@ Example:
 
 + 404 - Returned if the Shard Cluster doesn't exist  
 
-## <a name="sh-members-id" href="#sh-members-id">/sh/{sh-id}/members/{member-id}</a>
+## <a name="sh-members-id" href="#sh-members-id">/sharded_clusters/{cluster-id}/shards/{shard-id}</a>
 *Parameters*:
-+ **sh-id** - string contains the shard cluster id
-+ **member-id** - string contains the member id
++ **cluster-id** - string contains the shard cluster id
++ **shard-id** - string contains the shard id
 
 *Methods*:
 
@@ -283,9 +283,9 @@ or
 
 + 400 - Returned if delete was fail 
 
-## <a name="sh-configservers" href="#sh-configservers">/sh/{sh-id}/configservers</a>
+## <a name="sh-configservers" href="#sh-configservers">/sharded_clusters/{cluster-id}/configservers</a>
 *Parameters*:
-+ **sh-id** - string contains the shard cluster id
++ **cluster-id** - string contains the shard cluster id
 
 *Methods*:
 
@@ -312,9 +312,9 @@ Example:
 + 200 - if the primary stepdown successfully
 + 500 - if an error occurred when stepdown primary host
 
-## <a name="sh-routers" href="#sh-routers">/sh/{sh-id}/routers</a>
+## <a name="sh-routers" href="#sh-routers">/sharded_clusters/{cluster-id}/routers</a>
 *Parameters*:
-+ **sh-id** - string contains the replica set id
++ **cluster-id** - string contains the replica set id
 
 *Methods*:
 
@@ -354,7 +354,7 @@ Example:
 
 + 500 - Returned if create shard cluster was fail 
 
-## <a name="sh-routers-delete">/sh/{sh-id}/routers/{router-id}</a>
+## <a name="sh-routers-delete">/sharded_clusters/{cluster-id}/routers/{router-id}</a>
 *Parameters*:
 + **router-id** - string contains the router id
 
