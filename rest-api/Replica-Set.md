@@ -1,18 +1,13 @@
-+ [/rs](#replica-set) POST
-+ [/rs/{repl-id}](#rs-id) PUT GET DELETE
-+ [/rs/{repl-id}/members](#rs-members) POST GET
-+ [/rs/{repl-id}/members/{member-id}](#rs-members-id) GET PUT DELETE
-+ [/rs/{repl-id}/members/{member-id}/start](#rs-members-id-start) PUT
-+ [/rs/{repl-id}/members/{member-id}/stop](#rs-members-id-stop) PUT
-+ [/rs/{repl-id}/members/{member-id}/restart](#rs-members-id-restart) PUT
-+ [/rs/{repl-id}/members/{member-id}/freeze](#rs-members-id-freeze) PUT
-+ [/rs/{repl-id}/primary](#rs-primary) GET
-+ [/rs/{repl-id}/primary/stepdown](#rs-primary-stepdown) PUT
-+ [/rs/{repl-id}/secondaries](#rs-secondaries) GET
-+ [/rs/{repl-id}/arbiters](#rs-arbiters) GET
-+ [/rs/{repl-id}/hidden](#rs-hidden) GET
++ [/replica_sets](#replica-set) POST
++ [/replica_sets/{repl-id}](#rs-id) PUT GET DELETE
++ [/replica_sets/{repl-id}/members](#rs-members) POST GET
++ [/replica_sets/{repl-id}/members/{member-id}](#rs-members-id) GET PUT DELETE
++ [/replica_sets/{repl-id}/primary](#rs-primary) GET
++ [/replica_sets/{repl-id}/secondaries](#rs-secondaries) GET
++ [/replica_sets/{repl-id}/arbiters](#rs-arbiters) GET
++ [/replica_sets/{repl-id}/hidden](#rs-hidden) GET
 
-## <a name="replica-set" href="#replica-set">/rs</a>
+## <a name="replica-set" href="#replica-set">/replica_sets</a>
 
 [ReplicaSet](http://www.mongodb.org/display/DOCS/Replica+Sets) collection
 
@@ -88,14 +83,14 @@ Each of members has **two** type of parameters:
 ```
      + 500 - Returned if create replica set was fail 
 
-## <a name="rs-id" href="#rs-id">/rs/{repl-id}</a>
+## <a name="rs-id" href="#rs-id">/replica_sets/{repl-id}</a>
 *Parameters*:
 + **repl id** - string contains the replica set id
 
 *Methods*:
 + **PUT** -  Create a new Replica Set with the given `repl-id`.
 
-This functions in much the same way as a `POST` request to [`/rs`](#replica-set), except that the `id` is given as part of the URI rather than the request body. The response from the server is identical to that of a `POST` to `/rs`.
+This functions in much the same way as a `POST` request to [`/replica_sets`](#replica-set), except that the `id` is given as part of the URI rather than the request body. The response from the server is identical to that of a `POST` to `/replica_sets`.
 
 + **GET** -  info about ReplicaSet object  
 
@@ -131,7 +126,7 @@ This functions in much the same way as a `POST` request to [`/rs`](#replica-set)
 	  + 204 - Returned if delete was successful 
 	  + 400 - Returned if delete was fail 
 
-## <a name="rs-members" href="#rs-members">/rs/{repl-id}/members</a>
+## <a name="rs-members" href="#rs-members">/replica_sets/{repl-id}/members</a>
 *Parameters*:
 + **repl-id** - string contains the replica set id
 
@@ -196,7 +191,7 @@ This functions in much the same way as a `POST` request to [`/rs`](#replica-set)
 ```
 	  + 404 - Returned if the ReplicaSet not exist  
 
-## <a name="rs-members-id" href="#rs-members-id">/rs/{repl-id}/members/{member-id}</a>
+## <a name="rs-members-id" href="#rs-members-id">/replica_sets/{repl-id}/members/{member-id}</a>
 *Parameters*:
 + **repl-id** - string contains the replica set id
 + **member-id** - string contains the member id
@@ -269,88 +264,7 @@ This functions in much the same way as a `POST` request to [`/rs`](#replica-set)
 	  + 204 - Returned if delete was successful 
 	  + 400 - Returned if delete was fail 
 
-
-## <a name="rs-members-id-start" href="#rs-members-id-start">/rs/{repl-id}/members/{member-id}/start</a>
-*Parameters*:
-+ **repl-id** - string contains the replica set id
-+ **member-id** - string contains the member id
-
-*Methods*:
-
-+ **PUT** - get up sleeping member
-    Example:
-```javascript
-{
-  "timeout": 120  // [optional] - (default: 300), specify how long, in seconds, a command can take before server times out.
-} 
-```
-	*available response representations:*
-
-	  + 200 - if the host started successfully
-	  + 500 - if an error occurred while start host  
-
-## <a name="rs-members-id-stop" href="#rs-members-id-stop">/rs/{repl-id}/members/{member-id}/stop</a>
-*Parameters*:
-+ **repl-id** - string contains the replica set id
-+ **member-id** - string contains the member id
-
-*Methods*:
-
-+ **PUT** - stop member process
-
-    Example:
-```javascript
-{
-  "timeout": 120  // [optional] - (default: 300), specify how long, in seconds, a command can take before server times out.
-} 
-```
-	*available response representations:*
-
-	  + 200 - if the member stopped successfully
-	  + 500 - if an error occurred while stop member  
-
-
-## <a name="rs-members-id-restart" href="#rs-members-id-restart">/rs/{repl-id}/members/{member-id}/restart</a>
-*Parameters*:
-+ **repl-id** - string contains the replica set id
-+ **member-id** - string contains the member id
-
-*Methods*:
-
-+ **PUT** - restart member
-    Example:
-```javascript
-{
-  "timeout": 120  // [optional] - (default: 300), specify how long, in seconds, a command can take before server times out.
-} 
-```
-
-	*available response representations:*
-
-	  + 200 - if the memver restarted successfully
-	  + 500 - if an error occurred while restart member  
-
-## <a name="rs-members-id-freeze" href="#rs-members-id-freeze">/rs/{repl-id}/members/{member-id}/freeze</a>
-*Parameters*:
-+ **repl-id** - string contains the replica set id
-+ **member-id** - string contains the member id
-
-*Methods*:
-
-+ **PUT** - freeze member
-    Example:
-```javascript
-{
-  "timeout": 120  // [optional] - (default: 60), specify the duration in seconds of this operation.
-} 
-```
-
-	*available response representations:*
-
-	  + 200 - if the member freezed successfully
-	  + 500 - if an error occurred while freeze member  
-
-## <a name="rs-primary" href="#rs-primary">/rs/{repl-id}/primary</a>
+## <a name="rs-primary" href="#rs-primary">/replica_sets/{repl-id}/primary</a>
 *Parameters*:
 + **repl-id** - string contains the replica set id
 
@@ -381,29 +295,8 @@ This functions in much the same way as a `POST` request to [`/rs`](#replica-set)
  "mongodb_uri": "mongodb://localhost:1025"}
 
 ```
-## <a name="rs-primary-stepdown" href="#rs-primary-stepdown">/rs/{repl-id}/primary/stepdown</a>
-*Parameters*:
-+ **repl-id** - string contains the replica set id
 
-*Methods*:
-
-+ **PUT** - forces the primary of the replica set to relinquish its status as primary
-
-	*acceptable request representations:*  application/json  
-
-	 Example:
-```javascript
-{
-  "timeout": 120  // [optional] - (default: 60), number of seconds to avoid election to primary.
-} 
-```
-
-	*available response representations:*
-
-	  + 200 - if the primary stepdown successfully
-	  + 500 - if an error occurred when stepdown primary host  
-
-## <a name="rs-secondaries" href="#rs-secondaries">/rs/{repl-id}/secondaries</a>
+## <a name="rs-secondaries" href="#rs-secondaries">/replica_sets/{repl-id}/secondaries</a>
 *Parameters*:
 + **repl-id** - string contains the replica set id
 
@@ -429,7 +322,7 @@ This functions in much the same way as a `POST` request to [`/rs`](#replica-set)
 	  + 200 - if the primary stepdown successfully
 	  + 500 - if an error occurred when stepdown primary host
 
-## <a name="rs-arbiters" href="#rs-arbiters">/rs/{repl-id}/arbiters</a>
+## <a name="rs-arbiters" href="#rs-arbiters">/replica_sets/{repl-id}/arbiters</a>
 *Parameters*:
 + **repl-id** - string contains the replica set id
 
@@ -452,7 +345,7 @@ This functions in much the same way as a `POST` request to [`/rs`](#replica-set)
 	  + 200 - if the primary stepdown successfully
 	  + 500 - if an error occurred when stepdown primary host
 
-## <a name="rs-hidden" href="#rs-hidden">/rs/{repl-id}/hidden</a>
+## <a name="rs-hidden" href="#rs-hidden">/replica_sets/{repl-id}/hidden</a>
 *Parameters*:
 + **repl-id** - string contains the replica set id
 
