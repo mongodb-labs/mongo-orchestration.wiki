@@ -201,7 +201,7 @@ or
 
 + 500 - Returned if create shard cluster was fail 
 
-+ **GET** - return list of Shard Cluster's members
++ **GET** - return list of Sharded Cluster's members
 
 *available response representations:*
 
@@ -209,26 +209,26 @@ or
 
 Example:
 ```javascript
-[{"_id": "d9025f00-f3d1-4924-bb63-2d08c0a56b0f",
-  "id": "b5de7c5d-a853-4328-b18f-25ad3233c38c",
-  "isHost": true,
+[{"uri": "/servers/d9025f00-f3d1-4924-bb63-2d08c0a56b0f",
+  "shard_id": "b5de7c5d-a853-4328-b18f-25ad3233c38c",
+  "isServer": true,
   "tags": []},
- {"_id": "rs1",
-  "id": "sh-rs-01",
+ {"uri": "/replica_sets/rs1",
+  "shard_id": "sh-rs-01",
   "isReplicaSet": true,
-  "tags": ["replTag"]},
- {"_id": "rs7", "id": "sh-rs", "isReplicaSet": true, "tags": []},
- {"_id": "0f5a8d24-5233-4652-8bf5-a0799ed3ba0c",
-  "id": "sh01",
-  "isHost": true,
+  "tags": []},
+ {"uri": "/replica_sets/rs7", "shard_id": "sh-rs", "isReplicaSet": true, "tags": []},
+ {"uri": "/servers/0f5a8d24-5233-4652-8bf5-a0799ed3ba0c",
+  "shard_id": "sh01",
+  "isServer": true,
   "tags": ["tag1", "tag2"]},
- {"_id": "5bd0292c-485b-48c7-b67b-2b61f9137656",
-  "id": "sh03",
+ {"uri": "/servers/5bd0292c-485b-48c7-b67b-2b61f9137656",
+  "shard_id": "sh03",
   "isHost": true,
   "tags": []},
- {"_id": "ed349746-3eb6-483c-821e-5a1dc0acbfd4",
-  "id": "sh02",
-  "isHost": true,
+ {"uri": "/servers/ed349746-3eb6-483c-821e-5a1dc0acbfd4",
+  "shard_id": "sh02",
+  "isServer": true,
   "tags": ["otherTag"]}
 ]
 ```
