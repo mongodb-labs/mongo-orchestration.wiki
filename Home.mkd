@@ -1,7 +1,7 @@
 + [terms and definition](wiki/terms-and-definition)
 + [rest api](wiki/rest-api-index)
     + [/ (base URI)](wiki/Base-URI)
-    + [servers](wiki/hosts)
+    + [servers](wiki/Servers)
     + [replica sets](wiki/replica-set)
     + [sharded clusters](wiki/shards)
 
