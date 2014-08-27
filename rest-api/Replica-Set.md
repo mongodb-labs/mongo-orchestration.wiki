@@ -173,21 +173,16 @@ This functions in much the same way as a `POST` request to [`/replica_sets`](#re
 
 	    Example:
 ```javascript
-[{"_id": 0,
-  "host": "localhost:3333",
-  "host_id": "0438e87a-3487-47a1-96f7-b95f533b6387"},
- {"_id": 1,
-  "host": "localhost:3334",
-  "host_id": "aa1acb8c-bc8e-4490-acea-945be43cab04"},
- {"_id": 2,
-  "host": "localhost:1025",
-  "host_id": "bc0bd1fd-826e-401e-8033-f3203e922621"},
- {"_id": 3,
-  "host": "localhost:1026",
-  "host_id": "c933572d-4824-42a7-a0d9-3386335a945a"},
- {"_id": 4,
-  "host": "localhost:4444",
-  "host_id": "657b7fce-c8bf-4d61-96a3-0d4325e8ee5d"}]
+[{"member_id": 0,
+  "uri": "/servers/0438e87a-3487-47a1-96f7-b95f533b6387"},
+ {"member_id": 1,
+  "uri": "/servers/aa1acb8c-bc8e-4490-acea-945be43cab04"},
+ {"member_id": 2,
+  "uri": "/servers/bc0bd1fd-826e-401e-8033-f3203e922621"},
+ {"member_id": 3,
+  "uri": "/servers/c933572d-4824-42a7-a0d9-3386335a945a"},
+ {"member_id": 4,
+  "uri": "/servers/657b7fce-c8bf-4d61-96a3-0d4325e8ee5d"}]
 ```
 	  + 404 - Returned if the ReplicaSet not exist  
 
