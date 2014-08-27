@@ -2,7 +2,7 @@ This page lists all the URIs and HTTP methods that may be used on them. In gener
 
 ### Hosts ###
 + [/servers](servers#wiki-hosts) [POST, GET]
-  - [/servers/{host-id}](hosts#wiki-host) [PUT, POST, GET, DELETE]
+  - [/servers/{server-id}](servers#wiki-host) [PUT, POST, GET, DELETE]
 
 ### ReplicaSet ###
 + [/replica_sets](replica-set#wiki-replica-set) [POST]
