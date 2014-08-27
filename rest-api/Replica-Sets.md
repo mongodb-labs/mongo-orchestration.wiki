@@ -260,7 +260,7 @@ This functions in much the same way as a `POST` request to [`/replica_sets`](#re
 	  + 204 - Returned if delete was successful 
 	  + 400 - Returned if delete was fail 
 
-## <a name="rs-primary" href="#rs-hosts">/replica_sets/{repl-id}/hosts</a>
+## <a name="rs-hosts" href="#rs-hosts">/replica_sets/{repl-id}/hosts</a>
 *Parameters*:
 
 *Methods*:
