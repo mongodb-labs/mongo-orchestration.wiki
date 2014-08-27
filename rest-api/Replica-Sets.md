@@ -2,6 +2,7 @@
 + [/replica_sets/{repl-id}](#rs-id) PUT GET DELETE
 + [/replica_sets/{repl-id}/members](#rs-members) POST GET
 + [/replica_sets/{repl-id}/members/{member-id}](#rs-members-id) GET PUT DELETE
++ [/replica_sets/{repl-id}/hosts](#rs-hosts) GET
 + [/replica_sets/{repl-id}/primary](#rs-primary) GET
 + [/replica_sets/{repl-id}/secondaries](#rs-secondaries) GET
 + [/replica_sets/{repl-id}/arbiters](#rs-arbiters) GET
@@ -258,6 +259,39 @@ This functions in much the same way as a `POST` request to [`/replica_sets`](#re
  
 	  + 204 - Returned if delete was successful 
 	  + 400 - Returned if delete was fail 
+
+## <a name="rs-primary" href="#rs-hosts">/replica_sets/{repl-id}/hosts</a>
+*Parameters*:
+
+*Methods*:
+
++ **GET** - return information about each of this Replica Set's hosts (does not include hidden nodes).
+
+    Example:
+    Suppose we create a replica set with the following configuration:
+
+```javascript
+{
+    "members": [
+        {"name": "mongo_0"}, 
+        {"name": "mongo_1"},
+        {
+            "name": "secret_mongo",
+            "rsParams": {
+                "hidden": true,
+                "priority": 0
+            }
+        }
+    ]
+}
+```
+
+ Then a GET to this URI would return the following:
+
+```javascript
+[{"uri": "/servers/79ec2446-c856-4325-ac17-7f17edc54264", "member_id": 0},
+ {"uri": "/servers/53e9e56d-1922-411e-9a8a-f3cc35308889", "member_id": 1}]
+```
 
 ## <a name="rs-primary" href="#rs-primary">/replica_sets/{repl-id}/primary</a>
 *Parameters*:
