@@ -26,9 +26,9 @@
   "password": "adminpass", // [optional] - password
   "timeout": 300,  // [optional] - (default: 300), specify how long, in seconds, a command can take before server times out.
   "sslParams": { "sslCAFile" : "~/ca.pem" }, // [optional] - SSL options http://docs.mongodb.org/manual/administration/ssl/
-  "members": // list of member config   
-     [ {"rsParams": {"hidden":true, "priority":0}, "procParams": {"port":3333, "smallfiles": true}}, 
-       {"rsParams":{"arbiterOnly":true}, "procParams": {"port": 3334}}, 
+  "members": // list of member config
+     [ {"rsParams": {"hidden":true, "priority":0}, "procParams": {"port":3333, "smallfiles": true}},
+       {"rsParams":{"arbiterOnly":true}, "procParams": {"port": 3334}},
        {"sslParams": { "sslCAFile" : "~/ca.pem" }}, // use default parameters with SSL
        {}  // use default parameters
      ]
@@ -39,7 +39,7 @@ e.g., `configurations/rs/basic.json`,
 and then updated with any other supplied parameters.
 The update is a deep merge so that individual leaf values can be overridden by supplied parameters.
 
-Minimal example:  
+Minimal example:
 ```javascript
 {
   "preset": "basic.json", // [optional] - configuration file on server, e.g., configurations/rs/basic.json
@@ -48,41 +48,41 @@ Minimal example:
 In this minimal example, all parameters are supplied from the server-side configuration file.
 If `id` is not specified in the configuration file, a uuid is generated for the `id`.
 
-**mongo-orchestration** uses specific values for members parameters for best performance: 
+**mongo-orchestration** uses specific values for members parameters for best performance:
 ```javascript
 {"noprealloc": true, "nojournal": true, "smallfiles": true, "oplogSize": 10}
 ```
 
-Each of members has **two** type of parameters:  
+Each of members has **two** type of parameters:
 + *rsParams* - [replicaset specific parameters](http://docs.mongodb.org/manual/reference/replica-configuration/)
-+ *procParams* - [instance's specific parameters](http://docs.mongodb.org/manual/reference/configuration-options/)  
++ *procParams* - [instance's specific parameters](http://docs.mongodb.org/manual/reference/configuration-options/)
 
     *available response representations:*
      + 200 - Returned if create replica set was successful
 
-        Example:  
+        Example:
 ```javascript
 {
  "auth_key": "secret phrase",
  "id": "default",
  "members": [{"_id": 0,
                "host": "localhost:3333",
-               "host_id": "0438e87a-3487-47a1-96f7-b95f533b6387"},
+               "server_id": "0438e87a-3487-47a1-96f7-b95f533b6387"},
               {"_id": 1,
                "host": "localhost:3334",
-               "host_id": "aa1acb8c-bc8e-4490-acea-945be43cab04"},
+               "server_id": "aa1acb8c-bc8e-4490-acea-945be43cab04"},
               {"_id": 2,
                "host": "localhost:1025",
-               "host_id": "bc0bd1fd-826e-401e-8033-f3203e922621"},
+               "server_id": "bc0bd1fd-826e-401e-8033-f3203e922621"},
               {"_id": 3,
                "host": "localhost:1026",
-               "host_id": "c933572d-4824-42a7-a0d9-3386335a945a"}
+               "server_id": "c933572d-4824-42a7-a0d9-3386335a945a"}
            ],
  "orchestration": "rs",
  "uri": "localhost:3333,localhost:3334,localhost:1025,localhost:1026/?replicaSet=default",
  "mongodb_uri": "mongodb://localhost:3333,localhost:3334,localhost:1025,localhost:1026/?replicaSet=default"}
 ```
-     + 500 - Returned if create replica set was fail 
+     + 500 - Returned if create replica set was fail
 
 ## <a name="rs-id" href="#rs-id">/replica_sets/{repl-id}</a>
 *Parameters*:
@@ -93,7 +93,7 @@ Each of members has **two** type of parameters:
 
 This functions in much the same way as a `POST` request to [`/replica_sets`](#replica-set), except that the `id` is given as part of the URI rather than the request body. The response from the server is identical to that of a `POST` to `/replica_sets`.
 
-+ **GET** -  info about ReplicaSet object  
++ **GET** -  info about ReplicaSet object
 
     *available response representations:*
      + 200 - application/json
@@ -105,27 +105,27 @@ This functions in much the same way as a `POST` request to [`/replica_sets`](#re
  "id": "default",
  "members": [{"_id": 0,
                "host": "localhost:3333",
-               "host_id": "0438e87a-3487-47a1-96f7-b95f533b6387"},
+               "server_id": "0438e87a-3487-47a1-96f7-b95f533b6387"},
               {"_id": 1,
                "host": "localhost:3334",
-               "host_id": "aa1acb8c-bc8e-4490-acea-945be43cab04"},
+               "server_id": "aa1acb8c-bc8e-4490-acea-945be43cab04"},
               {"_id": 2,
                "host": "localhost:1025",
-               "host_id": "bc0bd1fd-826e-401e-8033-f3203e922621"},
+               "server_id": "bc0bd1fd-826e-401e-8033-f3203e922621"},
               {"_id": 3,
                "host": "localhost:1026",
-               "host_id": "c933572d-4824-42a7-a0d9-3386335a945a"}
+               "server_id": "c933572d-4824-42a7-a0d9-3386335a945a"}
            ]
 }
 ```
-    + 404 - Returned if the ReplicaSet does not exist  
+    + 404 - Returned if the ReplicaSet does not exist
 
 + **DELETE** - remove ReplicaSet
-  
+
 	*available response representations:*
- 
-	  + 204 - Returned if delete was successful 
-	  + 400 - Returned if delete was fail 
+
+	  + 204 - Returned if delete was successful
+	  + 400 - Returned if delete was fail
 
 ## <a name="rs-members" href="#rs-members">/replica_sets/{repl-id}/members</a>
 *Parameters*:
@@ -139,13 +139,13 @@ This functions in much the same way as a `POST` request to [`/replica_sets`](#re
 ```javascript
 { "rsParams": { "hidden": true, "priority":0 }, "procParams": {"port": 4444} }
 ```
-    *available response representations:* 
-    + 200 - Returned list of all members 
+    *available response representations:*
+    + 200 - Returned list of all members
 
-       Example:  
+       Example:
 ```javascript
 {"_id": 4,
- "host_id": "657b7fce-c8bf-4d61-96a3-0d4325e8ee5d",
+ "server_id": "657b7fce-c8bf-4d61-96a3-0d4325e8ee5d",
  "procInfo": {"alive": True,
                "name": "/usr/bin/mongod",
                "optfile": "/tmp/mongo-GNl2Qp",
@@ -164,13 +164,13 @@ This functions in much the same way as a `POST` request to [`/replica_sets`](#re
  "uri": "localhost:4444",
  "mongodb_uri": "mongodb://localhost:4444"}
 ```
-    + 500 - Returned if create replica set was fail 
+    + 500 - Returned if create replica set was fail
 
 + **GET** - return list of ReplicaSets members
 
 	*available response representations:*
 
-	  + 200 - application/json 
+	  + 200 - application/json
 
 	    Example:
 ```javascript
@@ -185,7 +185,7 @@ This functions in much the same way as a `POST` request to [`/replica_sets`](#re
  {"member_id": 4,
   "uri": "/servers/657b7fce-c8bf-4d61-96a3-0d4325e8ee5d"}]
 ```
-	  + 404 - Returned if the ReplicaSet not exist  
+	  + 404 - Returned if the ReplicaSet not exist
 
 ## <a name="rs-members-id" href="#rs-members-id">/replica_sets/{repl-id}/members/{member-id}</a>
 *Parameters*:
@@ -200,7 +200,7 @@ This functions in much the same way as a `POST` request to [`/replica_sets`](#re
       Example:
 ```javascript
 {"_id": 0,
- "host_id": "0438e87a-3487-47a1-96f7-b95f533b6387",
+ "server_id": "0438e87a-3487-47a1-96f7-b95f533b6387",
  "procInfo": {"alive": True,
                "name": "/usr/bin/mongod",
                "optfile": "/tmp/mongo-uG9WXg",
@@ -232,7 +232,7 @@ This functions in much the same way as a `POST` request to [`/replica_sets`](#re
       Example
 ```javascript
 {"_id": 0,
- "host_id": "74c74524-b66b-4f04-bbbc-14d78f86961c",
+ "server_id": "74c74524-b66b-4f04-bbbc-14d78f86961c",
  "procInfo": {"alive": True,
                "name": "/usr/bin/mongod",
                "optfile": "/tmp/mongo-JV_MLO",
@@ -251,21 +251,21 @@ This functions in much the same way as a `POST` request to [`/replica_sets`](#re
  "uri": "localhost:3333",
  "mongodb_uri": "mongodb://localhost:3333"}
 ```
-    + 500 - Returned if fail  
+    + 500 - Returned if fail
 
 + **DELETE** - remove member from replica set (stopped instances and erase all data)
-  
+
 	*available response representations:*
- 
-	  + 204 - Returned if delete was successful 
-	  + 400 - Returned if delete was fail 
+
+	  + 204 - Returned if delete was successful
+	  + 400 - Returned if delete was fail
 
 ## <a name="rs-hosts" href="#rs-hosts">/replica_sets/{repl-id}/hosts</a>
 *Parameters*:
 
 *Methods*:
 
-+ **GET** - return information about each of this Replica Set's hosts (does not include hidden nodes).
++ **GET** - return information about each of this Replica Set's servers (does not include hidden nodes).
 
     Example:
     Suppose we create a replica set with the following configuration:
@@ -273,7 +273,7 @@ This functions in much the same way as a `POST` request to [`/replica_sets`](#re
 ```javascript
 {
     "members": [
-        {"name": "mongo_0"}, 
+        {"name": "mongo_0"},
         {"name": "mongo_1"},
         {
             "name": "secret_mongo",
@@ -301,10 +301,10 @@ This functions in much the same way as a `POST` request to [`/replica_sets`](#re
 
 + **GET** - return info about primary member
 
-    Example:  
+    Example:
 ```javascript
 {"_id": 2,
- "host_id": "7be3c58c-823e-447d-b2f7-e197a96255b2",
+ "server_id": "7be3c58c-823e-447d-b2f7-e197a96255b2",
  "procInfo": {"alive": True,
                "name": "/usr/bin/mongod",
                "optfile": "/tmp/mongo-4DfJHa",
@@ -331,25 +331,25 @@ This functions in much the same way as a `POST` request to [`/replica_sets`](#re
 
 *Methods*:
 
-+ **GET** - return list of secondaries hosts
-  
++ **GET** - return list of secondaries servers
+
     *available response representations:*
-    + 200 - application/json 
-      Example:  
+    + 200 - application/json
+      Example:
 ```javascript
 [{"_id": 3,
   "host": "localhost:1026",
-  "host_id": "0606d2e7-0a09-4841-a5a5-95dd44f067cb"},
+  "server_id": "0606d2e7-0a09-4841-a5a5-95dd44f067cb"},
  {"_id": 4,
   "host": "localhost:4444",
-  "host_id": "c1466b1b-7b93-481d-8747-4cf5ea32d3c1"}]
+  "server_id": "c1466b1b-7b93-481d-8747-4cf5ea32d3c1"}]
 ```
 
 
 	*available response representations:*
 
 	  + 200 - if the primary stepdown successfully
-	  + 500 - if an error occurred when stepdown primary host
+	  + 500 - if an error occurred when stepdown primary server
 
 ## <a name="rs-arbiters" href="#rs-arbiters">/replica_sets/{repl-id}/arbiters</a>
 *Parameters*:
@@ -357,22 +357,22 @@ This functions in much the same way as a `POST` request to [`/replica_sets`](#re
 
 *Methods*:
 
-+ **GET** - return list of all arbiters for ReplicaSet  
++ **GET** - return list of all arbiters for ReplicaSet
 
     *available response representations:*
-    + 200 - application/json 
-     Example:  
+    + 200 - application/json
+     Example:
 ```javascript
 [{"_id": 1,
   "host": "localhost:3334",
-  "host_id": "18792b23-269b-4508-a54f-dc47639e26ee"
+  "server_id": "18792b23-269b-4508-a54f-dc47639e26ee"
 }]
 ```
 
 	*available response representations:*
 
 	  + 200 - if the primary stepdown successfully
-	  + 500 - if an error occurred when stepdown primary host
+	  + 500 - if an error occurred when stepdown primary server
 
 ## <a name="rs-hidden" href="#rs-hidden">/replica_sets/{repl-id}/hidden</a>
 *Parameters*:
@@ -380,18 +380,18 @@ This functions in much the same way as a `POST` request to [`/replica_sets`](#re
 
 *Methods*:
 
-+ **GET** - returl list of all hidden hosts from ReplicaSet  
++ **GET** - returl list of all hidden servers from ReplicaSet
     *available response representations:*
-    + 200 - application/json 
-      Example:  
+    + 200 - application/json
+      Example:
 ```javascript
 [{"_id": 4,
   "host": "localhost:4444",
-  "host_id": "dda3d844-3633-4279-bbf5-a79a58661b60"
+  "server_id": "dda3d844-3633-4279-bbf5-a79a58661b60"
 }]
 ```
 
 	*available response representations:*
 
 	  + 200 - if the primary stepdown successfully
-	  + 500 - if an error occurred when stepdown primary host
+	  + 500 - if an error occurred when stepdown primary server

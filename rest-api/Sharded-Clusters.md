@@ -3,7 +3,7 @@
 + [/sharded_clusters/{cluster-id}/shards](#sh-members) POST GET
 + [/sharded_clusters/{cluster-id}/shards/{shard-id}](#sh-members-id) GET DELETE
 + [/sharded_clusters/{cluster-id}/configservers](#sh-configservers) GET
-+ [/sharded_clusters/{cluster-id}/routers](#sh-routers) GET POST 
++ [/sharded_clusters/{cluster-id}/routers](#sh-routers) GET POST
 + [/sharded_clusters/{cluster-id}/routers/{router-id}](#sh-routers-delete) DELETE
 
 ## <a name="shard" href="#shard">/sharded_clusters</a>
@@ -12,9 +12,9 @@
 
 *Methods*:
 
-+ **POST** - create and get up new Shard Cluster  
++ **POST** - create and get up new Shard Cluster
 
-Shard Cluster Configuration contains:  
+Shard Cluster Configuration contains:
 + **id** - cluster name (optional)
 + **auth_key** - authentication key (optional)
 + **login** - username for the admin collection (optional)
@@ -22,12 +22,12 @@ Shard Cluster Configuration contains:
 + **routers** - list of routers configurations (required, default: [{}])
 + **configsvrs** - list of config servers configurations (required, default: [{}])
 + **members** - cluster's shards (required)
-  
-*routers* configuration is a [host config](hosts#wiki-hosts) with name=mongos  
-*configsvrs* configuration is a [host config](hosts#wiki-hosts) with name=mongod and configsvr=true  
+
+*routers* configuration is a [server config](servers#wiki-hosts) with name=mongos
+*configsvrs* configuration is a [server config](servers#wiki-hosts) with name=mongod and configsvr=true
 *members* configuration contains:
-+ **id** - shard name 
-+ **shardParams** - [host config](hosts#wiki-hosts) if shard is a host , otherwise [replicaset config](replica-set#wiki-replica-set).   
++ **id** - shard name
++ **shardParams** - [server config](servers#wiki-hosts) if shard is a server , otherwise [replicaset config](replica-set#wiki-replica-set).
 *shardParams* can contains option 'tags' as a list of shard tags.
 
 Example:
@@ -42,10 +42,10 @@ Example:
   "routers": [{"port":2323}, {}], // list of routers
   "configsvrs": [{"port": 2315}, {}, {}], // list of config servers
   "members": [  // list of members
-      {"id": "sh01", "shardParams":{"tags": ["tag1", "tag2"]}}, // host
-      {"id": "sh02", "shardParams": {"procParams": {"port":2320}, "tags": ["otherTag"]}}, // host
+      {"id": "sh01", "shardParams":{"tags": ["tag1", "tag2"]}}, // server
+      {"id": "sh02", "shardParams": {"procParams": {"port":2320}, "tags": ["otherTag"]}}, // server
       {"id": "sh-rs-01", "shardParams": {"id": "rs1", "tags": ["replTag"], "members": [{}, {}]}},  // replicaset
-   {} // host with default options
+   {} // server with default options
 ]}
 
 ```
@@ -54,7 +54,7 @@ e.g., `configurations/sh/basic.json`,
 and then updated with any other supplied parameters.
 The update is a deep merge so that individual leaf values can be overridden by supplied parameters.
 
-Minimal example:  
+Minimal example:
 ```javascript
 {
   "preset": "basic.json", // [optional] - configuration file on server, e.g., configurations/sh/basic.json
@@ -67,7 +67,7 @@ If `id` is not specified in the configuration file, a uuid is generated for the 
 
 + 200 - Returned if create shard cluster was successful
 
-Example:  
+Example:
 ```javascript
 {"configsvrs": [{"hostname": "localhost:2315",
                   "id": "1429155e-0105-4726-8090-aa742a83a01f"},
@@ -78,11 +78,11 @@ Example:
  "id": "shard_cluster_1",
  "members": [{"_id": "90cefef6-c091-4ae1-90f7-e03bb51a135a",
                "id": "dd2ed2bc-1a8d-49b6-a7cd-414c919a3586",
-               "isHost": true,
+               "isServer": true,
                "tags": []},
               {"_id": "0d6901ea-1064-42ac-9311-0876d070bb9c",
                "id": "sh01",
-               "isHost": true,
+               "isServer": true,
                "tags": ["tag1", "tag2"]},
               {"_id": "rs1",
                "id": "sh-rs-01",
@@ -90,7 +90,7 @@ Example:
                "tags": ["replTag"]},
               {"_id": "34afd26e-3eef-4c55-ba63-7573cc7f3929",
                "id": "sh02",
-               "isHost": true,
+               "isServer": true,
                "tags": ["otherTag"]}],
  "orchestration" : "sh",
  "routers": [{"hostname": "localhost:2323",
@@ -102,7 +102,7 @@ Example:
 
 ```
 
-+ 500 - Returned if create shard cluster was fail 
++ 500 - Returned if create shard cluster was fail
 
 ## <a name="cluster-id" href="#cluster-id">/sharded_clusters/{cluster-id}</a>
 *Parameters*:
@@ -113,7 +113,7 @@ Example:
 
 This functions in much the same way as a `POST` request to [`/sharded_clusters`](#shard) except that the `id` is given as part of the URI rather than the request body. The response from the server is identical to that of a `POST` to `/sharded_clusters`.
 
-+ **GET** -  info about configuration  
++ **GET** -  info about configuration
 
 *available response representations:*
 
@@ -130,11 +130,11 @@ Example:
  "id": "shard_cluster_1",
  "members": [{"_id": "90cefef6-c091-4ae1-90f7-e03bb51a135a",
                "id": "dd2ed2bc-1a8d-49b6-a7cd-414c919a3586",
-               "isHost": true,
+               "isServer": true,
                "tags": []},
               {"_id": "0d6901ea-1064-42ac-9311-0876d070bb9c",
                "id": "sh01",
-               "isHost": true,
+               "isServer": true,
                "tags": ["tag1", "tag2"]},
               {"_id": "rs1",
                "id": "sh-rs-01",
@@ -142,7 +142,7 @@ Example:
                "tags": ["replTag"]},
               {"_id": "34afd26e-3eef-4c55-ba63-7573cc7f3929",
                "id": "sh02",
-               "isHost": true,
+               "isServer": true,
                "tags": ["otherTag"]}],
  "routers": [{"hostname": "localhost:2323",
                "id": "e36d9885-d71b-4c16-ac58-f3b1d82a3c19"},
@@ -151,14 +151,14 @@ Example:
 
 ```
 
-+ 404 - Returned if the Shard Cluster doesn't exist  
++ 404 - Returned if the Shard Cluster doesn't exist
 
 + **DELETE** - remove Shard Cluster
-  
+
 *available response representations:*
- 
-+ 204 - Returned if delete was successful 
-+ 400 - Returned if delete was fail 
+
++ 204 - Returned if delete was successful
++ 400 - Returned if delete was fail
 
 ## <a name="sh-members" href="#sh-members">/sharded_clusters/{cluster-id}/shards</a>
 *Parameters*:
@@ -170,7 +170,7 @@ Example:
 
 Example:
 ```javascript
-{ "id": "sh03" }  // is host
+{ "id": "sh03" }  // is server
 ```
 or
 ```javascript
@@ -179,33 +179,33 @@ or
 
 *available response representations:*
 
-+ 200 - Returned info about new member 
++ 200 - Returned info about new member
 
-Example:  
+Example:
 ```javascript
 {"_id": "5bd0292c-485b-48c7-b67b-2b61f9137656",
  "id": "sh03",
- "isHost": true,
+ "isServer": true,
  "tags": []}
 
 ```
 or
 ```javascript
 {
-  "_id": "rs7", 
-  "id": "sh-rs", 
-  "isReplicaSet": true, 
+  "_id": "rs7",
+  "id": "sh-rs",
+  "isReplicaSet": true,
   "tags": []
 }
 ```
 
-+ 500 - Returned if create shard cluster was fail 
++ 500 - Returned if create shard cluster was fail
 
 + **GET** - return list of Sharded Cluster's members
 
 *available response representations:*
 
-+ 200 - application/json 
++ 200 - application/json
 
 Example:
 ```javascript
@@ -224,7 +224,7 @@ Example:
   "tags": ["tag1", "tag2"]},
  {"uri": "/servers/5bd0292c-485b-48c7-b67b-2b61f9137656",
   "shard_id": "sh03",
-  "isHost": true,
+  "isServer": true,
   "tags": []},
  {"uri": "/servers/ed349746-3eb6-483c-821e-5a1dc0acbfd4",
   "shard_id": "sh02",
@@ -233,7 +233,7 @@ Example:
 ]
 ```
 
-+ 404 - Returned if the Shard Cluster doesn't exist  
++ 404 - Returned if the Shard Cluster doesn't exist
 
 ## <a name="sh-members-id" href="#sh-members-id">/sharded_clusters/{cluster-id}/shards/{shard-id}</a>
 *Parameters*:
@@ -242,7 +242,7 @@ Example:
 
 *Methods*:
 
-+ **GET** - info about member  
++ **GET** - info about member
     *available response representations:*
 
 + 200 - application/json
@@ -251,7 +251,7 @@ Example:
 ```javascript
 { "_id": "0f5a8d24-5233-4652-8bf5-a0799ed3ba0c",
   "id": "sh01",
-  "isHost": true,
+  "isServer": true,
   "tags": ["tag1", "tag2"]
 }
 ```
@@ -259,10 +259,10 @@ Example:
 + 404 - Returned if the member doesn't exist
 
 + **DELETE** - remove member from shard cluster
-  
+
 *available response representations:*
- 
-+ 204 - application/json  
+
++ 204 - application/json
 
 Example:
 ```javascript
@@ -281,7 +281,7 @@ or
 }
 ```
 
-+ 400 - Returned if delete was fail 
++ 400 - Returned if delete was fail
 
 ## <a name="sh-configservers" href="#sh-configservers">/sharded_clusters/{cluster-id}/configservers</a>
 *Parameters*:
@@ -290,12 +290,12 @@ or
 *Methods*:
 
 + **GET** - return list of configservers
-  
+
 *available response representations:*
 
-+ 200 - application/json 
++ 200 - application/json
 
-Example:  
+Example:
 ```javascript
 [
  {"hostname": "localhost:2315",
@@ -310,7 +310,7 @@ Example:
 *available response representations:*
 
 + 200 - if the primary stepdown successfully
-+ 500 - if an error occurred when stepdown primary host
++ 500 - if an error occurred when stepdown primary server
 
 ## <a name="sh-routers" href="#sh-routers">/sharded_clusters/{cluster-id}/routers</a>
 *Parameters*:
@@ -318,13 +318,13 @@ Example:
 
 *Methods*:
 
-+ **GET** - return list of all routers for a sharded cluster  
++ **GET** - return list of all routers for a sharded cluster
 
 *available response representations:*
 
-+ 200 - application/json 
++ 200 - application/json
 
-Example:  
+Example:
 ```javascript
 [
  {"hostname": "localhost:2323",
@@ -341,18 +341,18 @@ Example:
 {"port": 2121}
 ```
 
-*available response representations:* 
+*available response representations:*
 
-+ 200 - Returned info about new router 
++ 200 - Returned info about new router
 
-Example:  
+Example:
 ```javascript
 { "hostname": "localhost:2121",
    "id": "89b5c675-9cea-402b-a393-52dcd1353c75"
 }
 ```
 
-+ 500 - Returned if create shard cluster was fail 
++ 500 - Returned if create shard cluster was fail
 
 ## <a name="sh-routers-delete">/sharded_clusters/{cluster-id}/routers/{router-id}</a>
 *Parameters*:
@@ -366,11 +366,11 @@ Example:
 
 + 200 - Returned info about routers
 
-Example: 
+Example:
 ```javascript
 {'ok': 1,
  'routers': [u'e5858165-929b-48bc-ac0d-87cf31655ea8', u'302ed013-5ce7-45e0-b5ba-132e6d52caec']}
 
 ```
 
-+ 500 - Returned if delete router of shard cluster was fail 
++ 500 - Returned if delete router of shard cluster was fail
