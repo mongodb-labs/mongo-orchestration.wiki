@@ -90,7 +90,7 @@ If `id` is not specified in the configuration file, a uuid is generated for the 
   + 500 - Returned if the Server could not be created.
 
 
-## <a name="host" href="#server">/servers/{server-id}</a>
+## <a name="server" href="#server">/servers/{server-id}</a>
 
 *Methods*:
 
