@@ -7,8 +7,8 @@ Mongo Orchestration provides a **versioned REST API**. To send a request to a pa
 `/v1` may be prepended to the following to send a request to this version of the API.
 
 ### Servers ###
-+ [/servers](servers#wiki-hosts) [POST, GET]
-  - [/servers/{server-id}](servers#wiki-host) [PUT, POST, GET, DELETE]
++ [/servers](servers#wiki-servers) [POST, GET]
+  - [/servers/{server-id}](servers#wiki-servers) [PUT, POST, GET, DELETE]
 
 ### Replica Sets ###
 + [/replica_sets](replica-sets#wiki-replica-set) [POST]

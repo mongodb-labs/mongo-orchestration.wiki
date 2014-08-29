@@ -1,8 +1,8 @@
 + [/servers](#servers) POST GET
 + [/servers/{server-id}](#server) PUT POST GET DELETE
 
-<span id="hosts"/>
-## <a name="hosts" href="#servers">/servers</a>
+<span id="servers"/>
+## <a name="servers" href="#servers">/servers</a>
 Collections contains all created servers
 
 *Methods*:
