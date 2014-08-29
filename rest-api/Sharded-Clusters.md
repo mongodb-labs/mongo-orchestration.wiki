@@ -2,7 +2,7 @@
 + [/sharded_clusters/{cluster-id}](#cluster-id) PUT GET DELETE
 + [/sharded_clusters/{cluster-id}/shards](#sh-members) POST GET
 + [/sharded_clusters/{cluster-id}/shards/{shard-id}](#sh-members-id) GET DELETE
-+ [/sharded_clusters/{cluster-id}/configservers](#sh-configservers) GET
++ [/sharded_clusters/{cluster-id}/configsvrs](#sh-configsvrs) GET
 + [/sharded_clusters/{cluster-id}/routers](#sh-routers) GET POST
 + [/sharded_clusters/{cluster-id}/routers/{router-id}](#sh-routers-delete) DELETE
 
@@ -283,13 +283,13 @@ or
 
 + 400 - Returned if delete was fail
 
-## <a name="sh-configservers" href="#sh-configservers">/sharded_clusters/{cluster-id}/configservers</a>
+## <a name="sh-configsvrs" href="#sh-configsvrs">/sharded_clusters/{cluster-id}/configsvrs</a>
 *Parameters*:
 + **cluster-id** - string contains the shard cluster id
 
 *Methods*:
 
-+ **GET** - return list of configservers
++ **GET** - return list of config servers
 
 *available response representations:*
 

@@ -25,5 +25,5 @@ Mongo Orchestration provides a **versioned REST API**. To send a request to a pa
   - [/sharded_clusters/{cluster-id}](sharded-clusters#wiki-cluster-id) [PUT, GET, DELETE]
     + [/sharded_clusters/{cluster-id}/shards](sharded-clusters#wiki-sh-members) [GET, POST]
       - [/sharded_clusters/{cluster-id}/shards/{shard-id}](sharded-clusters#wiki-sh-members-id) [GET, DELETE]
-    + [/sharded_clusters/{cluster-id}/configservers](sharded-clusters#wiki-sh-configservers) [GET]
+    + [/sharded_clusters/{cluster-id}/configsvrs](sharded-clusters#wiki-sh-configsvrs) [GET]
     + [/sharded_clusters/{cluster-id}/routers](sharded-clusters#wiki-sh-routers) [GET, POST]
