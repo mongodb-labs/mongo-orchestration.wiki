@@ -26,7 +26,8 @@ Example:
   "timeout": 300,  // (default: 320) specify how long, in seconds, a command can take before server times out.
   "login": "admin", // [optional] - username for the admin collection
   "password": "adminpass", // [optional] - password
-  "autostart": true // [optional] (default: true) - autostart instance
+  "autostart": true, // [optional] (default: true) - autostart instance
+  "version": "26-release" // [optional] - release to use, as defined in configuration file
 }
 ```
 If `preset` is specified, parameters are first loaded from the server-side configuration file,
@@ -44,6 +45,8 @@ Minimal example:
 ```
 In this minimal example, all parameters are supplied from the server-side configuration file.
 If `id` is not specified in the configuration file, a uuid is generated for the `id`.
+
+The `version` field allows you to specify what release defined in the `--config` file to use when starting the Server. The config file must be provided to `server.py` on startup, and only releases defined within the file are valid to use. If this field is omitted, then Mongo Orchestration will choose the first release in the config file. If no config file was given, then Mongo Orchestration will start whatever binary is on the user's PATH. See also: [/releases](releases#wiki-releases).
 
   *available response representations:*
   + 200 - Returned if create server was successful (return [server object](#server))
