@@ -106,11 +106,12 @@ This functions in much the same way as a `POST` request to [`/servers`](#servers
 The request body is of the form `{"action": "<COMMAND NAME>"}`.
 
 Currently available commands are as follows:
-  + start
-  + stop
-  + restart
-  + freeze
-  + stepdown
+  + start - Start the Server.
+  + stop - Stop the Server.
+  + restart - Restart the Server.
+  + reset - Ensure the Server is available.
+  + freeze - Call `replSetFreeze` on this Server.
+  + stepdown - Call `replSetStepDown` on this Server.
 
 *available response representations:*
   + 200 - The command was issued successfully

@@ -1,5 +1,5 @@
 + [/sharded_clusters](#shard) POST
-+ [/sharded_clusters/{cluster-id}](#cluster-id) PUT GET DELETE
++ [/sharded_clusters/{cluster-id}](#cluster-id) POST PUT GET DELETE
 + [/sharded_clusters/{cluster-id}/shards](#sh-members) POST GET
 + [/sharded_clusters/{cluster-id}/shards/{shard-id}](#sh-members-id) GET DELETE
 + [/sharded_clusters/{cluster-id}/configsvrs](#sh-configsvrs) GET
@@ -114,6 +114,13 @@ Example:
 + **sh id** - string contains the shard cluster id
 
 *Methods*:
++ **POST** - Issue a command to the ShardedCluster.
+
+The request body is of the form `{"action": "<COMMAND NAME>"}`.
+
+Currently available commands are as follows:
+  + reset - Ensure all shards, configsvrs, and routers are available, starting any that are not.
+
 + **PUT** -  Create a new Sharded Cluster with the given `cluster-id`.
 
 This functions in much the same way as a `POST` request to [`/sharded_clusters`](#shard) except that the `id` is given as part of the URI rather than the request body. The response from the server is identical to that of a `POST` to `/sharded_clusters`.

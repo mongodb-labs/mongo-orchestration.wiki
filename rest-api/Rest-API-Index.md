@@ -12,7 +12,7 @@ Mongo Orchestration provides a **versioned REST API**. To send a request to a pa
 
 ### Replica Sets ###
 + [/replica_sets](replica-sets#wiki-replica-set) [POST]
-   + [/replica_sets/{repl-id}](replica-sets#wiki-rs-id) [PUT, GET, DELETE]
+   + [/replica_sets/{repl-id}](replica-sets#wiki-rs-id) [POST, PUT, GET, DELETE]
        - [/replica_sets/{repl-id}/members](replica-sets#wiki-rs-members) [GET, POST, DELETE]
            + [/replica_sets/{repl-id}/members/{member-id}](replica-sets#wiki-rs-members-id) [GET, PUT, DELETE]
            + [/replica_sets/{repl-id}/primary](replica-sets#wiki-rs-primary) [GET, PUT, DELETE]
@@ -22,7 +22,7 @@ Mongo Orchestration provides a **versioned REST API**. To send a request to a pa
 
 ### Sharded Clusters ###
 + [/sharded_clusters](sharded-clusters#wiki-shard) [POST]
-  - [/sharded_clusters/{cluster-id}](sharded-clusters#wiki-cluster-id) [PUT, GET, DELETE]
+  - [/sharded_clusters/{cluster-id}](sharded-clusters#wiki-cluster-id) [POST, PUT, GET, DELETE]
     + [/sharded_clusters/{cluster-id}/shards](sharded-clusters#wiki-sh-members) [GET, POST]
       - [/sharded_clusters/{cluster-id}/shards/{shard-id}](sharded-clusters#wiki-sh-members-id) [GET, DELETE]
     + [/sharded_clusters/{cluster-id}/configsvrs](sharded-clusters#wiki-sh-configsvrs) [GET]

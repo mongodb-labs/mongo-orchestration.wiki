@@ -1,5 +1,5 @@
 + [/replica_sets](#replica-set) POST
-+ [/replica_sets/{repl-id}](#rs-id) PUT GET DELETE
++ [/replica_sets/{repl-id}](#rs-id) POST PUT GET DELETE
 + [/replica_sets/{repl-id}/members](#rs-members) POST GET
 + [/replica_sets/{repl-id}/members/{member-id}](#rs-members-id) GET PUT DELETE
 + [/replica_sets/{repl-id}/hosts](#rs-hosts) GET
@@ -92,6 +92,13 @@ Each of members has **two** type of parameters:
 + **repl id** - string contains the replica set id
 
 *Methods*:
++ **POST** - Issue a command to the ReplicaSet.
+
+The request body is of the form `{"action": "<COMMAND NAME>"}`.
+
+Currently available commands are as follows:
+  + reset - Ensure all members of the ReplicaSet are available, starting any that are not.
+
 + **PUT** -  Create a new Replica Set with the given `repl-id`.
 
 This functions in much the same way as a `POST` request to [`/replica_sets`](#replica-set), except that the `id` is given as part of the URI rather than the request body. The response from the server is identical to that of a `POST` to `/replica_sets`.
