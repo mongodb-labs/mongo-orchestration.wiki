@@ -8,11 +8,12 @@ Collections contains all created servers
 *Methods*:
 
 + **POST**    - create and get up new server
-**mongo-orchestration** uses specific values for some parameters for best  performance:
+
+**mongo-orchestration** uses specific values for some parameters for quick start up:
 ```javascript
 {"noprealloc": True, "smallfiles": True, "oplogSize": 10}
 ```
-default values of other params according [mongodb specs](http://docs.mongodb.org/manual/reference/configuration-options/)
+The default values of other parameters are set per [configuration file defaults](http://docs.mongodb.org/v2.4/reference/configuration-options/).
 
 Example:
 ```javascript
@@ -35,8 +36,6 @@ e.g., `configurations/servers/basic.json`,
 and then updated with any other supplied parameters.
 The update is a deep merge so that individual leaf values can be overridden by supplied parameters.
 
-The `procParams` key has special handling for "setParameter" so you can specify the parameters themselves as json objects: `{ "procParams": { "setParameter":  { "enableTestCommands": 1 } } }`
-
 Minimal example:
 ```javascript
 {
@@ -47,6 +46,8 @@ In this minimal example, all parameters are supplied from the server-side config
 If `id` is not specified in the configuration file, a uuid is generated for the `id`.
 
 The `version` field allows you to specify what release defined in the `--config` file to use when starting the Server. The config file must be provided to `server.py` on startup, and only releases defined within the file are valid to use. If this field is omitted, then Mongo Orchestration will choose the first release in the config file. If no config file was given, then Mongo Orchestration will start whatever binary is on the user's PATH. See also: [/releases](releases#wiki-releases).
+
+The `procParams` key has special handling for "setParameter" so you can specify the parameters themselves as json objects: `{ "procParams": { "setParameter":  { "enableTestCommands": 1 } } }`
 
   *available response representations:*
   + 200 - Returned if create server was successful (return [server object](#server))
