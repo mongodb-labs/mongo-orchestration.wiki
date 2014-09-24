@@ -2,7 +2,7 @@
 + [/replica_sets/{repl-id}](#rs-id) POST PUT GET DELETE
 + [/replica_sets/{repl-id}/members](#rs-members) POST GET
 + [/replica_sets/{repl-id}/members/{member-id}](#rs-members-id) GET PUT DELETE
-+ [/replica_sets/{repl-id}/hosts](#rs-hosts) GET
++ [/replica_sets/{repl-id}/servers](#rs-servers) GET
 + [/replica_sets/{repl-id}/primary](#rs-primary) GET
 + [/replica_sets/{repl-id}/secondaries](#rs-secondaries) GET
 + [/replica_sets/{repl-id}/arbiters](#rs-arbiters) GET
@@ -270,7 +270,7 @@ This functions in much the same way as a `POST` request to [`/replica_sets`](#re
 	  + 204 - Returned if delete was successful
 	  + 400 - Returned if delete was fail
 
-## <a name="rs-hosts" href="#rs-hosts">/replica_sets/{repl-id}/hosts</a>
+## <a name="rs-hosts" href="#rs-hosts">/replica_sets/{repl-id}/servers</a>
 *Parameters*:
 
 *Methods*:
