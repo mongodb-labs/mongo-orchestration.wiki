@@ -9,11 +9,50 @@
 + **GET**    - Show all available releases.
 
 Example response:
-
-    "releases": {
-      "27-nightly": "/mnt/jenkins/mongodb/master-nightly/master-nightly-release/bin",
-      "26-release": "/mnt/jenkins/mongodb/26/26-release/bin",
-      "24-release": "/mnt/jenkins/mongodb/24/24-release/bin",
-      "22-release": "/mnt/jenkins/mongodb/22/22-release/bin",
-      "20-release": "/mnt/jenkins/mongodb/20/20-release/bin"
-    }
+```javascript
+{
+    "links": [
+        {
+            "href": "/v1/releases",
+            "method": "GET",
+            "rel": "self"
+        },
+        {
+            "href": "/v1",
+            "method": "GET",
+            "rel": "service"
+        },
+        {
+            "href": "/v1/servers",
+            "method": "GET",
+            "rel": "get-servers"
+        },
+        {
+            "href": "/v1/servers",
+            "method": "POST",
+            "rel": "add-server"
+        },
+        {
+            "href": "/v1/replica_sets",
+            "method": "POST",
+            "rel": "add-replica-set"
+        },
+        {
+            "href": "/v1/replica_sets",
+            "method": "GET",
+            "rel": "get-replica-sets"
+        },
+        {
+            "href": "/v1/sharded_clusters",
+            "method": "POST",
+            "rel": "add-sharded-cluster"
+        },
+        {
+            "href": "/v1/sharded_clusters",
+            "method": "GET",
+            "rel": "get-sharded-clusters"
+        }
+    ],
+    "releases": {}
+}
+```
