@@ -25,7 +25,7 @@ Shard Cluster Configuration contains:
 + **preset** - configuration file on server with which to merge (optional)
 + **version** - release to use, as defined in configuration file (optional)
 
-The format of the configurations in the `routers` and `configsvrs` fields are the same as the configuration for a [Server](wiki/servers). The `members` field is a list of documents that may have a `shardParams` field, which similarly gives a configuration for a Server or a ReplicaSet. `shardParams` may also contain a `tags` list for providing shard tags.
+The format of the configurations in the `routers` and `configsvrs` fields are the same as the configuration for a [Server](Servers). The `members` field is a list of documents that may have a `shardParams` field, which similarly gives a configuration for a Server or a ReplicaSet. `shardParams` may also contain a `tags` list for providing shard tags.
 
 Example:
 ```javascript
