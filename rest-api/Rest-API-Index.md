@@ -15,6 +15,8 @@ There is a `links` field in every non-empty response body sent from the server. 
 }
 ```
 
+In every list of links, there is one whose rel is `self` to identify the action or resource that was requested.
+
 ## API v1
 
 `/v1` may be prepended to the following to send a request to this version of the API.
