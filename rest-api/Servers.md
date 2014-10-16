@@ -1,8 +1,8 @@
 + [/servers](#servers) POST GET
-+ [/servers/{server-id}](#server) PUT POST GET DELETE
++ [/servers/{server-id}](#serversserver-id) PUT POST GET DELETE
 
 <span id="servers"/>
-## <a name="servers" href="#servers">/servers</a>
+##/servers
 
 *Methods*:
 
@@ -265,7 +265,7 @@ The `procParams` key has special handling for "setParameter" so you can specify 
   + 500 - Returned if the Server could not be created.
 
 
-## <a name="server" href="#server">/servers/{server-id}</a>
+##/servers/{server-id}
 
 *Methods*:
 
