@@ -12,7 +12,7 @@
 
 *Methods*:
 
-+ **POST** - create and get up new Shard Cluster
++ **POST** - Create a new ShardedCluster with a randomly-assigned id.
 
 Shard Cluster Configuration contains:
 + **id** - cluster name (optional)
@@ -69,15 +69,15 @@ The `version` field allows you to specify what release defined in the `--config`
 
 *available response representations:*
 
-+ 200 - Returned if create shard cluster was successful
++ 200 - Success.
 
 The response body is nearly identical to that of a `GET` to `/sharded_clusters/{cluster-id}`.
 
-+ 500 - Returned if create shard cluster was fail
++ 500 - Error.
 
 ##/sharded_clusters/{cluster-id}
-*Parameters*:
-+ **sh id** - string contains the shard cluster id
+
+Where `cluster-id` is the id of the ShardedCluster.
 
 *Methods*:
 + **POST** - Issue a command to the ShardedCluster.
@@ -93,7 +93,7 @@ When the command was successful, the response body will contain a `command_resul
 
 This functions in much the same way as a `POST` request to [`/sharded_clusters`](#shard) except that the `id` is given as part of the URI rather than the request body. The response from the server is identical to that of a `GET` to `/sharded_clusters/{cluster-id}`.
 
-+ **GET** -  info about configuration
++ **GET** -  Return information about the ShardedCluster.
 
 *available response representations:*
 
@@ -261,14 +261,17 @@ Example:
 }
 ```
 
-+ 404 - Returned if the Shard Cluster doesn't exist
++ 404 - Returned if the ShardedCluster doesn't exist.
 
 + **DELETE** - remove Shard Cluster
 
+All logs and data from all shards, routers, and configsvrs will be deleted as well.
+
 *available response representations:*
 
-+ 204 - Returned if delete was successful
-+ 400 - Returned if delete was fail
++ 204 - Returned if delete was successful.
++ 404 - Returned if the ShardedCluster doesn't exist.
++ 500 - Error.
 
 Note that the response body is empty if the delete was successful.
 
@@ -291,13 +294,13 @@ or
 {"shardParams": {"members": [{}, {}]}}  // Create a ReplicaSet shard.
 ```
 
-+ 200 - Returned info about new member
++ 200 - The shard was created successfully.
 
 The response body is nearly identical of that to a `GET` to `/sharded_clusters/{cluster-id}/shards/{shard-id}`.
 
-+ 500 - Returned if create shard cluster was fail
++ 500 - Error.
 
-+ **GET** - return list of Sharded Cluster's shards
++ **GET** - Get information about all shards in this ShardedCluster.
 
 *available response representations:*
 
@@ -445,12 +448,11 @@ Example:
 }
 ```
 
-+ 404 - Returned if the Shard Cluster doesn't exist
++ 404 - Returned if the ShardedCluster doesn't exist.
 
 ##/sharded_clusters/{cluster-id}/shards/{shard-id}
-*Parameters*:
-+ **cluster-id** - string contains the shard cluster id
-+ **shard-id** - string contains the shard id
+
+Where `shard-id` is the id of the shard.
 
 *Methods*:
 
@@ -542,17 +544,18 @@ or
 }
 ```
 
-+ 404 - Returned if the member doesn't exist
++ 404 - Returned if the shard doesn't exist.
 
-+ **DELETE** - remove member from shard cluster
++ **DELETE** - Remove a shard from the ShardedCluster.
 
 *available response representations:*
 
-+ 204 - application/json
++ 204 - Success.
 
-Note that the response body is empty if the delete was successful.
+  Note that the response body is empty if the delete was successful.
 
-+ 400 - Returned if delete was fail
++ 404 - The shard doesn't exist.
++ 500 - Error.
 
 ##/sharded_clusters/{cluster-id}/configsvrs
 *Parameters*:
@@ -560,7 +563,7 @@ Note that the response body is empty if the delete was successful.
 
 *Methods*:
 
-+ **GET** - return list of config servers
++ **GET** - Get information about all configsvrs in this ShardedCluster.
 
 *available response representations:*
 
@@ -608,12 +611,10 @@ Example:
 ```
 
 ##/sharded_clusters/{cluster-id}/routers
-*Parameters*:
-+ **cluster-id** - string contains the replica set id
 
 *Methods*:
 
-+ **GET** - return list of all routers for a sharded cluster
++ **GET** - Get information about all routers in this ShardedCluster.
 
 *available response representations:*
 
@@ -681,7 +682,7 @@ Example:
 }
 ```
 
-+ **POST** - add new router to shard cluster
++ **POST** - Add a new router to this ShardedCluster.
 
 Example:
 ```javascript
@@ -690,7 +691,7 @@ Example:
 
 *available response representations:*
 
-+ 200 - Returned info about new router
++ 200 - Success.
 
 Example:
 ```javascript
@@ -727,16 +728,20 @@ Example:
 }
 ```
 
-+ 500 - Returned if the router could not be created
++ 500 - Error.
 
 ##/sharded_clusters/{cluster-id}/routers/{router-id}
-*Parameters*:
-+ **router-id** - string contains the router id
+
+Where `router-id` is the id of the router.
 
 *Methods*:
 
 + **DELETE** - delete router from shard cluster
 
 *available response representations:*
-+ 200 - Note that the response body is empty if the delete was successful.
-+ 500 - Returned if delete router of shard cluster was fail
+
++ 200 - Success.
+
+  Note that the response body is empty if the delete was successful.
+
++ 500 - Error.
