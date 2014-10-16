@@ -50,7 +50,6 @@ Example:
       {"id": "sh-rs-01", "shardParams": {"id": "rs1", "tags": ["replTag"], "members": [{}, {}]}},  // replicaset
    {} // server with default options
 ]}
-
 ```
 If `preset` is specified, parameters are first loaded from the server-side configuration file,
 e.g., `configurations/sh/basic.json`,
@@ -72,40 +71,7 @@ The `version` field allows you to specify what release defined in the `--config`
 
 + 200 - Returned if create shard cluster was successful
 
-Example:
-```javascript
-{"configsvrs": [{"hostname": "localhost:2315",
-                  "id": "1429155e-0105-4726-8090-aa742a83a01f"},
-                 {"hostname": "localhost:1025",
-                  "id": "f0e9afa8-01c3-48b0-bb8c-27d5f8c31b58"},
-                 {"hostname": "localhost:1026",
-                  "id": "eee965a4-574e-4fe5-852a-7ed53e6e047c"}],
- "id": "shard_cluster_1",
- "members": [{"_id": "90cefef6-c091-4ae1-90f7-e03bb51a135a",
-               "id": "dd2ed2bc-1a8d-49b6-a7cd-414c919a3586",
-               "isServer": true,
-               "tags": []},
-              {"_id": "0d6901ea-1064-42ac-9311-0876d070bb9c",
-               "id": "sh01",
-               "isServer": true,
-               "tags": ["tag1", "tag2"]},
-              {"_id": "rs1",
-               "id": "sh-rs-01",
-               "isReplicaSet": true,
-               "tags": ["replTag"]},
-              {"_id": "34afd26e-3eef-4c55-ba63-7573cc7f3929",
-               "id": "sh02",
-               "isServer": true,
-               "tags": ["otherTag"]}],
- "orchestration" : "sh",
- "routers": [{"hostname": "localhost:2323",
-               "id": "e36d9885-d71b-4c16-ac58-f3b1d82a3c19"},
-              {"hostname": "localhost:1027",
-               "id": "7ed0eee0-ce7f-4ea7-ad1f-224ecbf0f082"}],
- "uri": "localhost:2323,localhost:1027",
- "mongodb_uri": "mongodb://localhost:2323,localhost:1027"}
-
-```
+The response body is nearly identical to that of a `GET` to `/sharded_clusters/{cluster-id}`.
 
 + 500 - Returned if create shard cluster was fail
 
@@ -121,9 +87,11 @@ The request body is of the form `{"action": "<COMMAND NAME>"}`.
 Currently available commands are as follows:
   + reset - Ensure all shards, configsvrs, and routers are available, starting any that are not.
 
+When the command was successful, the response body will contain a `command_result` field that holds any output of the command.
+
 + **PUT** -  Create a new Sharded Cluster with the given `cluster-id`.
 
-This functions in much the same way as a `POST` request to [`/sharded_clusters`](#shard) except that the `id` is given as part of the URI rather than the request body. The response from the server is identical to that of a `POST` to `/sharded_clusters`.
+This functions in much the same way as a `POST` request to [`/sharded_clusters`](#shard) except that the `id` is given as part of the URI rather than the request body. The response from the server is identical to that of a `GET` to `/sharded_clusters/{cluster-id}`.
 
 + **GET** -  info about configuration
 
@@ -133,34 +101,164 @@ This functions in much the same way as a `POST` request to [`/sharded_clusters`]
 
 Example:
 ```javascript
-{"configsvrs": [{"hostname": "localhost:2315",
-                  "id": "1429155e-0105-4726-8090-aa742a83a01f"},
-                 {"hostname": "localhost:1025",
-                  "id": "f0e9afa8-01c3-48b0-bb8c-27d5f8c31b58"},
-                 {"hostname": "localhost:1026",
-                  "id": "eee965a4-574e-4fe5-852a-7ed53e6e047c"}],
- "id": "shard_cluster_1",
- "members": [{"_id": "90cefef6-c091-4ae1-90f7-e03bb51a135a",
-               "id": "dd2ed2bc-1a8d-49b6-a7cd-414c919a3586",
-               "isServer": true,
-               "tags": []},
-              {"_id": "0d6901ea-1064-42ac-9311-0876d070bb9c",
-               "id": "sh01",
-               "isServer": true,
-               "tags": ["tag1", "tag2"]},
-              {"_id": "rs1",
-               "id": "sh-rs-01",
-               "isReplicaSet": true,
-               "tags": ["replTag"]},
-              {"_id": "34afd26e-3eef-4c55-ba63-7573cc7f3929",
-               "id": "sh02",
-               "isServer": true,
-               "tags": ["otherTag"]}],
- "routers": [{"hostname": "localhost:2323",
-               "id": "e36d9885-d71b-4c16-ac58-f3b1d82a3c19"},
-              {"hostname": "localhost:1027",
-               "id": "7ed0eee0-ce7f-4ea7-ad1f-224ecbf0f082"}]}
-
+{
+    "configsvrs": [
+        {
+            "hostname": "localhost:1031",
+            "id": "b9948e15-5c75-454c-a374-6fa5d8e5bc15",
+            "links": [
+                {
+                    "href": "/v1/servers/b9948e15-5c75-454c-a374-6fa5d8e5bc15",
+                    "method": "GET",
+                    "rel": "get-server-info"
+                }
+            ]
+        }
+    ],
+    "id": "b7c7dfed-588e-4db7-b64d-763e79b63e45",
+    "links": [
+        {
+            "href": "/v1/sharded_clusters",
+            "method": "GET",
+            "rel": "get-sharded-clusters"
+        },
+        {
+            "href": "/v1/sharded_clusters/b7c7dfed-588e-4db7-b64d-763e79b63e45",
+            "method": "GET",
+            "rel": "get-sharded-cluster-info"
+        },
+        {
+            "href": "/v1/sharded_clusters/b7c7dfed-588e-4db7-b64d-763e79b63e45",
+            "method": "POST",
+            "rel": "sharded-cluster-command"
+        },
+        {
+            "href": "/v1/sharded_clusters/b7c7dfed-588e-4db7-b64d-763e79b63e45",
+            "method": "DELETE",
+            "rel": "delete-sharded-cluster"
+        },
+        {
+            "href": "/v1/sharded_clusters/b7c7dfed-588e-4db7-b64d-763e79b63e45/shards",
+            "method": "POST",
+            "rel": "add-shard"
+        },
+        {
+            "href": "/v1/sharded_clusters/b7c7dfed-588e-4db7-b64d-763e79b63e45/shards",
+            "method": "GET",
+            "rel": "get-shards"
+        },
+        {
+            "href": "/v1/sharded_clusters/b7c7dfed-588e-4db7-b64d-763e79b63e45/configsvrs",
+            "method": "GET",
+            "rel": "get-configsvrs"
+        },
+        {
+            "href": "/v1/sharded_clusters/b7c7dfed-588e-4db7-b64d-763e79b63e45/routers",
+            "method": "GET",
+            "rel": "get-routers"
+        },
+        {
+            "href": "/v1/sharded_clusters/b7c7dfed-588e-4db7-b64d-763e79b63e45/routers",
+            "method": "POST",
+            "rel": "add-router"
+        },
+        {
+            "href": "/v1",
+            "method": "GET",
+            "rel": "service"
+        },
+        {
+            "href": "/v1/releases",
+            "method": "GET",
+            "rel": "get-releases"
+        },
+        {
+            "href": "/v1/sharded_clusters",
+            "method": "GET",
+            "rel": "get-sharded-clusters"
+        },
+        {
+            "href": "/v1/sharded_clusters",
+            "method": "POST",
+            "rel": "self"
+        },
+        {
+            "href": "/v1/replica_sets",
+            "method": "GET",
+            "rel": "get-replica-sets"
+        },
+        {
+            "href": "/v1/servers",
+            "method": "GET",
+            "rel": "get-servers"
+        }
+    ],
+    "mongodb_uri": "mongodb://localhost:1032,localhost:1033",
+    "orchestration": "sharded_clusters",
+    "routers": [
+        {
+            "hostname": "localhost:1032",
+            "id": "3b2facfa-3537-48d4-b3f9-1f9171696958",
+            "links": [
+                {
+                    "href": "/v1/servers/3b2facfa-3537-48d4-b3f9-1f9171696958",
+                    "method": "GET",
+                    "rel": "get-server-info"
+                }
+            ]
+        },
+        {
+            "hostname": "localhost:1033",
+            "id": "4370db57-4c10-4bb2-a672-71782eff275d",
+            "links": [
+                {
+                    "href": "/v1/servers/4370db57-4c10-4bb2-a672-71782eff275d",
+                    "method": "GET",
+                    "rel": "get-server-info"
+                }
+            ]
+        }
+    ],
+    "shards": [
+        {
+            "_id": "78d3152c-b0d3-4487-8fc9-12e76181b64f",
+            "id": "sh01",
+            "isServer": true,
+            "links": [
+                {
+                    "href": "/v1/sharded_clusters/b7c7dfed-588e-4db7-b64d-763e79b63e45/shards/sh01",
+                    "method": "GET",
+                    "rel": "get-shard-info"
+                },
+                {
+                    "href": "/v1/servers/78d3152c-b0d3-4487-8fc9-12e76181b64f",
+                    "method": "GET",
+                    "rel": "get-server-info"
+                }
+            ],
+            "tags": []
+        },
+        {
+            "_id": "a3a83cc7-e121-4597-bfa7-b2951fe957bb",
+            "id": "sh02",
+            "isServer": true,
+            "links": [
+                {
+                    "href": "/v1/sharded_clusters/b7c7dfed-588e-4db7-b64d-763e79b63e45/shards/sh02",
+                    "method": "GET",
+                    "rel": "get-shard-info"
+                },
+                {
+                    "href": "/v1/servers/a3a83cc7-e121-4597-bfa7-b2951fe957bb",
+                    "method": "GET",
+                    "rel": "get-server-info"
+                }
+            ],
+            "tags": []
+        }
+    ],
+    "uri": "localhost:1032,localhost:1033"
+}
 ```
 
 + 404 - Returned if the Shard Cluster doesn't exist
@@ -172,48 +270,34 @@ Example:
 + 204 - Returned if delete was successful
 + 400 - Returned if delete was fail
 
+Note that the response body is empty if the delete was successful.
+
 ## <a name="sh-members" href="#sh-members">/sharded_clusters/{cluster-id}/shards</a>
 *Parameters*:
 + **cluster-id** - string contains the shard cluster id
 
 *Methods*:
 
-+ **POST** - add member to shard cluster
++ **POST** - add shard to shard cluster
 
-Example:
+The shard will be a ReplicaSet if there are member documents provided in the `members` field within the `shardParams` document. Otherwise, the new shard will be a Server. Either way, a new Server or ReplicaSet will be created to become the new shard.
+
+Example request bodies:
 ```javascript
-{ "id": "sh03" }  // is server
+{}  // Create a new Server as a shard.
 ```
 or
 ```javascript
-{ "id": "sh-rs", "shardParams": {"id": "rs7", "members": [{}, {}]}}  // is replica set
+{"shardParams": {"members": [{}, {}]}}  // Create a ReplicaSet shard.
 ```
-
-*available response representations:*
 
 + 200 - Returned info about new member
 
-Example:
-```javascript
-{"_id": "5bd0292c-485b-48c7-b67b-2b61f9137656",
- "id": "sh03",
- "isServer": true,
- "tags": []}
-
-```
-or
-```javascript
-{
-  "_id": "rs7",
-  "id": "sh-rs",
-  "isReplicaSet": true,
-  "tags": []
-}
-```
+The response body is nearly identical of that to a `GET` to `/sharded_clusters/{cluster-id}/shards/{shard-id}`.
 
 + 500 - Returned if create shard cluster was fail
 
-+ **GET** - return list of Sharded Cluster's members
++ **GET** - return list of Sharded Cluster's shards
 
 *available response representations:*
 
@@ -221,28 +305,144 @@ or
 
 Example:
 ```javascript
-[{"uri": "/servers/d9025f00-f3d1-4924-bb63-2d08c0a56b0f",
-  "shard_id": "b5de7c5d-a853-4328-b18f-25ad3233c38c",
-  "isServer": true,
-  "tags": []},
- {"uri": "/replica_sets/rs1",
-  "shard_id": "sh-rs-01",
-  "isReplicaSet": true,
-  "tags": []},
- {"uri": "/replica_sets/rs7", "shard_id": "sh-rs", "isReplicaSet": true, "tags": []},
- {"uri": "/servers/0f5a8d24-5233-4652-8bf5-a0799ed3ba0c",
-  "shard_id": "sh01",
-  "isServer": true,
-  "tags": ["tag1", "tag2"]},
- {"uri": "/servers/5bd0292c-485b-48c7-b67b-2b61f9137656",
-  "shard_id": "sh03",
-  "isServer": true,
-  "tags": []},
- {"uri": "/servers/ed349746-3eb6-483c-821e-5a1dc0acbfd4",
-  "shard_id": "sh02",
-  "isServer": true,
-  "tags": ["otherTag"]}
-]
+{
+    "links": [
+        {
+            "href": "/v1/sharded_clusters/b7c7dfed-588e-4db7-b64d-763e79b63e45",
+            "method": "GET",
+            "rel": "get-sharded-cluster-info"
+        },
+        {
+            "href": "/v1/sharded_clusters/b7c7dfed-588e-4db7-b64d-763e79b63e45/shards",
+            "method": "GET",
+            "rel": "self"
+        },
+        {
+            "href": "/v1/sharded_clusters/b7c7dfed-588e-4db7-b64d-763e79b63e45/configsvrs",
+            "method": "GET",
+            "rel": "get-configsvrs"
+        },
+        {
+            "href": "/v1/sharded_clusters/b7c7dfed-588e-4db7-b64d-763e79b63e45/routers",
+            "method": "GET",
+            "rel": "get-routers"
+        }
+    ],
+    "shards": [
+        {
+            "_id": "bc40e094-5598-43b7-9142-08761f3fd3f5",
+            "id": "375d94cd-20f4-40a0-9362-9d167ec5e553",
+            "isReplicaSet": true,
+            "links": [
+                {
+                    "href": "/v1/sharded_clusters/b7c7dfed-588e-4db7-b64d-763e79b63e45/shards/375d94cd-20f4-40a0-9362-9d167ec5e553",
+                    "method": "GET",
+                    "rel": "get-shard-info"
+                },
+                {
+                    "href": "/v1/sharded_clusters/b7c7dfed-588e-4db7-b64d-763e79b63e45/shards/375d94cd-20f4-40a0-9362-9d167ec5e553",
+                    "method": "DELETE",
+                    "rel": "delete-shard"
+                },
+                {
+                    "href": "/v1/sharded_clusters/b7c7dfed-588e-4db7-b64d-763e79b63e45",
+                    "method": "GET",
+                    "rel": "get-sharded-cluster-info"
+                },
+                {
+                    "href": "/v1/replica_sets/bc40e094-5598-43b7-9142-08761f3fd3f5",
+                    "method": "GET",
+                    "rel": "get-replica-set-info"
+                }
+            ],
+            "tags": []
+        },
+        {
+            "_id": "2a76ceba-8eec-46d3-a0fb-5187de1898a6",
+            "id": "86d5b873-77d0-4152-b7fb-8279a1e587c4",
+            "isServer": true,
+            "links": [
+                {
+                    "href": "/v1/sharded_clusters/b7c7dfed-588e-4db7-b64d-763e79b63e45/shards/86d5b873-77d0-4152-b7fb-8279a1e587c4",
+                    "method": "GET",
+                    "rel": "get-shard-info"
+                },
+                {
+                    "href": "/v1/sharded_clusters/b7c7dfed-588e-4db7-b64d-763e79b63e45/shards/86d5b873-77d0-4152-b7fb-8279a1e587c4",
+                    "method": "DELETE",
+                    "rel": "delete-shard"
+                },
+                {
+                    "href": "/v1/sharded_clusters/b7c7dfed-588e-4db7-b64d-763e79b63e45",
+                    "method": "GET",
+                    "rel": "get-sharded-cluster-info"
+                },
+                {
+                    "href": "/v1/servers/2a76ceba-8eec-46d3-a0fb-5187de1898a6",
+                    "method": "GET",
+                    "rel": "get-server-info"
+                }
+            ],
+            "tags": []
+        },
+        {
+            "_id": "78d3152c-b0d3-4487-8fc9-12e76181b64f",
+            "id": "sh01",
+            "isServer": true,
+            "links": [
+                {
+                    "href": "/v1/sharded_clusters/b7c7dfed-588e-4db7-b64d-763e79b63e45/shards/sh01",
+                    "method": "GET",
+                    "rel": "get-shard-info"
+                },
+                {
+                    "href": "/v1/sharded_clusters/b7c7dfed-588e-4db7-b64d-763e79b63e45/shards/sh01",
+                    "method": "DELETE",
+                    "rel": "delete-shard"
+                },
+                {
+                    "href": "/v1/sharded_clusters/b7c7dfed-588e-4db7-b64d-763e79b63e45",
+                    "method": "GET",
+                    "rel": "get-sharded-cluster-info"
+                },
+                {
+                    "href": "/v1/servers/78d3152c-b0d3-4487-8fc9-12e76181b64f",
+                    "method": "GET",
+                    "rel": "get-server-info"
+                }
+            ],
+            "tags": []
+        },
+        {
+            "_id": "a3a83cc7-e121-4597-bfa7-b2951fe957bb",
+            "id": "sh02",
+            "isServer": true,
+            "links": [
+                {
+                    "href": "/v1/sharded_clusters/b7c7dfed-588e-4db7-b64d-763e79b63e45/shards/sh02",
+                    "method": "GET",
+                    "rel": "get-shard-info"
+                },
+                {
+                    "href": "/v1/sharded_clusters/b7c7dfed-588e-4db7-b64d-763e79b63e45/shards/sh02",
+                    "method": "DELETE",
+                    "rel": "delete-shard"
+                },
+                {
+                    "href": "/v1/sharded_clusters/b7c7dfed-588e-4db7-b64d-763e79b63e45",
+                    "method": "GET",
+                    "rel": "get-sharded-cluster-info"
+                },
+                {
+                    "href": "/v1/servers/a3a83cc7-e121-4597-bfa7-b2951fe957bb",
+                    "method": "GET",
+                    "rel": "get-server-info"
+                }
+            ],
+            "tags": []
+        }
+    ]
+}
 ```
 
 + 404 - Returned if the Shard Cluster doesn't exist
@@ -254,17 +454,91 @@ Example:
 
 *Methods*:
 
-+ **GET** - info about member
++ **GET** - info about a shard
     *available response representations:*
 
 + 200 - application/json
 
 Example:
 ```javascript
-{ "_id": "0f5a8d24-5233-4652-8bf5-a0799ed3ba0c",
-  "id": "sh01",
-  "isServer": true,
-  "tags": ["tag1", "tag2"]
+{
+    "_id": "2a76ceba-8eec-46d3-a0fb-5187de1898a6",
+    "id": "86d5b873-77d0-4152-b7fb-8279a1e587c4",
+    "isServer": true,
+    "links": [
+        {
+            "href": "/v1/sharded_clusters/b7c7dfed-588e-4db7-b64d-763e79b63e45/shards/86d5b873-77d0-4152-b7fb-8279a1e587c4",
+            "method": "GET",
+            "rel": "get-shard-info"
+        },
+        {
+            "href": "/v1/sharded_clusters/b7c7dfed-588e-4db7-b64d-763e79b63e45/shards/86d5b873-77d0-4152-b7fb-8279a1e587c4",
+            "method": "DELETE",
+            "rel": "delete-shard"
+        },
+        {
+            "href": "/v1/sharded_clusters/b7c7dfed-588e-4db7-b64d-763e79b63e45/shards",
+            "method": "POST",
+            "rel": "self"
+        },
+        {
+            "href": "/v1/sharded_clusters/b7c7dfed-588e-4db7-b64d-763e79b63e45",
+            "method": "GET",
+            "rel": "get-sharded-cluster-info"
+        },
+        {
+            "href": "/v1/sharded_clusters/b7c7dfed-588e-4db7-b64d-763e79b63e45/shards",
+            "method": "GET",
+            "rel": "get-shards"
+        },
+        {
+            "href": "/v1/servers/2a76ceba-8eec-46d3-a0fb-5187de1898a6",
+            "method": "GET",
+            "rel": "get-server-info"
+        }
+    ],
+    "tags": []
+}
+```
+or
+```javascript
+{
+    "_id": "bc40e094-5598-43b7-9142-08761f3fd3f5",
+    "id": "375d94cd-20f4-40a0-9362-9d167ec5e553",
+    "isReplicaSet": true,
+    "links": [
+        {
+            "href": "/v1/sharded_clusters/b7c7dfed-588e-4db7-b64d-763e79b63e45/shards/375d94cd-20f4-40a0-9362-9d167ec5e553",
+            "method": "GET",
+            "rel": "get-shard-info"
+        },
+        {
+            "href": "/v1/sharded_clusters/b7c7dfed-588e-4db7-b64d-763e79b63e45/shards/375d94cd-20f4-40a0-9362-9d167ec5e553",
+            "method": "DELETE",
+            "rel": "delete-shard"
+        },
+        {
+            "href": "/v1/sharded_clusters/b7c7dfed-588e-4db7-b64d-763e79b63e45/shards",
+            "method": "POST",
+            "rel": "self"
+        },
+        {
+            "href": "/v1/sharded_clusters/b7c7dfed-588e-4db7-b64d-763e79b63e45",
+            "method": "GET",
+            "rel": "get-sharded-cluster-info"
+        },
+        {
+            "href": "/v1/sharded_clusters/b7c7dfed-588e-4db7-b64d-763e79b63e45/shards",
+            "method": "GET",
+            "rel": "get-shards"
+        },
+        {
+            "href": "/v1/replica_sets/bc40e094-5598-43b7-9142-08761f3fd3f5",
+            "method": "GET",
+            "rel": "get-replica-set-info"
+        }
+    ],
+    "tags": []
 }
 ```
 
@@ -276,22 +550,7 @@ Example:
 
 + 204 - application/json
 
-Example:
-```javascript
-{ "msg": "draining started successfully",  // shard still exists
-  "ok": 1.0,
-  "shard": "sh01",
-  "state": "started"
-}
-```
-or
-```javascript
-{ "msg": "removeshard completed successfully",  // shard has removed
-  "ok": 1.0,
-  "shard": "sh01",
-  "state": "completed"
-}
-```
+Note that the response body is empty if the delete was successful.
 
 + 400 - Returned if delete was fail
 
@@ -309,20 +568,44 @@ or
 
 Example:
 ```javascript
-[
- {"hostname": "localhost:2315",
-  "id": "e5b737c3-ba74-455d-8d3f-968e31f66618"},
- {"hostname": "localhost:1025",
-  "id": "9f1ff976-3693-4fac-ab27-d10e71c92422"},
- {"hostname": "localhost:1026",
-  "id": "725dc748-a4df-4519-a9d4-05f0346da329"}
-]
+{
+    "configsvrs": [
+        {
+            "hostname": "localhost:1039",
+            "id": "179156c7-6287-4cdf-a841-141a8b9062b8",
+            "links": [
+                {
+                    "href": "/v1/servers/179156c7-6287-4cdf-a841-141a8b9062b8",
+                    "method": "GET",
+                    "rel": "get-server-info"
+                }
+            ]
+        }
+    ],
+    "links": [
+        {
+            "href": "/v1/sharded_clusters/cdbcef03-65c3-4f23-944c-25965650b335",
+            "method": "GET",
+            "rel": "get-sharded-cluster-info"
+        },
+        {
+            "href": "/v1/sharded_clusters/cdbcef03-65c3-4f23-944c-25965650b335/shards",
+            "method": "GET",
+            "rel": "get-shards"
+        },
+        {
+            "href": "/v1/sharded_clusters/cdbcef03-65c3-4f23-944c-25965650b335/configsvrs",
+            "method": "GET",
+            "rel": "self"
+        },
+        {
+            "href": "/v1/sharded_clusters/cdbcef03-65c3-4f23-944c-25965650b335/routers",
+            "method": "GET",
+            "rel": "get-routers"
+        }
+    ]
+}
 ```
-
-*available response representations:*
-
-+ 200 - if the primary stepdown successfully
-+ 500 - if an error occurred when stepdown primary server
 
 ## <a name="sh-routers" href="#sh-routers">/sharded_clusters/{cluster-id}/routers</a>
 *Parameters*:
@@ -338,12 +621,64 @@ Example:
 
 Example:
 ```javascript
-[
- {"hostname": "localhost:2323",
-  "id": "c37d5b66-fa36-4fc4-9508-2f17df9497b2"},
- {"hostname": "localhost:1027",
-  "id": "a5d69ccc-75ff-4200-9add-d1212c4e9a50"}
-]
+{
+    "links": [
+        {
+            "href": "/v1/sharded_clusters/cdbcef03-65c3-4f23-944c-25965650b335",
+            "method": "GET",
+            "rel": "get-sharded-cluster-info"
+        },
+        {
+            "href": "/v1/sharded_clusters/cdbcef03-65c3-4f23-944c-25965650b335/shards",
+            "method": "GET",
+            "rel": "get-shards"
+        },
+        {
+            "href": "/v1/sharded_clusters/cdbcef03-65c3-4f23-944c-25965650b335/configsvrs",
+            "method": "GET",
+            "rel": "get-configsvrs"
+        },
+        {
+            "href": "/v1/sharded_clusters/cdbcef03-65c3-4f23-944c-25965650b335/routers",
+            "method": "GET",
+            "rel": "self"
+        }
+    ],
+    "routers": [
+        {
+            "hostname": "localhost:1040",
+            "id": "5916b40c-900d-4add-92dd-b3089e2b67f0",
+            "links": [
+                {
+                    "href": "/v1/sharded_clusters/cdbcef03-65c3-4f23-944c-25965650b335/routers/5916b40c-900d-4add-92dd-b3089e2b67f0",
+                    "method": "DELETE",
+                    "rel": "delete-router"
+                },
+                {
+                    "href": "/v1/servers/5916b40c-900d-4add-92dd-b3089e2b67f0",
+                    "method": "GET",
+                    "rel": "get-server-info"
+                }
+            ]
+        },
+        {
+            "hostname": "localhost:1041",
+            "id": "09144605-d96c-4e26-b71d-a381c045b3c9",
+            "links": [
+                {
+                    "href": "/v1/sharded_clusters/cdbcef03-65c3-4f23-944c-25965650b335/routers/09144605-d96c-4e26-b71d-a381c045b3c9",
+                    "method": "DELETE",
+                    "rel": "delete-router"
+                },
+                {
+                    "href": "/v1/servers/09144605-d96c-4e26-b71d-a381c045b3c9",
+                    "method": "GET",
+                    "rel": "get-server-info"
+                }
+            ]
+        }
+    ]
+}
 ```
 
 + **POST** - add new router to shard cluster
@@ -359,12 +694,40 @@ Example:
 
 Example:
 ```javascript
-{ "hostname": "localhost:2121",
-   "id": "89b5c675-9cea-402b-a393-52dcd1353c75"
+{
+    "hostname": "localhost:2121",
+    "id": "0d64c331-ef05-49a4-ac01-34d32c35efe6",
+    "links": [
+        {
+            "href": "/v1/servers/0d64c331-ef05-49a4-ac01-34d32c35efe6",
+            "method": "GET",
+            "rel": "get-server-info"
+        },
+        {
+            "href": "/v1/sharded_clusters/36160d24-eec5-4009-8056-88dfcd4b346a/routers",
+            "method": "POST",
+            "rel": "self"
+        },
+        {
+            "href": "/v1/sharded_clusters/36160d24-eec5-4009-8056-88dfcd4b346a/routers/0d64c331-ef05-49a4-ac01-34d32c35efe6",
+            "method": "DELETE",
+            "rel": "delete-router"
+        },
+        {
+            "href": "/v1/sharded_clusters/36160d24-eec5-4009-8056-88dfcd4b346a",
+            "method": "GET",
+            "rel": "get-sharded-cluster-info"
+        },
+        {
+            "href": "/v1/sharded_clusters/36160d24-eec5-4009-8056-88dfcd4b346a/routers",
+            "method": "GET",
+            "rel": "get-routers"
+        }
+    ]
 }
 ```
 
-+ 500 - Returned if create shard cluster was fail
++ 500 - Returned if the router could not be created
 
 ## <a name="sh-routers-delete">/sharded_clusters/{cluster-id}/routers/{router-id}</a>
 *Parameters*:
@@ -375,14 +738,5 @@ Example:
 + **DELETE** - delete router from shard cluster
 
 *available response representations:*
-
-+ 200 - Returned info about routers
-
-Example:
-```javascript
-{'ok': 1,
- 'routers': [u'e5858165-929b-48bc-ac0d-87cf31655ea8', u'302ed013-5ce7-45e0-b5ba-132e6d52caec']}
-
-```
-
++ 200 - Note that the response body is empty if the delete was successful.
 + 500 - Returned if delete router of shard cluster was fail
