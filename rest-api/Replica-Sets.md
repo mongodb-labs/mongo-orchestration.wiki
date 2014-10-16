@@ -63,28 +63,8 @@ Each of members has **two** type of parameters:
     *available response representations:*
      + 200 - Returned if create replica set was successful
 
-        Example:
-```javascript
-{
- "auth_key": "secret phrase",
- "id": "default",
- "members": [{"_id": 0,
-               "host": "localhost:3333",
-               "server_id": "0438e87a-3487-47a1-96f7-b95f533b6387"},
-              {"_id": 1,
-               "host": "localhost:3334",
-               "server_id": "aa1acb8c-bc8e-4490-acea-945be43cab04"},
-              {"_id": 2,
-               "host": "localhost:1025",
-               "server_id": "bc0bd1fd-826e-401e-8033-f3203e922621"},
-              {"_id": 3,
-               "host": "localhost:1026",
-               "server_id": "c933572d-4824-42a7-a0d9-3386335a945a"}
-           ],
- "orchestration": "rs",
- "uri": "localhost:3333,localhost:3334,localhost:1025,localhost:1026/?replicaSet=default",
- "mongodb_uri": "mongodb://localhost:3333,localhost:3334,localhost:1025,localhost:1026/?replicaSet=default"}
-```
+The response body is very similar to a `GET` to `/replica_sets/{repl-id}`.
+
      + 500 - Returned if create replica set was fail
 
 ## <a name="rs-id" href="#rs-id">/replica_sets/{repl-id}</a>
@@ -101,7 +81,7 @@ Currently available commands are as follows:
 
 + **PUT** -  Create a new Replica Set with the given `repl-id`.
 
-This functions in much the same way as a `POST` request to [`/replica_sets`](#replica-set), except that the `id` is given as part of the URI rather than the request body. The response from the server is identical to that of a `POST` to `/replica_sets`.
+This functions in much the same way as a `POST` request to [`/replica_sets`](#replica-set), except that the `id` is given as part of the URI rather than the request body. The response from the server is very similar to that of a `GET` to `/replica_sets/{repl-id}`.
 
 + **GET** -  info about ReplicaSet object
 
@@ -111,21 +91,157 @@ This functions in much the same way as a `POST` request to [`/replica_sets`](#re
     Example:
 ```javascript
 {
- "auth_key": "secret phrase",
- "id": "default",
- "members": [{"_id": 0,
-               "host": "localhost:3333",
-               "server_id": "0438e87a-3487-47a1-96f7-b95f533b6387"},
-              {"_id": 1,
-               "host": "localhost:3334",
-               "server_id": "aa1acb8c-bc8e-4490-acea-945be43cab04"},
-              {"_id": 2,
-               "host": "localhost:1025",
-               "server_id": "bc0bd1fd-826e-401e-8033-f3203e922621"},
-              {"_id": 3,
-               "host": "localhost:1026",
-               "server_id": "c933572d-4824-42a7-a0d9-3386335a945a"}
-           ]
+    "auth_key": null,
+    "id": "b3a50b05-c396-45a5-a36f-bf98635b1fc5",
+    "links": [
+        {
+            "href": "/v1/replica_sets/b3a50b05-c396-45a5-a36f-bf98635b1fc5",
+            "method": "GET",
+            "rel": "get-replica-set-info"
+        },
+        {
+            "href": "/v1/replica_sets/b3a50b05-c396-45a5-a36f-bf98635b1fc5",
+            "method": "DELETE",
+            "rel": "delete-replica-set"
+        },
+        {
+            "actions": [
+                "reset"
+            ],
+            "href": "/v1/replica_sets/b3a50b05-c396-45a5-a36f-bf98635b1fc5",
+            "method": "POST",
+            "rel": "replica-set-command",
+            "template": {
+                "action": "<action name>"
+            }
+        },
+        {
+            "href": "/v1/replica_sets/b3a50b05-c396-45a5-a36f-bf98635b1fc5/members",
+            "method": "GET",
+            "rel": "get-replica-set-members"
+        },
+        {
+            "href": "/v1/replica_sets/b3a50b05-c396-45a5-a36f-bf98635b1fc5/members",
+            "method": "POST",
+            "rel": "add-replica-set-member"
+        },
+        {
+            "href": "/v1/replica_sets/b3a50b05-c396-45a5-a36f-bf98635b1fc5/secondaries",
+            "method": "GET",
+            "rel": "get-replica-set-secondaries"
+        },
+        {
+            "href": "/v1/replica_sets/b3a50b05-c396-45a5-a36f-bf98635b1fc5/primary",
+            "method": "GET",
+            "rel": "get-replica-set-primary"
+        },
+        {
+            "href": "/v1/replica_sets/b3a50b05-c396-45a5-a36f-bf98635b1fc5/arbiters",
+            "method": "GET",
+            "rel": "get-replica-set-arbiters"
+        },
+        {
+            "href": "/v1/replica_sets/b3a50b05-c396-45a5-a36f-bf98635b1fc5/hidden",
+            "method": "GET",
+            "rel": "get-replica-set-hidden-members"
+        },
+        {
+            "href": "/v1/replica_sets/b3a50b05-c396-45a5-a36f-bf98635b1fc5/passives",
+            "method": "GET",
+            "rel": "get-replica-set-passive-members"
+        },
+        {
+            "href": "/v1/replica_sets/b3a50b05-c396-45a5-a36f-bf98635b1fc5/servers",
+            "method": "GET",
+            "rel": "get-replica-set-servers"
+        },
+        {
+            "href": "/v1",
+            "method": "GET",
+            "rel": "service"
+        },
+        {
+            "href": "/v1/releases",
+            "method": "GET",
+            "rel": "get-releases"
+        },
+        {
+            "href": "/v1/sharded_clusters",
+            "method": "GET",
+            "rel": "get-sharded-clusters"
+        },
+        {
+            "href": "/v1/replica_sets",
+            "method": "GET",
+            "rel": "get-replica-sets"
+        },
+        {
+            "href": "/v1/replica_sets",
+            "method": "POST",
+            "rel": "self"
+        },
+        {
+            "href": "/v1/servers",
+            "method": "GET",
+            "rel": "get-servers"
+        }
+    ],
+    "members": [
+        {
+            "_id": 0,
+            "host": "localhost:1031",
+            "links": [
+                {
+                    "href": "/v1/servers/a1f3ec6a-a065-4c88-b178-b6c4ed297c8a",
+                    "method": "GET",
+                    "rel": "get-server-info"
+                },
+                {
+                    "href": "/v1/replica_sets/b3a50b05-c396-45a5-a36f-bf98635b1fc5/members/0",
+                    "method": "GET",
+                    "rel": "get-replica-set-member-info"
+                }
+            ],
+            "server_id": "a1f3ec6a-a065-4c88-b178-b6c4ed297c8a"
+        },
+        {
+            "_id": 1,
+            "host": "localhost:1032",
+            "links": [
+                {
+                    "href": "/v1/servers/5b8f8265-3999-4177-901f-ff868a59b7fe",
+                    "method": "GET",
+                    "rel": "get-server-info"
+                },
+                {
+                    "href": "/v1/replica_sets/b3a50b05-c396-45a5-a36f-bf98635b1fc5/members/1",
+                    "method": "GET",
+                    "rel": "get-replica-set-member-info"
+                }
+            ],
+            "server_id": "5b8f8265-3999-4177-901f-ff868a59b7fe"
+        },
+        {
+            "_id": 2,
+            "host": "localhost:1033",
+            "links": [
+                {
+                    "href": "/v1/servers/1e6e1853-89c9-40f6-9111-928e59b0f0bf",
+                    "method": "GET",
+                    "rel": "get-server-info"
+                },
+                {
+                    "href": "/v1/replica_sets/b3a50b05-c396-45a5-a36f-bf98635b1fc5/members/2",
+                    "method": "GET",
+                    "rel": "get-replica-set-member-info"
+                }
+            ],
+            "server_id": "1e6e1853-89c9-40f6-9111-928e59b0f0bf"
+        }
+    ],
+    "mongodb_uri": "mongodb://localhost:1031,localhost:1032,localhost:1033/?replicaSet=b3a50b05-c396-45a5-a36f-bf98635b1fc5",
+    "orchestration": "replica_sets",
+    "uri": "localhost:1031,localhost:1032,localhost:1033/?replicaSet=b3a50b05-c396-45a5-a36f-bf98635b1fc5"
 }
 ```
     + 404 - Returned if the ReplicaSet does not exist
@@ -136,6 +252,8 @@ This functions in much the same way as a `POST` request to [`/replica_sets`](#re
 
 	  + 204 - Returned if delete was successful
 	  + 400 - Returned if delete was fail
+
+Note that the response body is empty if the ReplicaSet was removed successfully.
 
 ## <a name="rs-members" href="#rs-members">/replica_sets/{repl-id}/members</a>
 *Parameters*:
@@ -150,29 +268,105 @@ This functions in much the same way as a `POST` request to [`/replica_sets`](#re
 { "rsParams": { "hidden": true, "priority":0 }, "procParams": {"port": 4444} }
 ```
     *available response representations:*
-    + 200 - Returned list of all members
+    + 200 - Provide a document describing the newly created Server.
 
        Example:
 ```javascript
-{"_id": 4,
- "server_id": "657b7fce-c8bf-4d61-96a3-0d4325e8ee5d",
- "procInfo": {"alive": True,
-               "name": "/usr/bin/mongod",
-               "optfile": "/tmp/mongo-GNl2Qp",
-               "params": {"auth": True,
-                           "dbpath": "/tmp/mongo-Doob71",
-                           "keyFile": "/tmp/mongo-Doob71/key",
-                           "nojournal": True,
-                           "noprealloc": True,
-                           "oplogSize": 10,
-                           "port": 4444,
-                           "replSet": "default",
-                           "smallfiles": True},
-               "pid": 935},
- "rsInfo": {"hidden": True, "primary": False, "secondary": True},
- "statuses": {"locked": False, "mongos": False, "primary": False},
- "uri": "localhost:4444",
- "mongodb_uri": "mongodb://localhost:4444"}
+{
+    "_id": 3,
+    "links": [
+        {
+            "href": "/v1/replica_sets/b3a50b05-c396-45a5-a36f-bf98635b1fc5/members/3",
+            "method": "GET",
+            "rel": "get-replica-set-member-info"
+        },
+        {
+            "href": "/v1/replica_sets/b3a50b05-c396-45a5-a36f-bf98635b1fc5/members/3",
+            "method": "DELETE",
+            "rel": "delete-replica-set-member"
+        },
+        {
+            "href": "/v1/replica_sets/b3a50b05-c396-45a5-a36f-bf98635b1fc5/members/3",
+            "method": "PATCH",
+            "rel": "update-replica-set-member-config"
+        },
+        {
+            "href": "/v1/servers/f2f5892e-54a0-4b11-9ecc-cba93d8fcf8f",
+            "method": "GET",
+            "rel": "get-server-info"
+        },
+        {
+            "href": "/v1/replica_sets/b3a50b05-c396-45a5-a36f-bf98635b1fc5/primary",
+            "method": "GET",
+            "rel": "get-replica-set-primary"
+        },
+        {
+            "href": "/v1/replica_sets/b3a50b05-c396-45a5-a36f-bf98635b1fc5",
+            "method": "GET",
+            "rel": "get-replica-set-info"
+        },
+        {
+            "href": "/v1/replica_sets/b3a50b05-c396-45a5-a36f-bf98635b1fc5/members",
+            "method": "GET",
+            "rel": "get-replica-set-members"
+        },
+        {
+            "href": "/v1/replica_sets/b3a50b05-c396-45a5-a36f-bf98635b1fc5/secondaries",
+            "method": "GET",
+            "rel": "get-replica-set-secondaries"
+        },
+        {
+            "href": "/v1/replica_sets/b3a50b05-c396-45a5-a36f-bf98635b1fc5/arbiters",
+            "method": "GET",
+            "rel": "get-replica-set-arbiters"
+        },
+        {
+            "href": "/v1/replica_sets/b3a50b05-c396-45a5-a36f-bf98635b1fc5/hidden",
+            "method": "GET",
+            "rel": "get-replica-set-hidden-members"
+        },
+        {
+            "href": "/v1/replica_sets/b3a50b05-c396-45a5-a36f-bf98635b1fc5/passives",
+            "method": "GET",
+            "rel": "get-replica-set-passive-members"
+        },
+        {
+            "href": "/v1/replica_sets/b3a50b05-c396-45a5-a36f-bf98635b1fc5/servers",
+            "method": "GET",
+            "rel": "get-replica-set-servers"
+        },
+        {
+            "href": "/v1/replica_sets/None/members",
+            "method": "POST",
+            "rel": "self"
+        }
+    ],
+    "procInfo": {
+        "alive": true,
+        "name": "mongod",
+        "optfile": "/var/folders/v9/spc2j6cx3db71l__k89_8ng80000gp/T/mongo-yiRGE6",
+        "params": {
+            "dbpath": "/var/folders/v9/spc2j6cx3db71l__k89_8ng80000gp/T/mongo-L6CULB",
+            "noprealloc": true,
+            "oplogSize": 100,
+            "port": 1034,
+            "replSet": "b3a50b05-c396-45a5-a36f-bf98635b1fc5",
+            "smallfiles": true
+        },
+        "pid": 90683
+    },
+    "rsInfo": {
+        "primary": false,
+        "secondary": true
+    },
+    "server_id": "f2f5892e-54a0-4b11-9ecc-cba93d8fcf8f",
+    "statuses": {
+        "locked": false,
+        "mongos": false,
+        "primary": false
+    },
+    "uri": "localhost:1034"
+}
 ```
     + 500 - Returned if create replica set was fail
 
@@ -184,16 +378,106 @@ This functions in much the same way as a `POST` request to [`/replica_sets`](#re
 
 	    Example:
 ```javascript
-[{"member_id": 0,
-  "uri": "/servers/0438e87a-3487-47a1-96f7-b95f533b6387"},
- {"member_id": 1,
-  "uri": "/servers/aa1acb8c-bc8e-4490-acea-945be43cab04"},
- {"member_id": 2,
-  "uri": "/servers/bc0bd1fd-826e-401e-8033-f3203e922621"},
- {"member_id": 3,
-  "uri": "/servers/c933572d-4824-42a7-a0d9-3386335a945a"},
- {"member_id": 4,
-  "uri": "/servers/657b7fce-c8bf-4d61-96a3-0d4325e8ee5d"}]
+{
+    "links": [
+        {
+            "href": "/v1/replica_sets/b3a50b05-c396-45a5-a36f-bf98635b1fc5/primary",
+            "method": "GET",
+            "rel": "get-replica-set-primary"
+        },
+        {
+            "href": "/v1/replica_sets/b3a50b05-c396-45a5-a36f-bf98635b1fc5",
+            "method": "GET",
+            "rel": "get-replica-set-info"
+        },
+        {
+            "href": "/v1/replica_sets/b3a50b05-c396-45a5-a36f-bf98635b1fc5/members",
+            "method": "GET",
+            "rel": "self"
+        },
+        {
+            "href": "/v1/replica_sets/b3a50b05-c396-45a5-a36f-bf98635b1fc5/secondaries",
+            "method": "GET",
+            "rel": "get-replica-set-secondaries"
+        },
+        {
+            "href": "/v1/replica_sets/b3a50b05-c396-45a5-a36f-bf98635b1fc5/arbiters",
+            "method": "GET",
+            "rel": "get-replica-set-arbiters"
+        },
+        {
+            "href": "/v1/replica_sets/b3a50b05-c396-45a5-a36f-bf98635b1fc5/hidden",
+            "method": "GET",
+            "rel": "get-replica-set-hidden-members"
+        },
+        {
+            "href": "/v1/replica_sets/b3a50b05-c396-45a5-a36f-bf98635b1fc5/passives",
+            "method": "GET",
+            "rel": "get-replica-set-passive-members"
+        },
+        {
+            "href": "/v1/replica_sets/b3a50b05-c396-45a5-a36f-bf98635b1fc5/servers",
+            "method": "GET",
+            "rel": "get-replica-set-servers"
+        }
+    ],
+    "members": [
+        {
+            "_id": 0,
+            "host": "localhost:1031",
+            "links": [
+                {
+                    "href": "/v1/replica_sets/b3a50b05-c396-45a5-a36f-bf98635b1fc5/members/0",
+                    "method": "GET",
+                    "rel": "get-replica-set-member-info"
+                },
+                {
+                    "href": "/v1/replica_sets/b3a50b05-c396-45a5-a36f-bf98635b1fc5/members/0",
+                    "method": "DELETE",
+                    "rel": "delete-replica-set-member"
+                },
+                {
+                    "href": "/v1/replica_sets/b3a50b05-c396-45a5-a36f-bf98635b1fc5/members/0",
+                    "method": "PATCH",
+                    "rel": "update-replica-set-member-config"
+                },
+                {
+                    "href": "/v1/servers/a1f3ec6a-a065-4c88-b178-b6c4ed297c8a",
+                    "method": "GET",
+                    "rel": "get-server-info"
+                }
+            ],
+            "server_id": "a1f3ec6a-a065-4c88-b178-b6c4ed297c8a"
+        },
+        {
+            "_id": 1,
+            "host": "localhost:1032",
+            "links": [
+                {
+                    "href": "/v1/replica_sets/b3a50b05-c396-45a5-a36f-bf98635b1fc5/members/1",
+                    "method": "GET",
+                    "rel": "get-replica-set-member-info"
+                },
+                {
+                    "href": "/v1/replica_sets/b3a50b05-c396-45a5-a36f-bf98635b1fc5/members/1",
+                    "method": "DELETE",
+                    "rel": "delete-replica-set-member"
+                },
+                {
+                    "href": "/v1/replica_sets/b3a50b05-c396-45a5-a36f-bf98635b1fc5/members/1",
+                    "method": "PATCH",
+                    "rel": "update-replica-set-member-config"
+                },
+                {
+                    "href": "/v1/servers/5b8f8265-3999-4177-901f-ff868a59b7fe",
+                    "method": "GET",
+                    "rel": "get-server-info"
+                }
+            ],
+            "server_id": "5b8f8265-3999-4177-901f-ff868a59b7fe"
+        }
+    ]
+}
 ```
 	  + 404 - Returned if the ReplicaSet not exist
 
@@ -209,29 +493,111 @@ This functions in much the same way as a `POST` request to [`/replica_sets`](#re
     + 200 - application/json
       Example:
 ```javascript
-{"_id": 0,
- "server_id": "0438e87a-3487-47a1-96f7-b95f533b6387",
- "procInfo": {"alive": True,
-               "name": "/usr/bin/mongod",
-               "optfile": "/tmp/mongo-uG9WXg",
-               "params": {"auth": True,
-                           "dbpath": "/tmp/mongo-3OsuAx",
-                           "keyFile": "/tmp/mongo-3OsuAx/key",
-                           "nojournal": True,
-                           "noprealloc": True,
-                           "oplogSize": 10,
-                           "port": 3333,
-                           "replSet": "default",
-                           "smallfiles": True},
-               "pid": 32607},
- "rsInfo": {"hidden": True, "primary": False, "secondary": True},
- "statuses": {"locked": False, "mongos": False, "primary": False},
- "uri": "localhost:3333",
- "mongodb_uri": "mongodb://localhost:3333"}
+{
+    "_id": 0,
+    "links": [
+        {
+            "href": "/v1/replica_sets/b3a50b05-c396-45a5-a36f-bf98635b1fc5/members/0",
+            "method": "GET",
+            "rel": "get-replica-set-member-info"
+        },
+        {
+            "href": "/v1/replica_sets/b3a50b05-c396-45a5-a36f-bf98635b1fc5/members/0",
+            "method": "DELETE",
+            "rel": "delete-replica-set-member"
+        },
+        {
+            "href": "/v1/replica_sets/b3a50b05-c396-45a5-a36f-bf98635b1fc5/members/0",
+            "method": "PATCH",
+            "rel": "update-replica-set-member-config"
+        },
+        {
+            "href": "/v1/servers/a1f3ec6a-a065-4c88-b178-b6c4ed297c8a",
+            "method": "GET",
+            "rel": "get-server-info"
+        },
+        {
+            "href": "/v1/replica_sets/b3a50b05-c396-45a5-a36f-bf98635b1fc5/primary",
+            "method": "GET",
+            "rel": "get-replica-set-primary"
+        },
+        {
+            "href": "/v1/replica_sets/b3a50b05-c396-45a5-a36f-bf98635b1fc5",
+            "method": "GET",
+            "rel": "get-replica-set-info"
+        },
+        {
+            "href": "/v1/replica_sets/b3a50b05-c396-45a5-a36f-bf98635b1fc5/members",
+            "method": "GET",
+            "rel": "get-replica-set-members"
+        },
+        {
+            "href": "/v1/replica_sets/b3a50b05-c396-45a5-a36f-bf98635b1fc5/secondaries",
+            "method": "GET",
+            "rel": "get-replica-set-secondaries"
+        },
+        {
+            "href": "/v1/replica_sets/b3a50b05-c396-45a5-a36f-bf98635b1fc5/arbiters",
+            "method": "GET",
+            "rel": "get-replica-set-arbiters"
+        },
+        {
+            "href": "/v1/replica_sets/b3a50b05-c396-45a5-a36f-bf98635b1fc5/hidden",
+            "method": "GET",
+            "rel": "get-replica-set-hidden-members"
+        },
+        {
+            "href": "/v1/replica_sets/b3a50b05-c396-45a5-a36f-bf98635b1fc5/passives",
+            "method": "GET",
+            "rel": "get-replica-set-passive-members"
+        },
+        {
+            "href": "/v1/replica_sets/b3a50b05-c396-45a5-a36f-bf98635b1fc5/servers",
+            "method": "GET",
+            "rel": "get-replica-set-servers"
+        }
+    ],
+    "procInfo": {
+        "alive": true,
+        "name": "mongod",
+        "optfile": "/var/folders/v9/spc2j6cx3db71l__k89_8ng80000gp/T/mongo-9O2c4H",
+        "params": {
+            "dbpath": "/var/folders/v9/spc2j6cx3db71l__k89_8ng80000gp/T/mongo-dWXDM6",
+            "ipv6": true,
+            "journal": true,
+            "nohttpinterface": true,
+            "noprealloc": true,
+            "nssize": 1,
+            "oplogSize": 100,
+            "port": 1031,
+            "replSet": "b3a50b05-c396-45a5-a36f-bf98635b1fc5",
+            "setParameter": {
+                "enableTestCommands": 1
+            },
+            "smallfiles": true
+        },
+        "pid": 90643
+    },
+    "rsInfo": {
+        "primary": true,
+        "secondary": false,
+        "tags": {
+            "dc": "ny",
+            "ordinal": "one"
+        }
+    },
+    "server_id": "a1f3ec6a-a065-4c88-b178-b6c4ed297c8a",
+    "statuses": {
+        "locked": false,
+        "mongos": false,
+        "primary": true
+    },
+    "uri": "localhost:1031"
+}
 ```
     + 404 - Returned if the member not exist
 
-+ **PUT** - change member params
++ **PATCH** - change member params
 
     Example:
 ```javascript
@@ -241,25 +607,112 @@ This functions in much the same way as a `POST` request to [`/replica_sets`](#re
     + 200 - application/json
       Example
 ```javascript
-{"_id": 0,
- "server_id": "74c74524-b66b-4f04-bbbc-14d78f86961c",
- "procInfo": {"alive": True,
-               "name": "/usr/bin/mongod",
-               "optfile": "/tmp/mongo-JV_MLO",
-               "params": {"auth": True,
-                           "dbpath": "/tmp/mongo-Yn2i5o",
-                           "keyFile": "/tmp/mongo-Yn2i5o/key",
-                           "nojournal": True,
-                           "noprealloc": True,
-                           "oplogSize": 10,
-                           "port": 3333,
-                           "replSet": "default",
-                           "smallfiles": True},
-               "pid": 2521},
- "rsInfo": {"primary": True, "secondary": False},
- "statuses": {"locked": False, "mongos": False, "primary": True},
- "uri": "localhost:3333",
- "mongodb_uri": "mongodb://localhost:3333"}
+{
+    "_id": 0,
+    "links": [
+        {
+            "href": "/v1/replica_sets/31e339f0-a505-44fa-9a17-1977b16d2e4a/members/0",
+            "method": "GET",
+            "rel": "get-replica-set-member-info"
+        },
+        {
+            "href": "/v1/replica_sets/31e339f0-a505-44fa-9a17-1977b16d2e4a/members/0",
+            "method": "DELETE",
+            "rel": "delete-replica-set-member"
+        },
+        {
+            "href": "/v1/replica_sets/31e339f0-a505-44fa-9a17-1977b16d2e4a/members/0",
+            "method": "PATCH",
+            "rel": "update-replica-set-member-config"
+        },
+        {
+            "href": "/v1/servers/2c696902-1a59-48dd-9a66-efbfae4c4e7b",
+            "method": "GET",
+            "rel": "get-server-info"
+        },
+        {
+            "href": "/v1/replica_sets/31e339f0-a505-44fa-9a17-1977b16d2e4a/primary",
+            "method": "GET",
+            "rel": "get-replica-set-primary"
+        },
+        {
+            "href": "/v1/replica_sets/31e339f0-a505-44fa-9a17-1977b16d2e4a",
+            "method": "GET",
+            "rel": "get-replica-set-info"
+        },
+        {
+            "href": "/v1/replica_sets/31e339f0-a505-44fa-9a17-1977b16d2e4a/members",
+            "method": "GET",
+            "rel": "get-replica-set-members"
+        },
+        {
+            "href": "/v1/replica_sets/31e339f0-a505-44fa-9a17-1977b16d2e4a/secondaries",
+            "method": "GET",
+            "rel": "get-replica-set-secondaries"
+        },
+        {
+            "href": "/v1/replica_sets/31e339f0-a505-44fa-9a17-1977b16d2e4a/arbiters",
+            "method": "GET",
+            "rel": "get-replica-set-arbiters"
+        },
+        {
+            "href": "/v1/replica_sets/31e339f0-a505-44fa-9a17-1977b16d2e4a/hidden",
+            "method": "GET",
+            "rel": "get-replica-set-hidden-members"
+        },
+        {
+            "href": "/v1/replica_sets/31e339f0-a505-44fa-9a17-1977b16d2e4a/passives",
+            "method": "GET",
+            "rel": "get-replica-set-passive-members"
+        },
+        {
+            "href": "/v1/replica_sets/31e339f0-a505-44fa-9a17-1977b16d2e4a/servers",
+            "method": "GET",
+            "rel": "get-replica-set-servers"
+        },
+        {
+            "href": "/v1/replica_sets/31e339f0-a505-44fa-9a17-1977b16d2e4a/members/0",
+            "method": "PATCH",
+            "rel": "self"
+        }
+    ],
+    "procInfo": {
+        "alive": true,
+        "name": "mongod",
+        "optfile": "/var/folders/v9/spc2j6cx3db71l__k89_8ng80000gp/T/mongo-YNuZsf",
+        "params": {
+            "dbpath": "/var/folders/v9/spc2j6cx3db71l__k89_8ng80000gp/T/mongo-7MC_j8",
+            "ipv6": true,
+            "journal": true,
+            "nohttpinterface": true,
+            "noprealloc": true,
+            "nssize": 1,
+            "oplogSize": 100,
+            "port": 1025,
+            "replSet": "31e339f0-a505-44fa-9a17-1977b16d2e4a",
+            "setParameter": {
+                "enableTestCommands": 1
+            },
+            "smallfiles": true
+        },
+        "pid": 91034
+    },
+    "rsInfo": {
+        "primary": true,
+        "secondary": false,
+        "tags": {
+            "dc": "ny",
+            "ordinal": "one"
+        }
+    },
+    "server_id": "2c696902-1a59-48dd-9a66-efbfae4c4e7b",
+    "statuses": {
+        "locked": false,
+        "mongos": false,
+        "primary": true
+    },
+    "uri": "localhost:1025"
+}
 ```
     + 500 - Returned if fail
 
@@ -270,7 +723,9 @@ This functions in much the same way as a `POST` request to [`/replica_sets`](#re
 	  + 204 - Returned if delete was successful
 	  + 400 - Returned if delete was fail
 
-## <a name="rs-servers" href="#rs-servers">/replica_sets/{repl-id}/servers</a>
+Note that the response body is empty if the delete was successful.
+
+## <a name="rs-hosts" href="#rs-hosts">/replica_sets/{repl-id}/servers</a>
 *Parameters*:
 
 *Methods*:
@@ -299,8 +754,106 @@ This functions in much the same way as a `POST` request to [`/replica_sets`](#re
  Then a GET to this URI would return the following:
 
 ```javascript
-[{"uri": "/servers/79ec2446-c856-4325-ac17-7f17edc54264", "member_id": 0},
- {"uri": "/servers/53e9e56d-1922-411e-9a8a-f3cc35308889", "member_id": 1}]
+{
+    "links": [
+        {
+            "href": "/v1/replica_sets/myrepl/primary",
+            "method": "GET",
+            "rel": "get-replica-set-primary"
+        },
+        {
+            "href": "/v1/replica_sets/myrepl",
+            "method": "GET",
+            "rel": "get-replica-set-info"
+        },
+        {
+            "href": "/v1/replica_sets/myrepl/members",
+            "method": "GET",
+            "rel": "get-replica-set-members"
+        },
+        {
+            "href": "/v1/replica_sets/myrepl/secondaries",
+            "method": "GET",
+            "rel": "get-replica-set-secondaries"
+        },
+        {
+            "href": "/v1/replica_sets/myrepl/arbiters",
+            "method": "GET",
+            "rel": "get-replica-set-arbiters"
+        },
+        {
+            "href": "/v1/replica_sets/myrepl/hidden",
+            "method": "GET",
+            "rel": "get-replica-set-hidden-members"
+        },
+        {
+            "href": "/v1/replica_sets/myrepl/passives",
+            "method": "GET",
+            "rel": "get-replica-set-passive-members"
+        },
+        {
+            "href": "/v1/replica_sets/myrepl/servers",
+            "method": "GET",
+            "rel": "self"
+        }
+    ],
+    "servers": [
+        {
+            "_id": 0,
+            "host": "localhost:1028",
+            "links": [
+                {
+                    "href": "/v1/replica_sets/myrepl/members/0",
+                    "method": "GET",
+                    "rel": "get-replica-set-member-info"
+                },
+                {
+                    "href": "/v1/replica_sets/myrepl/members/0",
+                    "method": "DELETE",
+                    "rel": "delete-replica-set-member"
+                },
+                {
+                    "href": "/v1/replica_sets/myrepl/members/0",
+                    "method": "PATCH",
+                    "rel": "update-replica-set-member-config"
+                },
+                {
+                    "href": "/v1/servers/43c3cade-e94f-4877-ad8f-1b46a7c5b041",
+                    "method": "GET",
+                    "rel": "get-server-info"
+                }
+            ],
+            "server_id": "43c3cade-e94f-4877-ad8f-1b46a7c5b041"
+        },
+        {
+            "_id": 1,
+            "host": "localhost:1029",
+            "links": [
+                {
+                    "href": "/v1/replica_sets/myrepl/members/1",
+                    "method": "GET",
+                    "rel": "get-replica-set-member-info"
+                },
+                {
+                    "href": "/v1/replica_sets/myrepl/members/1",
+                    "method": "DELETE",
+                    "rel": "delete-replica-set-member"
+                },
+                {
+                    "href": "/v1/replica_sets/myrepl/members/1",
+                    "method": "PATCH",
+                    "rel": "update-replica-set-member-config"
+                },
+                {
+                    "href": "/v1/servers/490de0a9-0e46-4615-802f-4f66e912110e",
+                    "method": "GET",
+                    "rel": "get-server-info"
+                }
+            ],
+            "server_id": "490de0a9-0e46-4615-802f-4f66e912110e"
+        }
+    ]
+}
 ```
 
 ## <a name="rs-primary" href="#rs-primary">/replica_sets/{repl-id}/primary</a>
@@ -313,26 +866,96 @@ This functions in much the same way as a `POST` request to [`/replica_sets`](#re
 
     Example:
 ```javascript
-{"_id": 2,
- "server_id": "7be3c58c-823e-447d-b2f7-e197a96255b2",
- "procInfo": {"alive": True,
-               "name": "/usr/bin/mongod",
-               "optfile": "/tmp/mongo-4DfJHa",
-               "params": {"auth": True,
-                           "dbpath": "/tmp/mongo-Ysc3IY",
-                           "keyFile": "/tmp/mongo-Ysc3IY/key",
-                           "nojournal": True,
-                           "noprealloc": True,
-                           "oplogSize": 10,
-                           "port": 1025,
-                           "replSet": "default",
-                           "smallfiles": True},
-               "pid": 2613},
- "rsInfo": {"primary": True, "secondary": False},
- "statuses": {"locked": False, "mongos": False, "primary": True},
- "uri": "localhost:1025",
- "mongodb_uri": "mongodb://localhost:1025"}
-
+{
+    "_id": 0,
+    "links": [
+        {
+            "href": "/v1/replica_sets/myrepl/members/0",
+            "method": "GET",
+            "rel": "get-replica-set-member-info"
+        },
+        {
+            "href": "/v1/replica_sets/myrepl/members/0",
+            "method": "DELETE",
+            "rel": "delete-replica-set-member"
+        },
+        {
+            "href": "/v1/replica_sets/myrepl/members/0",
+            "method": "PATCH",
+            "rel": "update-replica-set-member-config"
+        },
+        {
+            "href": "/v1/servers/43c3cade-e94f-4877-ad8f-1b46a7c5b041",
+            "method": "GET",
+            "rel": "get-server-info"
+        },
+        {
+            "href": "/v1/replica_sets/myrepl/primary",
+            "method": "GET",
+            "rel": "self"
+        },
+        {
+            "href": "/v1/replica_sets/myrepl",
+            "method": "GET",
+            "rel": "get-replica-set-info"
+        },
+        {
+            "href": "/v1/replica_sets/myrepl/members",
+            "method": "GET",
+            "rel": "get-replica-set-members"
+        },
+        {
+            "href": "/v1/replica_sets/myrepl/secondaries",
+            "method": "GET",
+            "rel": "get-replica-set-secondaries"
+        },
+        {
+            "href": "/v1/replica_sets/myrepl/arbiters",
+            "method": "GET",
+            "rel": "get-replica-set-arbiters"
+        },
+        {
+            "href": "/v1/replica_sets/myrepl/hidden",
+            "method": "GET",
+            "rel": "get-replica-set-hidden-members"
+        },
+        {
+            "href": "/v1/replica_sets/myrepl/passives",
+            "method": "GET",
+            "rel": "get-replica-set-passive-members"
+        },
+        {
+            "href": "/v1/replica_sets/myrepl/servers",
+            "method": "GET",
+            "rel": "get-replica-set-servers"
+        }
+    ],
+    "procInfo": {
+        "alive": true,
+        "name": "mongod",
+        "optfile": "/var/folders/v9/spc2j6cx3db71l__k89_8ng80000gp/T/mongo-SGFA6T",
+        "params": {
+            "dbpath": "/var/folders/v9/spc2j6cx3db71l__k89_8ng80000gp/T/mongo-w_CFvR",
+            "noprealloc": true,
+            "oplogSize": 100,
+            "port": 1028,
+            "replSet": "myrepl",
+            "smallfiles": true
+        },
+        "pid": 91153
+    },
+    "rsInfo": {
+        "primary": true,
+        "secondary": false
+    },
+    "server_id": "43c3cade-e94f-4877-ad8f-1b46a7c5b041",
+    "statuses": {
+        "locked": false,
+        "mongos": false,
+        "primary": true
+    },
+    "uri": "localhost:1028"
+}
 ```
 
 ## <a name="rs-secondaries" href="#rs-secondaries">/replica_sets/{repl-id}/secondaries</a>
@@ -347,12 +970,106 @@ This functions in much the same way as a `POST` request to [`/replica_sets`](#re
     + 200 - application/json
       Example:
 ```javascript
-[{"_id": 3,
-  "host": "localhost:1026",
-  "server_id": "0606d2e7-0a09-4841-a5a5-95dd44f067cb"},
- {"_id": 4,
-  "host": "localhost:4444",
-  "server_id": "c1466b1b-7b93-481d-8747-4cf5ea32d3c1"}]
+{
+    "links": [
+        {
+            "href": "/v1/replica_sets/myrepl/primary",
+            "method": "GET",
+            "rel": "get-replica-set-primary"
+        },
+        {
+            "href": "/v1/replica_sets/myrepl",
+            "method": "GET",
+            "rel": "get-replica-set-info"
+        },
+        {
+            "href": "/v1/replica_sets/myrepl/members",
+            "method": "GET",
+            "rel": "get-replica-set-members"
+        },
+        {
+            "href": "/v1/replica_sets/myrepl/secondaries",
+            "method": "GET",
+            "rel": "self"
+        },
+        {
+            "href": "/v1/replica_sets/myrepl/arbiters",
+            "method": "GET",
+            "rel": "get-replica-set-arbiters"
+        },
+        {
+            "href": "/v1/replica_sets/myrepl/hidden",
+            "method": "GET",
+            "rel": "get-replica-set-hidden-members"
+        },
+        {
+            "href": "/v1/replica_sets/myrepl/passives",
+            "method": "GET",
+            "rel": "get-replica-set-passive-members"
+        },
+        {
+            "href": "/v1/replica_sets/myrepl/servers",
+            "method": "GET",
+            "rel": "get-replica-set-servers"
+        }
+    ],
+    "secondaries": [
+        {
+            "_id": 1,
+            "host": "localhost:1029",
+            "links": [
+                {
+                    "href": "/v1/replica_sets/myrepl/members/1",
+                    "method": "GET",
+                    "rel": "get-replica-set-member-info"
+                },
+                {
+                    "href": "/v1/replica_sets/myrepl/members/1",
+                    "method": "DELETE",
+                    "rel": "delete-replica-set-member"
+                },
+                {
+                    "href": "/v1/replica_sets/myrepl/members/1",
+                    "method": "PATCH",
+                    "rel": "update-replica-set-member-config"
+                },
+                {
+                    "href": "/v1/servers/490de0a9-0e46-4615-802f-4f66e912110e",
+                    "method": "GET",
+                    "rel": "get-server-info"
+                }
+            ],
+            "server_id": "490de0a9-0e46-4615-802f-4f66e912110e"
+        },
+        {
+            "_id": 2,
+            "host": "localhost:1030",
+            "links": [
+                {
+                    "href": "/v1/replica_sets/myrepl/members/2",
+                    "method": "GET",
+                    "rel": "get-replica-set-member-info"
+                },
+                {
+                    "href": "/v1/replica_sets/myrepl/members/2",
+                    "method": "DELETE",
+                    "rel": "delete-replica-set-member"
+                },
+                {
+                    "href": "/v1/replica_sets/myrepl/members/2",
+                    "method": "PATCH",
+                    "rel": "update-replica-set-member-config"
+                },
+                {
+                    "href": "/v1/servers/073e9b67-c372-493c-b01b-922cb618a466",
+                    "method": "GET",
+                    "rel": "get-server-info"
+                }
+            ],
+            "server_id": "073e9b67-c372-493c-b01b-922cb618a466"
+        }
+    ]
+}
 ```
 
 
@@ -373,16 +1090,80 @@ This functions in much the same way as a `POST` request to [`/replica_sets`](#re
     + 200 - application/json
      Example:
 ```javascript
-[{"_id": 1,
-  "host": "localhost:3334",
-  "server_id": "18792b23-269b-4508-a54f-dc47639e26ee"
-}]
+{
+    "links": [
+        {
+            "href": "/v1/replica_sets/31e339f0-a505-44fa-9a17-1977b16d2e4a/primary",
+            "method": "GET",
+            "rel": "get-replica-set-primary"
+        },
+        {
+            "href": "/v1/replica_sets/31e339f0-a505-44fa-9a17-1977b16d2e4a",
+            "method": "GET",
+            "rel": "get-replica-set-info"
+        },
+        {
+            "href": "/v1/replica_sets/31e339f0-a505-44fa-9a17-1977b16d2e4a/members",
+            "method": "GET",
+            "rel": "get-replica-set-members"
+        },
+        {
+            "href": "/v1/replica_sets/31e339f0-a505-44fa-9a17-1977b16d2e4a/secondaries",
+            "method": "GET",
+            "rel": "get-replica-set-secondaries"
+        },
+        {
+            "href": "/v1/replica_sets/31e339f0-a505-44fa-9a17-1977b16d2e4a/arbiters",
+            "method": "GET",
+            "rel": "self"
+        },
+        {
+            "href": "/v1/replica_sets/31e339f0-a505-44fa-9a17-1977b16d2e4a/hidden",
+            "method": "GET",
+            "rel": "get-replica-set-hidden-members"
+        },
+        {
+            "href": "/v1/replica_sets/31e339f0-a505-44fa-9a17-1977b16d2e4a/passives",
+            "method": "GET",
+            "rel": "get-replica-set-passive-members"
+        },
+        {
+            "href": "/v1/replica_sets/31e339f0-a505-44fa-9a17-1977b16d2e4a/servers",
+            "method": "GET",
+            "rel": "get-replica-set-servers"
+        }
+    ],
+    "arbiters": [
+        {
+            "_id": 2,
+            "host": "localhost:1027",
+            "links": [
+                {
+                    "href": "/v1/replica_sets/31e339f0-a505-44fa-9a17-1977b16d2e4a/members/2",
+                    "method": "GET",
+                    "rel": "get-replica-set-member-info"
+                },
+                {
+                    "href": "/v1/replica_sets/31e339f0-a505-44fa-9a17-1977b16d2e4a/members/2",
+                    "method": "DELETE",
+                    "rel": "delete-replica-set-member"
+                },
+                {
+                    "href": "/v1/replica_sets/31e339f0-a505-44fa-9a17-1977b16d2e4a/members/2",
+                    "method": "PATCH",
+                    "rel": "update-replica-set-member-config"
+                },
+                {
+                    "href": "/v1/servers/c30010c2-520c-406d-86b0-2ae950ee0751",
+                    "method": "GET",
+                    "rel": "get-server-info"
+                }
+            ],
+            "server_id": "c30010c2-520c-406d-86b0-2ae950ee0751"
+        }
+    ]
+}
 ```
-
-	*available response representations:*
-
-	  + 200 - if the primary stepdown successfully
-	  + 500 - if an error occurred when stepdown primary server
 
 ## <a name="rs-hidden" href="#rs-hidden">/replica_sets/{repl-id}/hidden</a>
 *Parameters*:
@@ -395,13 +1176,77 @@ This functions in much the same way as a `POST` request to [`/replica_sets`](#re
     + 200 - application/json
       Example:
 ```javascript
-[{"_id": 4,
-  "host": "localhost:4444",
-  "server_id": "dda3d844-3633-4279-bbf5-a79a58661b60"
-}]
+{
+    "hidden": [
+        {
+            "_id": 2,
+            "host": "localhost:1027",
+            "links": [
+                {
+                    "href": "/v1/replica_sets/31e339f0-a505-44fa-9a17-1977b16d2e4a/members/2",
+                    "method": "GET",
+                    "rel": "get-replica-set-member-info"
+                },
+                {
+                    "href": "/v1/replica_sets/31e339f0-a505-44fa-9a17-1977b16d2e4a/members/2",
+                    "method": "DELETE",
+                    "rel": "delete-replica-set-member"
+                },
+                {
+                    "href": "/v1/replica_sets/31e339f0-a505-44fa-9a17-1977b16d2e4a/members/2",
+                    "method": "PATCH",
+                    "rel": "update-replica-set-member-config"
+                },
+                {
+                    "href": "/v1/servers/c30010c2-520c-406d-86b0-2ae950ee0751",
+                    "method": "GET",
+                    "rel": "get-server-info"
+                }
+            ],
+            "server_id": "c30010c2-520c-406d-86b0-2ae950ee0751"
+        }
+    ],
+    "links": [
+        {
+            "href": "/v1/replica_sets/31e339f0-a505-44fa-9a17-1977b16d2e4a/primary",
+            "method": "GET",
+            "rel": "get-replica-set-primary"
+        },
+        {
+            "href": "/v1/replica_sets/31e339f0-a505-44fa-9a17-1977b16d2e4a",
+            "method": "GET",
+            "rel": "get-replica-set-info"
+        },
+        {
+            "href": "/v1/replica_sets/31e339f0-a505-44fa-9a17-1977b16d2e4a/members",
+            "method": "GET",
+            "rel": "get-replica-set-members"
+        },
+        {
+            "href": "/v1/replica_sets/31e339f0-a505-44fa-9a17-1977b16d2e4a/secondaries",
+            "method": "GET",
+            "rel": "get-replica-set-secondaries"
+        },
+        {
+            "href": "/v1/replica_sets/31e339f0-a505-44fa-9a17-1977b16d2e4a/arbiters",
+            "method": "GET",
+            "rel": "self"
+        },
+        {
+            "href": "/v1/replica_sets/31e339f0-a505-44fa-9a17-1977b16d2e4a/hidden",
+            "method": "GET",
+            "rel": "get-replica-set-hidden-members"
+        },
+        {
+            "href": "/v1/replica_sets/31e339f0-a505-44fa-9a17-1977b16d2e4a/passives",
+            "method": "GET",
+            "rel": "get-replica-set-passive-members"
+        },
+        {
+            "href": "/v1/replica_sets/31e339f0-a505-44fa-9a17-1977b16d2e4a/servers",
+            "method": "GET",
+            "rel": "get-replica-set-servers"
+        }
+    ]
+}
 ```
-
-	*available response representations:*
-
-	  + 200 - if the primary stepdown successfully
-	  + 500 - if an error occurred when stepdown primary server
