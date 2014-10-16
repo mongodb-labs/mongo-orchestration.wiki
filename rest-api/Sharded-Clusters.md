@@ -1,12 +1,12 @@
-+ [/sharded_clusters](#shard) POST
-+ [/sharded_clusters/{cluster-id}](#cluster-id) POST PUT GET DELETE
-+ [/sharded_clusters/{cluster-id}/shards](#sh-members) POST GET
-+ [/sharded_clusters/{cluster-id}/shards/{shard-id}](#sh-members-id) GET DELETE
-+ [/sharded_clusters/{cluster-id}/configsvrs](#sh-configsvrs) GET
-+ [/sharded_clusters/{cluster-id}/routers](#sh-routers) GET POST
-+ [/sharded_clusters/{cluster-id}/routers/{router-id}](#sh-routers-delete) DELETE
++ [/sharded_clusters](#sharded_clusters) POST
++ [/sharded_clusters/{cluster-id}](#sharded_clusterscluster-id) POST PUT GET DELETE
++ [/sharded_clusters/{cluster-id}/shards](#sharded_clusterscluster-idshards) POST GET
++ [/sharded_clusters/{cluster-id}/shards/{shard-id}](#sharded_clusterscluster-idshardsshard-id) GET DELETE
++ [/sharded_clusters/{cluster-id}/configsvrs](#sharded_clusterscluster-idconfigsvrs) GET
++ [/sharded_clusters/{cluster-id}/routers](#sharded_clusterscluster-idrouters) GET POST
++ [/sharded_clusters/{cluster-id}/routers/{router-id}](#sharded_clusterscluster-idroutersrouter-id) DELETE
 
-## <a name="shard" href="#shard">/sharded_clusters</a>
+##/sharded_clusters
 
 [MongoDB Sharding Manual](http://docs.mongodb.org/manual/sharding/)
 
@@ -75,7 +75,7 @@ The response body is nearly identical to that of a `GET` to `/sharded_clusters/{
 
 + 500 - Returned if create shard cluster was fail
 
-## <a name="cluster-id" href="#cluster-id">/sharded_clusters/{cluster-id}</a>
+##/sharded_clusters/{cluster-id}
 *Parameters*:
 + **sh id** - string contains the shard cluster id
 
@@ -272,7 +272,7 @@ Example:
 
 Note that the response body is empty if the delete was successful.
 
-## <a name="sh-members" href="#sh-members">/sharded_clusters/{cluster-id}/shards</a>
+##/sharded_clusters/{cluster-id}/shards
 *Parameters*:
 + **cluster-id** - string contains the shard cluster id
 
@@ -447,7 +447,7 @@ Example:
 
 + 404 - Returned if the Shard Cluster doesn't exist
 
-## <a name="sh-members-id" href="#sh-members-id">/sharded_clusters/{cluster-id}/shards/{shard-id}</a>
+##/sharded_clusters/{cluster-id}/shards/{shard-id}
 *Parameters*:
 + **cluster-id** - string contains the shard cluster id
 + **shard-id** - string contains the shard id
@@ -554,7 +554,7 @@ Note that the response body is empty if the delete was successful.
 
 + 400 - Returned if delete was fail
 
-## <a name="sh-configsvrs" href="#sh-configsvrs">/sharded_clusters/{cluster-id}/configsvrs</a>
+##/sharded_clusters/{cluster-id}/configsvrs
 *Parameters*:
 + **cluster-id** - string contains the shard cluster id
 
@@ -607,7 +607,7 @@ Example:
 }
 ```
 
-## <a name="sh-routers" href="#sh-routers">/sharded_clusters/{cluster-id}/routers</a>
+##/sharded_clusters/{cluster-id}/routers
 *Parameters*:
 + **cluster-id** - string contains the replica set id
 
@@ -729,7 +729,7 @@ Example:
 
 + 500 - Returned if the router could not be created
 
-## <a name="sh-routers-delete">/sharded_clusters/{cluster-id}/routers/{router-id}</a>
+##/sharded_clusters/{cluster-id}/routers/{router-id}
 *Parameters*:
 + **router-id** - string contains the router id
 
