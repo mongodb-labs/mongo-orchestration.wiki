@@ -1,7 +1,6 @@
 + [/servers](#servers) POST GET
 + [/servers/{server-id}](#serversserver-id) PUT POST GET DELETE
 
-<span id="servers"/>
 ##/servers
 
 *Methods*:
@@ -49,8 +48,10 @@ The `version` field allows you to specify what release defined in the `--config`
 The `procParams` key has special handling for "setParameter" so you can specify the parameters themselves as json objects: `{ "procParams": { "setParameter":  { "enableTestCommands": 1 } } }`
 
   *available response representations:*
-  + 200 - Returned if create server was successful (return [server object](#server))
+  + 200 - Returned if the Server was created successfully.
+
     Example:
+
 ```javascript
 {
     "id": "77e59133-504f-4354-b89a-1211a8888b53",
@@ -360,11 +361,14 @@ When the command was successful, the response body will contain a `command_resul
   + 404 - Returned if the server does not exist
 
 
-+ **DELETE**  - remove server with all data (log file, db files, ...)
++ **DELETE**  - Remove a Server.
+
+All data and logs will be deleted, too.
 
     *available response representations:*
+
     + 204 - Returned if delete was successful
-    + 400 - Returned if delete was fail
     + 404 - Returned if the server does not exist
+    + 500 - An error occurred while trying to delete the Server.
 
 Note that the response body is empty if the delete was successful.
