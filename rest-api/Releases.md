@@ -1,8 +1,6 @@
 + [/releases](#releases) GET
 
-<span id="releases"/>
-## <a name="releases" href="#releases">/releases</a>
-
+##/releases
 
 *Methods*:
 
