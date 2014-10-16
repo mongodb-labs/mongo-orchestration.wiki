@@ -486,6 +486,7 @@ Where `member-id` is the id of the ReplicaSet member.
 + **GET** - Info about a specific ReplicaSet member.
     *available response representations:*
     + 200 - application/json
+
       Example:
 ```javascript
 {
@@ -1079,6 +1080,7 @@ Note that the response body is empty if the delete was successful.
 
 *available response representations:*
   + 200 - application/json
+
   Example:
 
 ```javascript
@@ -1165,6 +1167,7 @@ Note that the response body is empty if the delete was successful.
 
 *available response representations:*
   + 200 - application/json
+
   Example:
 
 ```javascript
