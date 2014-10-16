@@ -61,9 +61,9 @@ Each of members has **two types** of parameters:
     *available response representations:*
      + 200 - Returned if create replica set was successful
 
-The response body is very similar to a `GET` to `/replica_sets/{repl-id}`.
+  The response body is very similar to a `GET` to `/replica_sets/{repl-id}`.
 
-     + 500 - Returned if create replica set was fail
+     + 500 - Returned if an error occurred while trying to create the ReplicaSet.
 
 ##/replica_sets/{repl-id}
 

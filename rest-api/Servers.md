@@ -48,6 +48,7 @@ The `version` field allows you to specify what release defined in the `--config`
 The `procParams` key has special handling for "setParameter" so you can specify the parameters themselves as json objects: `{ "procParams": { "setParameter":  { "enableTestCommands": 1 } } }`
 
   *available response representations:*
+
   + 200 - Returned if the Server was created successfully.
 
     Example:
@@ -164,9 +165,12 @@ The `procParams` key has special handling for "setParameter" so you can specify 
 
 + **GET**    - Get a listing of all Servers. This includes ones that aren't running but have not yet been deleted.
 
-  *available response representations:*
-  + 200 - This should always be the reponse code.
+    *available response representations:*
+
+    + 200 - This should always be the reponse code.
+
     Example:
+
 ```javascript
 {
     "links": [
@@ -263,7 +267,7 @@ The `procParams` key has special handling for "setParameter" so you can specify 
     ]
 }
 ```
-  + 500 - Returned if the Server could not be created.
+   + 500 - Returned if the Server could not be created.
 
 
 ##/servers/{server-id}
@@ -276,30 +280,30 @@ This functions in much the same way as a `POST` request to [`/servers`](#servers
 
 + **POST**    - Issue a command to the server.
 
-The request body is of the form `{"action": "<COMMAND NAME>"}`.
+  The request body is of the form `{"action": "<COMMAND NAME>"}`.
 
-Currently available commands are as follows:
-   + start - Start the Server.
-   + stop - Stop the Server.
-   + restart - Restart the Server.
-   + reset - Ensure the Server is available.
-   + freeze - Call `replSetFreeze` on this Server.
-   + stepdown - Call `replSetStepDown` on this Server.
+  Currently available commands are as follows:
+     + start - Start the Server.
+     + stop - Stop the Server.
+     + restart - Restart the Server.
+     + reset - Ensure the Server is available.
+     + freeze - Call `replSetFreeze` on this Server.
+     + stepdown - Call `replSetStepDown` on this Server.
 
-*available response representations:*
-   + 200 - The command was issued successfully.
-   + 404 - No server exists with the given `server-id`.
-   + 500 - Error.
+  *available response representations:*
+     + 200 - The command was issued successfully.
+     + 404 - No server exists with the given `server-id`.
+     + 500 - Error.
 
 When the command was successful, the response body will contain a `command_result` field that holds any output of the command.
 
 + **GET**     - info about server
 
-   *available response representations:*
+     *available response representations:*
 
-   + 200 - application/json
+     + 200 - application/json
 
-   Example:
+     Example:
 
 ```javascript
 {
@@ -365,12 +369,12 @@ When the command was successful, the response body will contain a `command_resul
 
 + **DELETE**  - Remove a Server.
 
-All data and logs will be deleted, too.
+  All data and logs will be deleted, too.
 
-  *available response representations:*
+    *available response representations:*
 
-   + 204 - Returned if delete was successful
-   + 404 - Returned if the server does not exist
-   + 500 - An error occurred while trying to delete the Server.
+     + 204 - Returned if delete was successful
+     + 404 - Returned if the server does not exist
+     + 500 - An error occurred while trying to delete the Server.
 
-Note that the response body is empty if the delete was successful.
+  Note that the response body is empty if the delete was successful.
