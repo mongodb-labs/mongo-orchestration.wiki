@@ -3,15 +3,14 @@
 
 <span id="servers"/>
 ## <a name="servers" href="#servers">/servers</a>
-Collections contains all created servers
 
 *Methods*:
 
-+ **POST**    - create and get up new server
++ **POST**    - Create a new Server with a randomly-assigned id.
 
 **mongo-orchestration** uses specific values for some parameters for quick start up:
-```javascript
-{"noprealloc": True, "smallfiles": True, "oplogSize": 10}
+```python
+{"noprealloc": True, "smallfiles": True, "oplogSize": 100}
 ```
 The default values of other parameters are set per [configuration file defaults](http://docs.mongodb.org/v2.4/reference/configuration-options/).
 
@@ -54,42 +53,214 @@ The `procParams` key has special handling for "setParameter" so you can specify 
     Example:
 ```javascript
 {
- "id": "single_mongod",
- "orchestration": "servers",
- "procInfo": {"alive": True,
-               "name": "/usr/bin/mongod",
-               "optfile": "/tmp/mongo-a6Y0JH",
-               "params": {"auth": True,
-                           "dbpath": "/tmp/mongo-MgMvCd",
-                           "keyFile": "/tmp/mongo-MgMvCd/key",
-                           "nojournal": True,
-                           "noprealloc": True,
-                           "oplogSize": 10,
-                           "port": 3333,
-                           "smallfiles": True},
-               "pid": 8819},
- "serverInfo": {"bits": 64,
-                 "debug": False,
-                 "gitVersion": "d6764bf8dfe0685521b8bc7b98fd1fab8cfeb5ae",
-                 "maxBsonObjectSize": 16777216,
-                 "ok": 1.0,
-                 "sysInfo": "Linux ip-10-2-29-40 2.6.21.7-2.ec2.v1.2.fc8xen #1 SMP Fri Nov 20 17:48:28 EST 2009 x86_64 BOOST_LIB_VERSION=1_49",
-                 "version": "2.2.1",
-                 "versionArray": [2, 2, 1, 0]},
- "statuses": {"locked": False, "mongos": False, "primary": True},
- "uri": "localhost:3333",
- "mongodb_uri": "mongodb://localhost:3333"}
-
+    "id": "77e59133-504f-4354-b89a-1211a8888b53",
+    "links": [
+        {
+            "href": "/v1/servers/77e59133-504f-4354-b89a-1211a8888b53",
+            "method": "DELETE",
+            "rel": "delete-server"
+        },
+        {
+            "href": "/v1/servers/77e59133-504f-4354-b89a-1211a8888b53",
+            "method": "GET",
+            "rel": "get-server-info"
+        },
+        {
+            "actions": [
+                "start",
+                "stop",
+                "restart",
+                "freeze"
+            ],
+            "href": "/v1/servers/77e59133-504f-4354-b89a-1211a8888b53",
+            "method": "POST",
+            "rel": "server-command",
+            "template": {
+                "action": "<action name>"
+            }
+        },
+        {
+            "href": "/v1",
+            "method": "GET",
+            "rel": "service"
+        },
+        {
+            "href": "/v1/releases",
+            "method": "GET",
+            "rel": "get-releases"
+        },
+        {
+            "href": "/v1/servers",
+            "method": "GET",
+            "rel": "get-servers"
+        },
+        {
+            "href": "/v1/servers",
+            "method": "POST",
+            "rel": "self"
+        },
+        {
+            "href": "/v1/replica_sets",
+            "method": "GET",
+            "rel": "get-replica-sets"
+        },
+        {
+            "href": "/v1/sharded_clusters",
+            "method": "GET",
+            "rel": "get-sharded-clusters"
+        }
+    ],
+    "mongodb_uri": "mongodb://localhost:1029",
+    "orchestration": "servers",
+    "procInfo": {
+        "alive": true,
+        "name": "mongod",
+        "optfile": "/var/folders/v9/spc2j6cx3db71l__k89_8ng80000gp/T/mongo-FDSMK1",
+        "params": {
+            "dbpath": "/var/folders/v9/spc2j6cx3db71l__k89_8ng80000gp/T/mongo-FPp5_Z",
+            "ipv6": true,
+            "journal": true,
+            "logappend": true,
+            "noprealloc": true,
+            "oplogSize": 100,
+            "port": 1029,
+            "setParameter": {
+                "enableTestCommands": 1
+            },
+            "smallfiles": true
+        },
+        "pid": 90323
+    },
+    "serverInfo": {
+        "OpenSSLVersion": "OpenSSL 0.9.8za 5 Jun 2014",
+        "allocator": "tcmalloc",
+        "bits": 64,
+        "compilerFlags": "-Wnon-virtual-dtor -Woverloaded-virtual -fPIC -fno-strict-aliasing -ggdb -pthread -Wall -Wsign-compare -Wno-unknown-pragmas -Winvalid-pch -pipe -Werror -O3 -Wno-unused-function -Wno-unused-private-field -Wno-deprecated-declarations -Wno-tautological-constant-out-of-range-compare -Wno-unused-const-variable -mmacosx-version-min=10.6",
+        "debug": false,
+        "gitVersion": "afae7c082b1b4eff8401f660124e161137fe1d2b",
+        "javascriptEngine": "V8",
+        "loaderFlags": "-fPIC -pthread -Wl,-bind_at_load -mmacosx-version-min=10.6",
+        "maxBsonObjectSize": 16777216,
+        "ok": 1.0,
+        "sysInfo": "Darwin llpro 13.4.0 Darwin Kernel Version 13.4.0: Sun Aug 17 19:50:11 PDT 2014; root:xnu-2422.115.4~1/RELEASE_X86_64 x86_64 BOOST_LIB_VERSION=1_49",
+        "version": "2.7.7",
+        "versionArray": [
+            2,
+            7,
+            7,
+            0
+        ]
+    },
+    "statuses": {
+        "locked": false,
+        "mongos": false,
+        "primary": true
+    },
+    "uri": "localhost:1029"
+}
 ```
   + 500 - Returned if the Server could not be created.
 
-+ **GET**    - Get a listing of all Server ids
++ **GET**    - Get a listing of all Servers. This includes ones that aren't running but have not yet been deleted.
 
   *available response representations:*
   + 200 - This should always be the reponse code.
     Example:
 ```javascript
-["server_1", "server_2", "server_3"]
+{
+    "links": [
+        {
+            "href": "/v1",
+            "method": "GET",
+            "rel": "service"
+        },
+        {
+            "href": "/v1/releases",
+            "method": "GET",
+            "rel": "get-releases"
+        },
+        {
+            "href": "/v1/servers",
+            "method": "GET",
+            "rel": "self"
+        },
+        {
+            "href": "/v1/servers",
+            "method": "POST",
+            "rel": "add-server"
+        },
+        {
+            "href": "/v1/replica_sets",
+            "method": "GET",
+            "rel": "get-replica-sets"
+        },
+        {
+            "href": "/v1/sharded_clusters",
+            "method": "GET",
+            "rel": "get-sharded-clusters"
+        }
+    ],
+    "servers": [
+        {
+            "id": "91aa9c65-a52a-43d0-b764-68c027a070f8",
+            "links": [
+                {
+                    "href": "/v1/servers/91aa9c65-a52a-43d0-b764-68c027a070f8",
+                    "method": "DELETE",
+                    "rel": "delete-server"
+                },
+                {
+                    "href": "/v1/servers/91aa9c65-a52a-43d0-b764-68c027a070f8",
+                    "method": "GET",
+                    "rel": "get-server-info"
+                },
+                {
+                    "actions": [
+                        "start",
+                        "stop",
+                        "restart",
+                        "freeze"
+                    ],
+                    "href": "/v1/servers/91aa9c65-a52a-43d0-b764-68c027a070f8",
+                    "method": "POST",
+                    "rel": "server-command",
+                    "template": {
+                        "action": "<action name>"
+                    }
+                }
+            ]
+        },
+        {
+            "id": "f19142f4-2847-4a01-92f7-bfa687244421",
+            "links": [
+                {
+                    "href": "/v1/servers/f19142f4-2847-4a01-92f7-bfa687244421",
+                    "method": "DELETE",
+                    "rel": "delete-server"
+                },
+                {
+                    "href": "/v1/servers/f19142f4-2847-4a01-92f7-bfa687244421",
+                    "method": "GET",
+                    "rel": "get-server-info"
+                },
+                {
+                    "actions": [
+                        "start",
+                        "stop",
+                        "restart",
+                        "freeze"
+                    ],
+                    "href": "/v1/servers/f19142f4-2847-4a01-92f7-bfa687244421",
+                    "method": "POST",
+                    "rel": "server-command",
+                    "template": {
+                        "action": "<action name>"
+                    }
+                }
+            ]
+        }
+    ]
+}
 ```
   + 500 - Returned if the Server could not be created.
 
@@ -98,9 +269,9 @@ The `procParams` key has special handling for "setParameter" so you can specify 
 
 *Methods*:
 
-+ **PUT**     - Create a new server with given `server-id`.
++ **PUT**     - Create a new Server with given `server-id`.
 
-This functions in much the same way as a `POST` request to [`/servers`](#servers), except that the caller is providing the `id` of the server as part of the URI instead of the request body. The response from the server is identical to one from a `POST` to `/servers`.
+This functions in much the same way as a `POST` request to [`/servers`](#servers), except that the caller is providing the `id` of the server as part of the URI instead of the request body. The response from the server nearly identical to one from a `POST` to `/servers`.
 
 + **POST**    - Issue a command to the server.
 
@@ -119,6 +290,8 @@ Currently available commands are as follows:
   + 404 - No server exists with the given `server-id`
   + 500 - Error
 
+When the command was successful, the response body will contain a `command_result` field that holds any output of the command.
+
 + **GET**     - info about server
 
   *available response representations:*
@@ -127,14 +300,61 @@ Currently available commands are as follows:
   Example:
 ```javascript
 {
-  "id": "ad19921c-6ab9-44f7-9be9-19fd5e89561d",
-  "uri": "192.168.1.0:2233",
-  "mongodb_uri": "mongodb://192.168.1.0:2233",
-  "statuses": {"primary": true, "mongos": false, "locked": false},
-  "serverInfo": {"sysInfo": "Linux ip-10-2-29-40 2.6.21.7-2.ec2.v1.2.fc8xen #1 SMP Fri Nov 20 17:48:28 EST 2009 x86_64 BOOST_LIB_VERSION=1_49",
-  "version": "2.2.0", "debug": false, "maxBsonObjectSize": 16777216, "bits": 64,
-  "gitVersion": "f5e83eae9cfbec7fb7a071321928f00d1b0c5207"},
-  "procInfo": {"name": "mongod", "params": {}}
+    "id": "myServer",
+    "links": [
+        {
+            "href": "/v1/servers/myServer",
+            "method": "DELETE",
+            "rel": "delete-server"
+        },
+        {
+            "href": "/v1/servers/myServer",
+            "method": "GET",
+            "rel": "self"
+        },
+        {
+            "actions": [
+                "start",
+                "stop",
+                "restart",
+                "freeze"
+            ],
+            "href": "/v1/servers/myServer",
+            "method": "POST",
+            "rel": "server-command",
+            "template": {
+                "action": "<action name>"
+            }
+        },
+        {
+            "href": "/v1/servers",
+            "method": "GET",
+            "rel": "get-servers"
+        }
+    ],
+    "mongodb_uri": "",
+    "orchestration": "servers",
+    "procInfo": {
+        "alive": false,
+        "name": "mongod",
+        "optfile": "/var/folders/v9/spc2j6cx3db71l__k89_8ng80000gp/T/mongo-zhcYDv",
+        "params": {
+            "dbpath": "/var/folders/v9/spc2j6cx3db71l__k89_8ng80000gp/T/mongo-RLDw_D",
+            "ipv6": true,
+            "journal": true,
+            "logappend": true,
+            "noprealloc": true,
+            "oplogSize": 100,
+            "port": 1030,
+            "setParameter": {
+                "enableTestCommands": 1
+            },
+            "smallfiles": true
+        }
+    },
+    "serverInfo": {},
+    "statuses": {},
+    "uri": "localhost:1030"
 }
 ```
   + 404 - Returned if the server does not exist
@@ -146,3 +366,5 @@ Currently available commands are as follows:
     + 204 - Returned if delete was successful
     + 400 - Returned if delete was fail
     + 404 - Returned if the server does not exist
+
+Note that the response body is empty if the delete was successful.
