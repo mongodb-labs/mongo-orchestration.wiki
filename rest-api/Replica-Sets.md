@@ -8,7 +8,7 @@
 + [/replica_sets/{repl-id}/arbiters](#rs-arbiters) GET
 + [/replica_sets/{repl-id}/hidden](#rs-hidden) GET
 
-## <a name="replica-set" href="#replica-set">/replica_sets</a>
+##/replica_sets
 
 [ReplicaSet](http://www.mongodb.org/display/DOCS/Replica+Sets) collection
 
@@ -67,7 +67,7 @@ The response body is very similar to a `GET` to `/replica_sets/{repl-id}`.
 
      + 500 - Returned if create replica set was fail
 
-## <a name="rs-id" href="#rs-id">/replica_sets/{repl-id}</a>
+##/replica_sets/{repl-id}
 *Parameters*:
 + **repl id** - string contains the replica set id
 
@@ -255,7 +255,7 @@ This functions in much the same way as a `POST` request to [`/replica_sets`](#re
 
 Note that the response body is empty if the ReplicaSet was removed successfully.
 
-## <a name="rs-members" href="#rs-members">/replica_sets/{repl-id}/members</a>
+##/replica_sets/{repl-id}/members
 *Parameters*:
 + **repl-id** - string contains the replica set id
 
@@ -481,7 +481,7 @@ Note that the response body is empty if the ReplicaSet was removed successfully.
 ```
 	  + 404 - Returned if the ReplicaSet not exist
 
-## <a name="rs-members-id" href="#rs-members-id">/replica_sets/{repl-id}/members/{member-id}</a>
+##/replica_sets/{repl-id}/members/{member-id}
 *Parameters*:
 + **repl-id** - string contains the replica set id
 + **member-id** - string contains the member id
@@ -725,7 +725,7 @@ Note that the response body is empty if the ReplicaSet was removed successfully.
 
 Note that the response body is empty if the delete was successful.
 
-## <a name="rs-hosts" href="#rs-hosts">/replica_sets/{repl-id}/servers</a>
+##/replica_sets/{repl-id}/servers
 *Parameters*:
 
 *Methods*:
@@ -856,7 +856,7 @@ Note that the response body is empty if the delete was successful.
 }
 ```
 
-## <a name="rs-primary" href="#rs-primary">/replica_sets/{repl-id}/primary</a>
+##/replica_sets/{repl-id}/primary
 *Parameters*:
 + **repl-id** - string contains the replica set id
 
@@ -958,7 +958,7 @@ Note that the response body is empty if the delete was successful.
 }
 ```
 
-## <a name="rs-secondaries" href="#rs-secondaries">/replica_sets/{repl-id}/secondaries</a>
+##/replica_sets/{repl-id}/secondaries
 *Parameters*:
 + **repl-id** - string contains the replica set id
 
@@ -1078,7 +1078,7 @@ Note that the response body is empty if the delete was successful.
 	  + 200 - if the primary stepdown successfully
 	  + 500 - if an error occurred when stepdown primary server
 
-## <a name="rs-arbiters" href="#rs-arbiters">/replica_sets/{repl-id}/arbiters</a>
+##/replica_sets/{repl-id}/arbiters
 *Parameters*:
 + **repl-id** - string contains the replica set id
 
@@ -1165,7 +1165,7 @@ Note that the response body is empty if the delete was successful.
 }
 ```
 
-## <a name="rs-hidden" href="#rs-hidden">/replica_sets/{repl-id}/hidden</a>
+##/replica_sets/{repl-id}/hidden
 *Parameters*:
 + **repl-id** - string contains the replica set id
 
