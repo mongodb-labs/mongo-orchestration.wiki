@@ -10,11 +10,9 @@
 
 ##/replica_sets
 
-[ReplicaSet](http://www.mongodb.org/display/DOCS/Replica+Sets) collection
-
 *Methods*:
 
-+ **POST** - create and get up new ReplicaSet
++ **POST** - Create a new ReplicaSet with a randomly-assigned id.
 
     Example:
 ```javascript
@@ -56,9 +54,9 @@ The `version` field allows you to specify what release defined in the `--config`
 {"noprealloc": true, "nojournal": true, "smallfiles": true, "oplogSize": 10}
 ```
 
-Each of members has **two** type of parameters:
-+ *rsParams* - [replicaset specific parameters](http://docs.mongodb.org/manual/reference/replica-configuration/)
-+ *procParams* - [instance's specific parameters](http://docs.mongodb.org/manual/reference/configuration-options/)
+Each of members has **two types** of parameters:
++ *rsParams* - [replica-set-specific parameters](http://docs.mongodb.org/manual/reference/replica-configuration/)
++ *procParams* - [process-specific parameters](http://docs.mongodb.org/manual/reference/configuration-options/)
 
     *available response representations:*
      + 200 - Returned if create replica set was successful
@@ -68,8 +66,8 @@ The response body is very similar to a `GET` to `/replica_sets/{repl-id}`.
      + 500 - Returned if create replica set was fail
 
 ##/replica_sets/{repl-id}
-*Parameters*:
-+ **repl id** - string contains the replica set id
+
+Where `repl-id` is the ReplicaSet id.
 
 *Methods*:
 + **POST** - Issue a command to the ReplicaSet.
@@ -83,7 +81,7 @@ Currently available commands are as follows:
 
 This functions in much the same way as a `POST` request to [`/replica_sets`](#replica-set), except that the `id` is given as part of the URI rather than the request body. The response from the server is very similar to that of a `GET` to `/replica_sets/{repl-id}`.
 
-+ **GET** -  info about ReplicaSet object
++ **GET** -  Info about ReplicaSet object
 
     *available response representations:*
      + 200 - application/json
@@ -244,31 +242,29 @@ This functions in much the same way as a `POST` request to [`/replica_sets`](#re
     "uri": "localhost:1031,localhost:1032,localhost:1033/?replicaSet=b3a50b05-c396-45a5-a36f-bf98635b1fc5"
 }
 ```
-    + 404 - Returned if the ReplicaSet does not exist
+    + 404 - Returned if the ReplicaSet does not exist.
 
-+ **DELETE** - remove ReplicaSet
++ **DELETE** - Delete an entire ReplicaSet.
 
 	*available response representations:*
 
-	  + 204 - Returned if delete was successful
-	  + 400 - Returned if delete was fail
+	  + 204 - Returned if delete was successful.
+	  + 404 - Returned if the ReplicaSet doesn't exist.
 
 Note that the response body is empty if the ReplicaSet was removed successfully.
 
 ##/replica_sets/{repl-id}/members
-*Parameters*:
-+ **repl-id** - string contains the replica set id
 
 *Methods*:
 
-+ **POST** - add new node to replica set
++ **POST** - Add a new ReplicaSet member.
 
     Example:
 ```javascript
 { "rsParams": { "hidden": true, "priority":0 }, "procParams": {"port": 4444} }
 ```
     *available response representations:*
-    + 200 - Provide a document describing the newly created Server.
+    + 200 - Return a document describing the newly created Server.
 
        Example:
 ```javascript
@@ -368,9 +364,9 @@ Note that the response body is empty if the ReplicaSet was removed successfully.
     "uri": "localhost:1034"
 }
 ```
-    + 500 - Returned if create replica set was fail
+    + 500 - Returned if there was an error while creating the ReplicaSet.
 
-+ **GET** - return list of ReplicaSets members
++ **GET** - Get information about all ReplicaSet members.
 
 	*available response representations:*
 
@@ -479,16 +475,15 @@ Note that the response body is empty if the ReplicaSet was removed successfully.
     ]
 }
 ```
-	  + 404 - Returned if the ReplicaSet not exist
+	  + 404 - Returned if the ReplicaSet does not exist.
 
 ##/replica_sets/{repl-id}/members/{member-id}
-*Parameters*:
-+ **repl-id** - string contains the replica set id
-+ **member-id** - string contains the member id
+
+Where `member-id` is the id of the ReplicaSet member.
 
 *Methods*:
 
-+ **GET** - info about member
++ **GET** - Info about a specific ReplicaSet member.
     *available response representations:*
     + 200 - application/json
       Example:
@@ -595,17 +590,21 @@ Note that the response body is empty if the ReplicaSet was removed successfully.
     "uri": "localhost:1031"
 }
 ```
-    + 404 - Returned if the member not exist
+    + 404 - Returned if the member does not exist.
 
-+ **PATCH** - change member params
++ **PATCH** - Change ReplicaSet member configuration.
 
     Example:
 ```javascript
 {"rsParams": {"hidden": false, "priority": 5}}
 ```
-    *available response representations:*
-    + 200 - application/json
-      Example
+
+*available response representations:*
+
+  + 200 - application/json
+
+  Example
+
 ```javascript
 {
     "_id": 0,
@@ -714,14 +713,16 @@ Note that the response body is empty if the ReplicaSet was removed successfully.
     "uri": "localhost:1025"
 }
 ```
-    + 500 - Returned if fail
+  + 500 - Returned if there was an error while changing the member configuration.
 
-+ **DELETE** - remove member from replica set (stopped instances and erase all data)
++ **DELETE** - Remove member from a ReplicaSet
 
-	*available response representations:*
+The Server member will be deleted and all data erased.
 
-	  + 204 - Returned if delete was successful
-	  + 400 - Returned if delete was fail
+*available response representations:*
+
+  + 204 - Returned if delete was successful
+  + 400 - Returned if there was an error while removing the member.
 
 Note that the response body is empty if the delete was successful.
 
@@ -730,7 +731,7 @@ Note that the response body is empty if the delete was successful.
 
 *Methods*:
 
-+ **GET** - return information about each of this Replica Set's servers (does not include hidden nodes).
++ **GET** - Return information about each of this ReplicaSet's servers (does not include hidden nodes).
 
     Example:
     Suppose we create a replica set with the following configuration:
@@ -857,12 +858,10 @@ Note that the response body is empty if the delete was successful.
 ```
 
 ##/replica_sets/{repl-id}/primary
-*Parameters*:
-+ **repl-id** - string contains the replica set id
 
 *Methods*:
 
-+ **GET** - return info about primary member
++ **GET** - Return info about the ReplicaSet primary.
 
     Example:
 ```javascript
@@ -959,16 +958,16 @@ Note that the response body is empty if the delete was successful.
 ```
 
 ##/replica_sets/{repl-id}/secondaries
-*Parameters*:
-+ **repl-id** - string contains the replica set id
 
 *Methods*:
 
-+ **GET** - return list of secondaries servers
++ **GET** - Return information about all ReplicaSet secondaries.
 
-    *available response representations:*
-    + 200 - application/json
-      Example:
+*available response representations:*
+  + 200 - application/json
+
+  Example:
+
 ```javascript
 {
     "links": [
@@ -1072,23 +1071,16 @@ Note that the response body is empty if the delete was successful.
 }
 ```
 
-
-	*available response representations:*
-
-	  + 200 - if the primary stepdown successfully
-	  + 500 - if an error occurred when stepdown primary server
-
 ##/replica_sets/{repl-id}/arbiters
-*Parameters*:
-+ **repl-id** - string contains the replica set id
 
 *Methods*:
 
-+ **GET** - return list of all arbiters for ReplicaSet
++ **GET** - Get information about all ReplicaSet arbiters.
 
-    *available response representations:*
-    + 200 - application/json
-     Example:
+*available response representations:*
+  + 200 - application/json
+  Example:
+
 ```javascript
 {
     "links": [
@@ -1166,15 +1158,15 @@ Note that the response body is empty if the delete was successful.
 ```
 
 ##/replica_sets/{repl-id}/hidden
-*Parameters*:
-+ **repl-id** - string contains the replica set id
 
 *Methods*:
 
-+ **GET** - returl list of all hidden servers from ReplicaSet
-    *available response representations:*
-    + 200 - application/json
-      Example:
++ **GET** - Get information about all hidden members of the ReplicaSet.
+
+*available response representations:*
+  + 200 - application/json
+  Example:
+
 ```javascript
 {
     "hidden": [
