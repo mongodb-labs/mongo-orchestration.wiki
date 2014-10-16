@@ -279,26 +279,28 @@ This functions in much the same way as a `POST` request to [`/servers`](#servers
 The request body is of the form `{"action": "<COMMAND NAME>"}`.
 
 Currently available commands are as follows:
-  + start - Start the Server.
-  + stop - Stop the Server.
-  + restart - Restart the Server.
-  + reset - Ensure the Server is available.
-  + freeze - Call `replSetFreeze` on this Server.
-  + stepdown - Call `replSetStepDown` on this Server.
+   + start - Start the Server.
+   + stop - Stop the Server.
+   + restart - Restart the Server.
+   + reset - Ensure the Server is available.
+   + freeze - Call `replSetFreeze` on this Server.
+   + stepdown - Call `replSetStepDown` on this Server.
 
 *available response representations:*
-  + 200 - The command was issued successfully
-  + 404 - No server exists with the given `server-id`
-  + 500 - Error
+   + 200 - The command was issued successfully.
+   + 404 - No server exists with the given `server-id`.
+   + 500 - Error.
 
 When the command was successful, the response body will contain a `command_result` field that holds any output of the command.
 
 + **GET**     - info about server
 
-  *available response representations:*
-  + 200 - application/json
+   *available response representations:*
 
-  Example:
+   + 200 - application/json
+
+   Example:
+
 ```javascript
 {
     "id": "myServer",
@@ -358,17 +360,17 @@ When the command was successful, the response body will contain a `command_resul
     "uri": "localhost:1030"
 }
 ```
-  + 404 - Returned if the server does not exist
+   + 404 - Returned if the server does not exist
 
 
 + **DELETE**  - Remove a Server.
 
 All data and logs will be deleted, too.
 
-    *available response representations:*
+  *available response representations:*
 
-    + 204 - Returned if delete was successful
-    + 404 - Returned if the server does not exist
-    + 500 - An error occurred while trying to delete the Server.
+   + 204 - Returned if delete was successful
+   + 404 - Returned if the server does not exist
+   + 500 - An error occurred while trying to delete the Server.
 
 Note that the response body is empty if the delete was successful.
