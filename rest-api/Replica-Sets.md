@@ -1,12 +1,12 @@
-+ [/replica_sets](#replica-set) POST
-+ [/replica_sets/{repl-id}](#rs-id) POST PUT GET DELETE
-+ [/replica_sets/{repl-id}/members](#rs-members) POST GET
-+ [/replica_sets/{repl-id}/members/{member-id}](#rs-members-id) GET PUT DELETE
-+ [/replica_sets/{repl-id}/servers](#rs-servers) GET
-+ [/replica_sets/{repl-id}/primary](#rs-primary) GET
-+ [/replica_sets/{repl-id}/secondaries](#rs-secondaries) GET
-+ [/replica_sets/{repl-id}/arbiters](#rs-arbiters) GET
-+ [/replica_sets/{repl-id}/hidden](#rs-hidden) GET
++ [/replica_sets](#replica_sets) POST
++ [/replica_sets/{repl-id}](#replica_setsrepl-id) POST PUT GET DELETE
++ [/replica_sets/{repl-id}/members](#replica_setsrepl-idmembers) POST GET
++ [/replica_sets/{repl-id}/members/{member-id}](#replica_setsrepl-idmembersmember-id) GET PUT DELETE
++ [/replica_sets/{repl-id}/servers](#replica_setsrepl-idservers) GET
++ [/replica_sets/{repl-id}/primary](#replica_setsrepl-idprimary) GET
++ [/replica_sets/{repl-id}/secondaries](#replica_setsrepl-idsecondaries) GET
++ [/replica_sets/{repl-id}/arbiters](#replica_setsrepl-idarbiters) GET
++ [/replica_sets/{repl-id}/hidden](#replica_setsrepl-idhidden) GET
 
 ##/replica_sets
 
