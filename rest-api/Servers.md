@@ -157,8 +157,7 @@ The `procParams` key has special handling for "setParameter" so you can specify 
         "locked": false,
         "mongos": false,
         "primary": true
-    },
-    "uri": "localhost:1029"
+    }
 }
 ```
   + 500 - Returned if the Server could not be created.
@@ -360,8 +359,7 @@ When the command was successful, the response body will contain a `command_resul
         }
     },
     "serverInfo": {},
-    "statuses": {},
-    "uri": "localhost:1030"
+    "statuses": {}
 }
 ```
    + 404 - Returned if the server does not exist

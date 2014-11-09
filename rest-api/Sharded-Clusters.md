@@ -251,8 +251,7 @@ Example:
             ],
             "tags": []
         }
-    ],
-    "uri": "localhost:1032,localhost:1033"
+    ]
 }
 ```
 

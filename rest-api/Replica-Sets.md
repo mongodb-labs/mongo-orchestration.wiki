@@ -238,8 +238,7 @@ This functions in much the same way as a `POST` request to [`/replica_sets`](#re
         }
     ],
     "mongodb_uri": "mongodb://localhost:1031,localhost:1032,localhost:1033/?replicaSet=b3a50b05-c396-45a5-a36f-bf98635b1fc5",
-    "orchestration": "replica_sets",
-    "uri": "localhost:1031,localhost:1032,localhost:1033/?replicaSet=b3a50b05-c396-45a5-a36f-bf98635b1fc5"
+    "orchestration": "replica_sets"
 }
 ```
     + 404 - Returned if the ReplicaSet does not exist.
@@ -360,8 +359,7 @@ Note that the response body is empty if the ReplicaSet was removed successfully.
         "locked": false,
         "mongos": false,
         "primary": false
-    },
-    "uri": "localhost:1034"
+    }
 }
 ```
     + 500 - Returned if there was an error while creating the ReplicaSet.
@@ -587,8 +585,7 @@ Where `member-id` is the id of the ReplicaSet member.
         "locked": false,
         "mongos": false,
         "primary": true
-    },
-    "uri": "localhost:1031"
+    }
 }
 ```
     + 404 - Returned if the member does not exist.
@@ -710,8 +707,7 @@ Where `member-id` is the id of the ReplicaSet member.
         "locked": false,
         "mongos": false,
         "primary": true
-    },
-    "uri": "localhost:1025"
+    }
 }
 ```
   + 500 - Returned if there was an error while changing the member configuration.
@@ -953,8 +949,7 @@ Note that the response body is empty if the delete was successful.
         "locked": false,
         "mongos": false,
         "primary": true
-    },
-    "uri": "localhost:1028"
+    }
 }
 ```
 
