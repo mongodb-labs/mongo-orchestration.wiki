@@ -17,7 +17,7 @@
     Example:
 ```javascript
 {
-  "preset": "basic.json", // [optional] - configuration file on server, e.g., configurations/rs/basic.json
+  "preset": "basic.json", // [optional] - preset file on server, e.g., configurations/replica_sets/basic.json
   "version": "26-release", // [optional] - release to use, as defined in configuration file
   "id": "default",  // [optional] replica set name
   "auth_key": "secret phrase",   // [optional]  - authentication key
@@ -41,7 +41,7 @@ The update is a deep merge so that individual leaf values can be overridden by s
 Minimal example:
 ```javascript
 {
-  "preset": "basic.json", // [optional] - configuration file on server, e.g., configurations/rs/basic.json
+  "preset": "basic.json", // [optional] - preset file on server, e.g., configurations/replica_sets/basic.json
 }
 ```
 In this minimal example, all parameters are supplied from the server-side configuration file.
