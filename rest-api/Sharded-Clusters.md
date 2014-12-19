@@ -21,7 +21,7 @@ Shard Cluster Configuration contains:
 + **password** - password (optional)
 + **routers** - list of routers configurations (required, default: [{}])
 + **configsvrs** - list of config servers configurations (required, default: [{}])
-+ **members** - cluster's shards (required)
++ **shards** - cluster's shards (required)
 + **preset** - configuration file on server with which to merge (optional)
 + **version** - release to use, as defined in configuration file (optional)
 
