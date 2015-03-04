@@ -37,6 +37,7 @@ The update is a deep merge so that individual leaf values can be overridden by s
 Minimal example:
 ```javascript
 {
+  "name": "mongod",
   "preset": "basic.json", // [optional] - configuration file on server, e.g., configurations/servers/basic.json
 }
 ```
