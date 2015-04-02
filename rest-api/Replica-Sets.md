@@ -25,6 +25,10 @@
   "password": "adminpass", // [optional] - password
   "timeout": 300,  // [optional] - (default: 300), specify how long, in seconds, a command can take before server times out.
   "sslParams": { "sslCAFile" : "~/ca.pem" }, // [optional] - SSL options http://docs.mongodb.org/manual/administration/ssl/
+  "rsSettings": {  // [optional] - Replica set settings document; see http://docs.mongodb.org/manual/reference/command/replSetGetConfig/#settings
+    "chainingAllowed": true,
+    "getLastErrorDefaults": { ... }
+  },
   "members": // list of member config
      [ {"rsParams": {"hidden":true, "priority":0}, "procParams": {"port":3333, "smallfiles": true}},
        {"rsParams":{"arbiterOnly":true}, "procParams": {"port": 3334}},
