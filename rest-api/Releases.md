@@ -1,6 +1,6 @@
 + [/releases](#releases) GET
 
-##/releases
+## /releases
 
 *Methods*:
 
