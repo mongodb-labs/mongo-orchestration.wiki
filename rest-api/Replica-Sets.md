@@ -8,7 +8,7 @@
 + [/replica_sets/{repl-id}/arbiters](#replica_setsrepl-idarbiters) GET
 + [/replica_sets/{repl-id}/hidden](#replica_setsrepl-idhidden) GET
 
-##/replica_sets
+## /replica_sets
 
 *Methods*:
 
@@ -69,7 +69,7 @@ Each of members has **two types** of parameters:
 
      + 500 - Returned if an error occurred while trying to create the ReplicaSet.
 
-##/replica_sets/{repl-id}
+## /replica_sets/{repl-id}
 
 Where `repl-id` is the ReplicaSet id.
 
@@ -256,7 +256,7 @@ This functions in much the same way as a `POST` request to [`/replica_sets`](#re
 
 Note that the response body is empty if the ReplicaSet was removed successfully.
 
-##/replica_sets/{repl-id}/members
+## /replica_sets/{repl-id}/members
 
 *Methods*:
 
@@ -479,7 +479,7 @@ Note that the response body is empty if the ReplicaSet was removed successfully.
 ```
 	  + 404 - Returned if the ReplicaSet does not exist.
 
-##/replica_sets/{repl-id}/members/{member-id}
+## /replica_sets/{repl-id}/members/{member-id}
 
 Where `member-id` is the id of the ReplicaSet member.
 
@@ -727,7 +727,7 @@ The Server member will be deleted and all data erased.
 
 Note that the response body is empty if the delete was successful.
 
-##/replica_sets/{repl-id}/servers
+## /replica_sets/{repl-id}/servers
 *Parameters*:
 
 *Methods*:
@@ -858,7 +858,7 @@ Note that the response body is empty if the delete was successful.
 }
 ```
 
-##/replica_sets/{repl-id}/primary
+## /replica_sets/{repl-id}/primary
 
 *Methods*:
 
@@ -957,7 +957,7 @@ Note that the response body is empty if the delete was successful.
 }
 ```
 
-##/replica_sets/{repl-id}/secondaries
+## /replica_sets/{repl-id}/secondaries
 
 *Methods*:
 
@@ -1071,7 +1071,7 @@ Note that the response body is empty if the delete was successful.
 }
 ```
 
-##/replica_sets/{repl-id}/arbiters
+## /replica_sets/{repl-id}/arbiters
 
 *Methods*:
 
@@ -1158,7 +1158,7 @@ Note that the response body is empty if the delete was successful.
 }
 ```
 
-##/replica_sets/{repl-id}/hidden
+## /replica_sets/{repl-id}/hidden
 
 *Methods*:
 
