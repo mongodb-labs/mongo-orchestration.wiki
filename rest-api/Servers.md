@@ -1,7 +1,7 @@
 + [/servers](#servers) POST GET
 + [/servers/{server-id}](#serversserver-id) PUT POST GET DELETE
 
-##/servers
+## /servers
 
 *Methods*:
 
@@ -269,7 +269,7 @@ The `procParams` key has special handling for "setParameter" so you can specify 
    + 500 - Returned if the Server could not be created.
 
 
-##/servers/{server-id}
+## /servers/{server-id}
 
 *Methods*:
 
