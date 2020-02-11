@@ -6,7 +6,7 @@
 + [/sharded_clusters/{cluster-id}/routers](#sharded_clusterscluster-idrouters) GET POST
 + [/sharded_clusters/{cluster-id}/routers/{router-id}](#sharded_clusterscluster-idroutersrouter-id) DELETE
 
-##/sharded_clusters
+## /sharded_clusters
 
 [MongoDB Sharding Manual](http://docs.mongodb.org/manual/sharding/)
 
@@ -70,7 +70,7 @@ The response body is nearly identical to that of a `GET` to `/sharded_clusters/{
 
 + 500 - Error.
 
-##/sharded_clusters/{cluster-id}
+## /sharded_clusters/{cluster-id}
 
 Where `cluster-id` is the id of the ShardedCluster.
 
@@ -269,7 +269,7 @@ All logs and data from all shards, routers, and configsvrs will be deleted as we
 
 Note that the response body is empty if the delete was successful.
 
-##/sharded_clusters/{cluster-id}/shards
+## /sharded_clusters/{cluster-id}/shards
 *Parameters*:
 + **cluster-id** - string contains the shard cluster id
 
@@ -444,7 +444,7 @@ Example:
 
 + 404 - Returned if the ShardedCluster doesn't exist.
 
-##/sharded_clusters/{cluster-id}/shards/{shard-id}
+## /sharded_clusters/{cluster-id}/shards/{shard-id}
 
 Where `shard-id` is the id of the shard.
 
@@ -551,7 +551,7 @@ or
 + 404 - The shard doesn't exist.
 + 500 - Error.
 
-##/sharded_clusters/{cluster-id}/configsvrs
+## /sharded_clusters/{cluster-id}/configsvrs
 *Parameters*:
 + **cluster-id** - string contains the shard cluster id
 
@@ -604,7 +604,7 @@ Example:
 }
 ```
 
-##/sharded_clusters/{cluster-id}/routers
+## /sharded_clusters/{cluster-id}/routers
 
 *Methods*:
 
@@ -724,7 +724,7 @@ Example:
 
 + 500 - Error.
 
-##/sharded_clusters/{cluster-id}/routers/{router-id}
+## /sharded_clusters/{cluster-id}/routers/{router-id}
 
 Where `router-id` is the id of the router.
 
