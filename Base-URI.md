@@ -1,7 +1,7 @@
 + [/ (base URI)](#base-uri)
 
 <span id="base-uri"/>
-## <a id="base-uri" href="#base-uri">/ (base URI)</a>
+<h2> <a id="base-uri" href="#base-uri">/ (base URI)</a></h2>
 Result JSON object includes version for mongo-orchestration
 and can be used for verifying service availability.
 
